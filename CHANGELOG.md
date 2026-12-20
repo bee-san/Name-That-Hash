@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.0-alpha.3 (2026-12-20)
+
+### The hash database
+
+- 334 more hash types, the ones the database still lacked. It is now 740 prototypes and
+  1,553 hash types (was 537 and 1,219).
+- They are the disk-encryption, wallet and protocol families: VeraCrypt and TrueCrypt, LUKS
+  v1 and v2, KeePass 1 and 2 (KDBX 3 and 4), GPG, FileVault 2, Apple Keychain, gocryptfs,
+  Ansible Vault, Bitwarden, DPAPI, SQLCipher, MongoDB, SNMPv3, OpenSSH private keys, NetIQ
+  SSPR, SAP CODVN, Kerberos, WPA, Bitcoin WIF and raw keys, MetaMask, MultiBit, Electrum,
+  Dashlane, Streebog, Shake, MD6, xxHash, MurmurHash3, HighwayHash and more.
+- `tests/added_hashes.rs` checks the sample of each of the 310 that have one, and
+  `tests/hashcat.rs` gains a test for each of the 254 new hashcat modes.
+
 ## 2.0.0-alpha.2 (2026-12-20)
 
 ### The hash database

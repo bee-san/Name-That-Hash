@@ -44,7 +44,7 @@ def test_api_return_hashes_as_json_base64():
 
 
 def test_api_return_hashes_as_json_no_hashes():
-    assert "[]" in runner.api_return_hashes_as_json(["abc"])
+    assert "[]" in runner.api_return_hashes_as_json(["not a hash"])
 
 
 def test_api_return_hashes_as_dict():

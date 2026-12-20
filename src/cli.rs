@@ -288,10 +288,10 @@ mod tests {
 
     #[test]
     fn no_hashes() {
-        let h = HashType::new("abc", &NameThatHash::default(), false);
+        let h = HashType::new("not a hash", &NameThatHash::default(), false);
         assert_eq!(
             pretty_print_one(&h, &cli(), false),
-            "\nabc\nNo hashes found."
+            "\nnot a hash\nNo hashes found."
         );
     }
 

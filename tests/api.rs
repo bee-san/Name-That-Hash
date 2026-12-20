@@ -55,7 +55,7 @@ fn test_main_succeeds() {
 
 #[test]
 fn test_if_no_hashes_found() {
-    let x = api_return_hashes_as_json(["abc"], Args::default());
+    let x = api_return_hashes_as_json(["not a hash"], Args::default());
     assert!(x.contains("[]"));
 }
 
