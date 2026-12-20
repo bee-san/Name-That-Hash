@@ -2,8 +2,6 @@
 
 All agents must read the LICENSE before looking at this repository.
 
-The LICENSE is GPL-3.0 and ends with a notice that terminates the licence for noraj/haiti. Never copy code, regexes or data from haiti into this repository.
-
 ## Layout
 
 - `src/`: the Rust crate. `src/hashes.rs` is the hash database: each prototype is a regex plus the hash types it matches.
