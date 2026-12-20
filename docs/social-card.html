@@ -1,6 +1,7 @@
-<!-- Source of web/og.png (the social card). Render it at 1200x630 in a browser and screenshot it; it loads IBM Plex from Google Fonts. -->
 <!doctype html>
-<html><head><meta charset="utf-8">
+<!-- Source of web/og.png (the social card). Render it at 1200x630 in a browser and screenshot it; it loads IBM Plex from Google Fonts. -->
+<html lang="en"><head><meta charset="utf-8">
+<title>Name That Hash social card</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600;700&display=block" rel="stylesheet">
 <style>
@@ -20,10 +21,10 @@
   .hash { color: #16161a; font-weight: 500; }
   .hash::before { content: "$ nth -t "; color: #76736c; font-weight: 400; }
   table { border-collapse: collapse; margin-top: 10px; }
-  td { padding: 0 44px 0 0; white-space: nowrap; }
-  td:first-child { font-weight: 600; color: #b3261e; min-width: 150px; }
+  td, th { padding: 0 44px 0 0; white-space: nowrap; text-align: left; }
+  th { font-weight: 600; color: #b3261e; min-width: 150px; }
   td.k { color: #76736c; padding-right: 10px; }
-  .dim td:first-child { color: #16161a; font-weight: 400; }
+  .dim th { color: #16161a; font-weight: 400; }
   .bottom { margin-top: auto; display: flex; justify-content: space-between;
             font: 400 22px "IBM Plex Mono", monospace; color: #55524c;
             border-top: 2px solid #16161a; padding-top: 18px; }
@@ -35,9 +36,9 @@
   <div class="out">
     <div class="hash">5f4dcc3b5aa765d61d8327deb882cf99</div>
     <table>
-      <tr><td>MD5</td><td class="k">hashcat</td><td>0</td><td class="k">john</td><td>raw-md5</td></tr>
-      <tr class="dim"><td>MD4</td><td class="k">hashcat</td><td>900</td><td class="k">john</td><td>raw-md4</td></tr>
-      <tr class="dim"><td>NTLM</td><td class="k">hashcat</td><td>1000</td><td class="k">john</td><td>nt</td></tr>
+      <tr><th scope="row">MD5</th><td class="k">hashcat</td><td>0</td><td class="k">john</td><td>raw-md5</td></tr>
+      <tr class="dim"><th scope="row">MD4</th><td class="k">hashcat</td><td>900</td><td class="k">john</td><td>raw-md4</td></tr>
+      <tr class="dim"><th scope="row">NTLM</th><td class="k">hashcat</td><td>1000</td><td class="k">john</td><td>nt</td></tr>
     </table>
   </div>
   <div class="bottom"><span>1,219 hash types</span><span>bee-san.github.io/Name-That-Hash</span></div>
