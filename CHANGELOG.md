@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (unreleased)
+## 2.0.0-alpha.1 (2026-12-20)
 
 The first alpha, 2.0.0-alpha.1, is released (2026-12-20) with everything below; 2.0.0a1 on
 PyPI will be the same commit.
