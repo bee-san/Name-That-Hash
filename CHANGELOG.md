@@ -2,6 +2,9 @@
 
 ## 2.0.0 (unreleased)
 
+The first alpha, 2.0.0-alpha.1, is released (2026-12-20) with everything below; 2.0.0a1 on
+PyPI will be the same commit.
+
 Name-That-Hash 2 is written in Rust: the crate `name-that-hash` is the hash database, the
 identification and the `nth` and `name-that-hash` commands, with the same options, output and
 behaviour as 1.11.0. The Python package is a layer over the crate with 1.x's API, and no
