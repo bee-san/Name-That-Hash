@@ -50,17 +50,11 @@ mod tests {
             false,
         );
         let names: Vec<_> = h.get_prototypes().iter().map(|i| i.name).collect();
-        // What name-that-hash 1.11.0 gives
+        // What name-that-hash 1.11.0 gives, minus Domain Cached Credentials and Domain
+        // Cached Credentials 2: both need a salt, so they are not a bare 32-hex hash
         assert_eq!(
             names[..5],
-            [
-                "MD5",
-                "MD4",
-                "NTLM",
-                "Domain Cached Credentials",
-                "Domain Cached Credentials 2"
-            ]
+            ["MD5", "MD4", "NTLM", "Double MD5", "Tiger-128"]
         );
-        assert_eq!(names[5], "Double MD5");
     }
 }

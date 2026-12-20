@@ -11,6 +11,7 @@ pub mod hash_type_obj;
 pub mod hashes;
 pub mod prettifier;
 pub mod runner;
+pub mod validator;
 #[cfg(feature = "wasm")]
 pub mod wasm;
 

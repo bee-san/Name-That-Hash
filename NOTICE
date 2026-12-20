@@ -1,4 +1,5 @@
-Name-That-Hash includes test data from hashcat (https://github.com/hashcat/hashcat):
+Name-That-Hash includes test data and validation logic from hashcat
+(https://github.com/hashcat/hashcat):
 
   tests/fixtures/hashcat_st_hashes.tsv
       The ST_HASH self-test strings of hashcat's modules, from hashcat v8.1.0
@@ -6,6 +7,11 @@ Name-That-Hash includes test data from hashcat (https://github.com/hashcat/hashc
   tests/fixtures/hashcat_identify.tsv
       The hashcat modes that `hashcat --identify` reports for those strings,
       from the hashcat v8.1.0 release binary.
+  src/validator.rs, the `validator` field of the hash types in src/hashes.rs
+      The structural validators are ports of hashcat's tokenizer tables (hc_token_t
+      in src/modules/module_*.c) and its character-set checks (src/parser.c,
+      src/convert.c), read out of the same checkout by
+      scripts/extract_hashcat_tokenizers.py.
 
 hashcat is Copyright (c) 2015-2026 Jens Steube and licensed under the MIT
 License:
