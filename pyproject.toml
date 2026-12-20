@@ -1,22 +1,45 @@
-[tool.poetry]
-name = "name-that-hash"
-version = "1.11.0"
-description = "The Modern Hash Identification System"
-authors = ["autumn <autumn@skerritt.blog>"]
-license = "GPL-3.0-or-later"
-
-[tool.poetry.dependencies]
-python = "^3.6.2"
-click = ">=7.1.2"
-rich = ">=11.0.0"
-
-[tool.poetry.dev-dependencies]
-pytest = "^7.0"
-
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["maturin>=1.15,<2"]
+build-backend = "maturin"
 
-[tool.poetry.scripts]
-nth = "name_that_hash.runner:main"
-name-that-hash = "name_that_hash.runner:main"
+[project]
+name = "name-that-hash"
+# The version of the Rust workspace (Cargo.toml): 2.0.0-alpha.1 there is 2.0.0a1 here
+dynamic = ["version"]
+description = "The Modern Hash Identification System"
+authors = [{ name = "autumn", email = "autumn@skerritt.blog" }]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Rust",
+]
+# Everything is in the extension module (Rust): no dependencies
+dependencies = []
+
+[project.scripts]
+nth = "name_that_hash._nth:main"
+name-that-hash = "name_that_hash._nth:main"
+
+[project.urls]
+Repository = "https://github.com/bee-san/Name-That-Hash"
+
+[tool.maturin]
+# The extension module name_that_hash._nth (py/), in the Python package name_that_hash/
+manifest-path = "py/Cargo.toml"
+python-source = "."
+module-name = "name_that_hash._nth"
+strip = true
+
+[tool.pytest.ini_options]
+# pytest's defaults, and target/, where cargo builds the Rust crate
+norecursedirs = ["*.egg", ".*", "_darcs", "build", "CVS", "dist", "node_modules", "venv", "{arch}", "target"]

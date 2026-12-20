@@ -89,6 +89,16 @@ nth
 
 To use.
 
+## 🦀 Using Cargo
+
+From Name-That-Hash 2, Name-That-Hash is written in Rust, and the `name-that-hash` crate installs the same `nth` and `name-that-hash` commands without Python:
+
+```
+cargo install name-that-hash
+```
+
+Name-That-Hash 2 is in alpha: try it with `cargo install name-that-hash --version 2.0.0-alpha.1`. `pip install --pre name-that-hash` will get it once it is on PyPI too.
+
 [![Packaging status](https://repology.org/badge/vertical-allrepos/name-that-hash.svg)](https://repology.org/project/name-that-hash/versions)
 
 We're also in:
@@ -117,9 +127,27 @@ Our documentation is for you!
 | --------------- | ----------------------------------- | ---------------- | ---------------- | 
 | [Wiki](https://github.com/HashPals/Name-That-Hash/wiki) | [https://twitter.com/bee_sec_san](https://twitter.com/bee_sec_san) | [Discord](https://discord.gg/zYTM3rZM4T) | [Web App](https://nth.skerritt.blog) |
 
+# 🦀 Rust
+
+From Name-That-Hash 2 (in alpha), Name-That-Hash is written in Rust: the crate at the root of this repository. `pip install name-that-hash` installs a wheel built from it, with the Python API as a thin layer over the crate, and no other dependencies; `cargo install name-that-hash` installs the commands on their own. Both are the same code, so they find exactly the same hashes, and both commands are the same CLI.
+
+To use it from Rust:
+
+```toml
+[dependencies]
+name-that-hash = "2"
+```
+
+```rust
+use name_that_hash::{api_return_hashes_as_json, Args};
+
+let json = api_return_hashes_as_json(["5d41402abc4b2a76b9719d911017c592"], Args::default());
+println!("{json}");
+```
+
 # 🙏 Contributing
 
-The easiest way to contribute is by adding more hashes, writing descriptions, or changing their REGEX> All you have to do is go to [this file](https://github.com/HashPals/Name-That-Hash/blob/main/name_that_hash/hashes.py) and edit it.
+The easiest way to contribute is by adding more hashes, writing descriptions, or changing their REGEX> All you have to do is go to [this file](https://github.com/HashPals/Name-That-Hash/blob/main/src/hashes.rs) and edit it.
 
 You can read more about [contributing here](https://github.com/HashPals/Name-That-Hash/wiki/Contributing).
 
