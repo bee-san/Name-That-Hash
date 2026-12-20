@@ -1,0 +1,47 @@
+[workspace]
+# py/ is the Python extension module, which maturin builds (pyproject.toml); cargo commands at
+# the root leave it out
+members = [".", "py"]
+default-members = ["."]
+resolver = "2"
+
+[workspace.package]
+# The only place the version is written: maturin gives the Python package this version too
+# (2.0.0-alpha.1 here is 2.0.0a1 on PyPI)
+version = "2.0.0-alpha.1"
+edition = "2021"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/bee-san/Name-That-Hash"
+rust-version = "1.88"
+
+[package]
+name = "name-that-hash"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+authors = ["autumn <autumn@skerritt.blog>"]
+description = "The Modern Hash Identification System"
+documentation = "https://docs.rs/name-that-hash"
+readme = "README.md"
+keywords = ["hash", "identify", "hashcat", "john", "ctf"]
+categories = ["command-line-utilities", "cryptography"]
+include = ["/src", "/LICENSE", "/README.md"]
+
+[lib]
+name = "name_that_hash"
+
+[dependencies]
+
+[[bin]]
+name = "nth"
+path = "src/bin/nth.rs"
+
+[[bin]]
+name = "name-that-hash"
+path = "src/bin/name-that-hash.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
