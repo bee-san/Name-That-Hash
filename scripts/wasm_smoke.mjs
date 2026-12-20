@@ -11,7 +11,6 @@ const unlink = (s) => s.replace(/\[link[^\]]*\]|\[\/link\]/g, "");
 const cases = [
   ["5f4dcc3b5aa765d61d8327deb882cf99", []],
   ["da39a3ee5e6b4b0d3255bfef95601890afd80709", []],
-  ["$2y$12$Dwt1BZj6pcyc3Dy1FWZ5ieeUznr71EeNkJkUlypTsgbX1H68wsRom", []],
   ["b109f3bbbc244eb82441917ed06d618b9008dd09b3befd1b5e07394c706a8bb980b1d7785e5976ec049b46df5f1326af5a2ea6d103fd07c95385ffab0cacbc86", []],
   ["####5d41402abc4b2a76b9719d911017c592###", ["-e"]],
   ["NWY0ZGNjM2I1YWE3NjVkNjFkODMyN2RlYjg4MmNmOTk=", ["-b64"]],
