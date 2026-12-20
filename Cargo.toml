@@ -33,6 +33,7 @@ include = ["/src", "/LICENSE", "/README.md"]
 name = "name_that_hash"
 
 [dependencies]
+clap = { version = "4.5", features = ["derive"] }
 indexmap = "2"
 log = "0.4"
 regex = "1"
