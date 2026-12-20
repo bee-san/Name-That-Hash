@@ -82,11 +82,12 @@ Leaders by hashcat mode (false positives, mode, name):
 | 42 | 190 | LinkedIn |
 | 40 | 26403 | AES-256-ECB NOKDF (PT = $salt, key = $pass) |
 
-The first four prototypes are the raw-hex ones: they match any hex string of that length, so
-every 1024-hex or 40-hex vector picks up all 36 or 27 hash types of the prototype.
-`^[a-f0-9]+$` (WPA-EAPOL-PBKDF2 and WPA-EAPOL-PMK) matches every all-hex vector in the
-fixture. The LUKS prototype matches all 17 LUKS headers, each of which hashcat identifies as
-one of 15 modes.
+The raw-hex prototypes lead. `^[a-f0-9]{1024}$` has 36 hash types and matches the 36
+TrueCrypt and VeraCrypt legacy headers; `hashcat --identify` accepts none of those headers,
+so all 1,296 are false positives. `^[a-f0-9]+$` (WPA-EAPOL-PBKDF2 and WPA-EAPOL-PMK)
+matches every all-hex vector: 198 of them. The 40-, 64- and 128-hex prototypes match 42, 51
+and 38 vectors. The LUKS v1 prototype has 15 hash types and matches 15 of the 17 LUKS
+headers; hashcat accepts one mode per header, so the other 14 count as false positives (210).
 
 ## Misses (65)
 
