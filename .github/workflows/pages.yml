@@ -25,9 +25,9 @@ jobs:
           components: clippy
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - name: Clippy (wasm32)
-        run: cargo clippy --lib --target wasm32-unknown-unknown --features wasm -- -D warnings
+        run: cargo clippy --locked --lib --target wasm32-unknown-unknown --features wasm -- -D warnings
       - name: Build the WebAssembly module
-        run: cargo rustc --lib --release --target wasm32-unknown-unknown --features wasm --crate-type cdylib
+        run: cargo rustc --locked --lib --release --target wasm32-unknown-unknown --features wasm --crate-type cdylib
       - name: wasm-bindgen
         run: |
           # The CLI must be the version of the wasm-bindgen crate (Cargo.toml pins it)
@@ -37,7 +37,7 @@ jobs:
           ./wasm-bindgen-0.2.130-x86_64-unknown-linux-musl/wasm-bindgen --target web --out-dir web/pkg target/wasm32-unknown-unknown/release/name_that_hash.wasm
       - name: Smoke test against the native nth
         run: |
-          cargo build --release --bin nth
+          cargo build --locked --release --bin nth
           node scripts/wasm_smoke.mjs target/release/nth
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
