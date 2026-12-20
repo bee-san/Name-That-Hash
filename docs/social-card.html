@@ -1,0 +1,44 @@
+<!-- Source of web/og.png (the social card). Render it at 1200x630 in a browser and screenshot it; it loads IBM Plex from Google Fonts. -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background: #f4f1ea; color: #16161a;
+    font-family: "IBM Plex Sans", sans-serif;
+    padding: 64px 72px 56px;
+    display: flex; flex-direction: column;
+  }
+  .top { display: flex; justify-content: space-between; align-items: baseline;
+         font: 500 22px "IBM Plex Mono", monospace; color: #55524c; }
+  h1 { font-weight: 700; font-size: 84px; letter-spacing: -2px; line-height: 1; margin-top: 34px; }
+  .sub { font-size: 30px; color: #3d3b37; margin-top: 18px; }
+  .out { margin-top: 40px; font: 400 25px/1.55 "IBM Plex Mono", monospace; }
+  .hash { color: #16161a; font-weight: 500; }
+  .hash::before { content: "$ nth -t "; color: #76736c; font-weight: 400; }
+  table { border-collapse: collapse; margin-top: 10px; }
+  td { padding: 0 44px 0 0; white-space: nowrap; }
+  td:first-child { font-weight: 600; color: #b3261e; min-width: 150px; }
+  td.k { color: #76736c; padding-right: 10px; }
+  .dim td:first-child { color: #16161a; font-weight: 400; }
+  .bottom { margin-top: auto; display: flex; justify-content: space-between;
+            font: 400 22px "IBM Plex Mono", monospace; color: #55524c;
+            border-top: 2px solid #16161a; padding-top: 18px; }
+</style></head>
+<body>
+  <div class="top"><span>bee-san/Name-That-Hash</span><span>GPL-3.0 · Rust · runs in your browser</span></div>
+  <h1>Name That Hash</h1>
+  <p class="sub">Paste a hash. Get its type, Hashcat mode and John the Ripper format.</p>
+  <div class="out">
+    <div class="hash">5f4dcc3b5aa765d61d8327deb882cf99</div>
+    <table>
+      <tr><td>MD5</td><td class="k">hashcat</td><td>0</td><td class="k">john</td><td>raw-md5</td></tr>
+      <tr class="dim"><td>MD4</td><td class="k">hashcat</td><td>900</td><td class="k">john</td><td>raw-md4</td></tr>
+      <tr class="dim"><td>NTLM</td><td class="k">hashcat</td><td>1000</td><td class="k">john</td><td>nt</td></tr>
+    </table>
+  </div>
+  <div class="bottom"><span>1,219 hash types</span><span>bee-san.github.io/Name-That-Hash</span></div>
+</body></html>
