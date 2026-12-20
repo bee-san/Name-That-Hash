@@ -672,3 +672,24 @@ may consider it more useful to permit linking proprietary applications with
 the library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.  But first, please read
 <http://www.gnu.org/philosophy/why-not-lgpl.html>.
+
+--------------------------------------------------------------------------
+
+NOTICE OF LICENSE TERMINATION (GPL-3.0, SECTION 8)
+
+Date of notice: 20 December 2026
+
+The project haiti (https://github.com/noraj/haiti), maintained by
+Alexandre ZANNI (GitHub: noraj), copied Name-That-Hash regular
+expressions into data/prototypes.json and redistributed them under the
+MIT license, without attribution, in violation of this License.
+
+As a copyright holder of Name-That-Hash, bee-san gives notice under
+section 8 of this License that Alexandre ZANNI's and haiti's rights
+under this License for bee-san's contributions to Name-That-Hash are
+terminated.
+
+No license to bee-san's contributions to Name-That-Hash, under these or
+any other terms, will be granted to Alexandre ZANNI or to haiti.
+
+This notice does not change the terms of this License for anyone else.
