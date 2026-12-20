@@ -81,11 +81,13 @@ fn hashcat_identify(path: Option<PathBuf>) -> Option<HashMap<u32, Vec<u32>>> {
     Some(map)
 }
 
-/// The index in PROTOTYPES of the prototype a hash type belongs to.
-fn prototype_index(info: &HashInfo) -> usize {
+/// The index in PROTOTYPES of the prototype that returned `info` for `hash`: the first
+/// prototype that has the hash type and matches the hash.
+fn prototype_index(info: &HashInfo, hash: &str) -> usize {
     PROTOTYPES
         .iter()
-        .position(|p| p.modes.contains(info))
+        .position(|p| p.modes.contains(info) && p.is_match(hash))
+        .or_else(|| PROTOTYPES.iter().position(|p| p.modes.contains(info)))
         .expect("hash type without a prototype")
 }
 
@@ -126,7 +128,7 @@ fn rows(identify: Option<&HashMap<u32, Vec<u32>>>) -> Vec<Row> {
                         if let Some(Hashcat::Mode(mode)) = info.hashcat {
                             if !accepted.contains(&mode) {
                                 modes.push(mode);
-                                protos.push(prototype_index(info));
+                                protos.push(prototype_index(info, &vector.hash));
                             }
                         }
                     }

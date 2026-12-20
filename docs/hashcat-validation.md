@@ -1,6 +1,7 @@
 # Name-That-Hash against hashcat's self-test hashes
 
-How well Name-That-Hash identifies the example hash of every hashcat mode. The harness is
+How well Name-That-Hash identifies the example hash of every hashcat mode, and how many
+hashcat modes it returns that hashcat itself rejects. The harness is
 `examples/hashcat_validation.rs`; every number here comes from it.
 
 ## Vectors
@@ -18,41 +19,77 @@ How well Name-That-Hash identifies the example hash of every hashcat mode. The h
   `876b8f03c980580a5293334476ddf9ebf5781c4f730c87373c1b4d44eeea97a0`, the digest GitHub
   publishes for that asset).
 - Database: 1,553 hash types in 740 prototypes (2.0.0-alpha.3 plus the 334 types added in
-  #164).
+  #164). 674 of the hash types carry a structural validator.
 
 ## Results
 
-784 vectors, 719 identified (91.7%), 65 missed.
+784 vectors, 719 identified (91.7%), 65 missed. The same 719 as before the validators: no
+hashcat example hash that was found is lost.
 
 Where the right hashcat mode ranks when it is found (719 vectors):
 
-| rank | vectors |
-| ---- | ------- |
-| 1 | 308 |
-| 2-3 | 88 |
-| 4-10 | 81 |
-| >10 | 242 |
-| not found | 65 |
+| rank | before | after |
+| ---- | ------ | ----- |
+| 1 | 308 | 335 |
+| 2-3 | 88 | 79 |
+| 4-10 | 81 | 81 |
+| >10 | 242 | 224 |
+| not found | 65 | 65 |
 
-Candidates returned: 17,384 in total, mean 22.2, median 4, max 106. 12 vectors return
-nothing.
+Candidates returned: 17,384 before, 14,782 after (mean 22.2 -> 18.9, median 4 -> 3, max 106
+-> 92). 12 vectors return nothing before, 16 after.
 
 `hashcat --identify` accepts the mode's own self-test hash for 719 of the 784 vectors; it
 rejects 65 of its own example hashes (for example mode 2000's `ST_HASH` is the word
 `hashcat`, mode 2500's is an hccapx hex blob, mode 99999 is plaintext). The two sets of 65
 are not the same: only modes 17240 and 27100 are in both.
 
+## Structural validation
+
+A hash type can carry a `Validator` (`src/validator.rs`): the fields of the hash, the
+separator before each field, each field's length range, its character set (hex, base16,
+digits, base64, crypt base64, base64url, base58, bech32, base32hex), fixed signatures, an
+optional `rounds=N$`, and the length a base64 field must decode to. The prototype's regex is
+still the prefilter: a validator runs only on a regex match, and a hash type whose validator
+fails is dropped from the results even when another hash type of the same prototype passes.
+With `--extreme`, the validator checks the text the regex matched.
+
+The validators are ports of hashcat's tokenizer tables (`hc_token_t` in each
+`src/modules/module_*.c`): the field count, separators, lengths, `TOKEN_ATTR_VERIFY_*`
+character sets and signatures, and the decoded-length checks a module makes after
+`base64_decode`. `scripts/extract_hashcat_tokenizers.py` reads the tables out of a hashcat
+checkout; `scripts/add_hashcat_validators.py` writes them into `src/hashes.rs`. 674 hash
+types have a validator: 671 from the hashcat 8.1.0 modules whose tokenizer table the script
+can read, and 3 hand-written for modes hashcat 8.1.0 no longer ships a module for (2500 and
+2501 WPA hccapx, 4600 triple SHA-1).
+
+Modes left without a validator, because hashcat 8.1.0's tokenizer is narrower than the
+prototype's regex and a validator would drop hashes Name-That-Hash identifies today:
+
+| mode | why |
+| ---- | --- |
+| 6800 Lastpass | hashcat takes the 4-field sniffed format, the regex also takes the 3-field format |
+| 10700 PDF 1.7 Level 8 | hashcat takes 16 fields, the test hash has 11 |
+| 22911, 22921, 22931, 22941, 22951, 36800 OpenSSH | hashcat wants `$sshng$` first, the regex also takes John's `id_ed25519:` prefix |
+| 23400 Bitwarden | hashcat takes the 6-field v2 format, the regex also takes the 5-field v1 format |
+| 29544 LUKS v1 RIPEMD-160 + Blowfish | its hashcat example hash is a link to hashcat's LUKS test files, which the prototype matches |
+
+190 LinkedIn is left out too: its example hash is a bare 40-hex string, which the regex
+already matches.
+
 ## False positives
 
 A false positive here is a hashcat mode Name-That-Hash returns for a vector that
 `hashcat --identify` rejects for that same string.
 
-4,265 false positives over 450 of the 784 vectors, from 89 prototypes. 334 vectors have none.
-Name-That-Hash returns more candidates than hashcat accepts for 469 vectors, fewer for 42,
-and the same number for 273. hashcat itself accepts 8.9 modes per vector on average (median
-1, max 34).
+| | before | after |
+| - | ------ | ----- |
+| false positives | 4,265 | 1,663 |
+| vectors with any | 450 | 227 |
+| prototypes producing any | 88 | 60 |
+| candidates | 17,384 | 14,782 |
 
-Leaders by prototype (false positives, hash types in the prototype, regex):
+Leaders by prototype before (false positives, hash types, regex):
 
 | false positives | hash types | regex |
 | --------------- | ---------- | ----- |
@@ -61,13 +98,28 @@ Leaders by prototype (false positives, hash types in the prototype, regex):
 | 472 | 34 | `^[a-f0-9]{64}(:.+)?$` |
 | 396 | 2 | `^[a-f0-9]+$` |
 | 297 | 24 | `^[a-f0-9]{128}(:.+)?$` |
-| 210 | 15 | `^\$luks\$1\$(?:(?:sha1\|sha256\|sha512)\$(?:aes\|serpent\|twofish\|blowfish)\|ripemd160\$(?:aes\|serpent\|twofish))\$[a-z0-9:-]{9,16}\$(?:128\|256\|512)\$\d{1,10}\$[a-f0-9]{64}\$(?:[a-f0-9]{1000}){128,512}\$[a-f0-9]{1024}$` |
-| 144 | 23 | `^[a-f0-9]{32}:[a-z0-9]+$` |
+| 216 | 23 | `^[a-f0-9]{32}:[a-z0-9]+$` |
+| 210 | 15 | `^\$luks\$1\$...` (the LUKS v1 prototype) |
 | 120 | 3 | `^[a-f0-9]{32}:.+$` |
 | 118 | 3 | `^[a-f0-9]{32}(?::.+)?$` |
 | 108 | 4 | `^[a-z0-9]{26,34}$` |
 
-Leaders by hashcat mode (false positives, mode, name):
+Leaders by prototype after:
+
+| false positives | hash types | regex |
+| --------------- | ---------- | ----- |
+| 1296 | 36 | `^[a-f0-9]{1024}$` |
+| 108 | 23 | `^[a-f0-9]{32}:[a-z0-9]+$` |
+| 55 | 27 | `^[a-f0-9]{40}(:.+)?$` |
+| 37 | 1 | `^(([^\\:*?"<>|\n]+:)|(M\$.+#))?[a-f0-9]{32}(:[^\\\/:*?"<>|\n]+)?$` |
+| 28 | 4 | `^[a-z0-9]{26,34}$` |
+| 27 | 28 | `^\$veracrypt\$[a-f0-9]{128}\$[a-f0-9]{896}$` |
+| 16 | 5 | `^[a-z0-9]{34}$` |
+| 6 | 2 | `^\$2a\$[0-9]{1,}\$...` (bcrypt) |
+| 5 | 1 | `^\$pdf\$[0-9]{1,}\*...` (PDF 1.1-1.3) |
+| 4 | 2 | `^[a-f0-9]+$` |
+
+Leaders by hashcat mode before (false positives, mode, name):
 
 | false positives | mode | name |
 | --------------- | ---- | ---- |
@@ -82,95 +134,73 @@ Leaders by hashcat mode (false positives, mode, name):
 | 42 | 190 | LinkedIn |
 | 40 | 26403 | AES-256-ECB NOKDF (PT = $salt, key = $pass) |
 
-The raw-hex prototypes lead. `^[a-f0-9]{1024}$` has 36 hash types and matches the 36
-TrueCrypt and VeraCrypt legacy headers; `hashcat --identify` accepts none of those headers,
-so all 1,296 are false positives. `^[a-f0-9]+$` (WPA-EAPOL-PBKDF2 and WPA-EAPOL-PMK)
-matches every all-hex vector: 198 of them. The 40-, 64- and 128-hex prototypes match 42, 51
-and 38 vectors. The LUKS v1 prototype has 15 hash types and matches 15 of the 17 LUKS
-headers; hashcat accepts one mode per header, so the other 14 count as false positives (210).
+Leaders by hashcat mode after:
 
-## Misses (65)
+| false positives | mode | name |
+| --------------- | ---- | ---- |
+| 42 | 190 | LinkedIn |
+| 37 | 31500 | Domain Cached Credentials (DCC), MS Cache (NT) |
+| 36 | 13783 | VeraCrypt Streebog-512 + XTS 1536 bit + boot-mode (legacy) |
+| 36 | 13782 | VeraCrypt Streebog-512 + XTS 1024 bit + boot-mode (legacy) |
+| 36 | 13781 | VeraCrypt Streebog-512 + XTS 512 bit + boot-mode (legacy) |
+| 36 | 13773 | VeraCrypt Streebog-512 + XTS 1536 bit (legacy) |
+| 36 | 13772 | VeraCrypt Streebog-512 + XTS 1024 bit (legacy) |
+| 36 | 13771 | VeraCrypt Streebog-512 + XTS 512 bit (legacy) |
+| 36 | 13763 | VeraCrypt SHA256 + XTS 1536 bit + boot-mode (legacy) |
+| 36 | 13762 | VeraCrypt SHA256 + XTS 1024 bit + boot-mode (legacy) |
 
-54 modes are not in the database at all; 11 are in the database but the regex does not match
-hashcat's example hash.
+What the validators removed, by mode: 6000 RIPEMD-160 261 -> 0, 1420 sha256($salt.$pass)
+231 -> 0, 2500 and 2501 198 each -> 2 each, 31500 61 -> 37, 31700 and 21900 59 each -> 0,
+4600 42 -> 13, 26401-26403 40 each -> 0. By prototype: the 64-hex and 128-hex prototypes
+472 and 297 -> 0, the LUKS v1 prototype 210 -> 0, `^[a-f0-9]{32}:.+$` 120 -> 0,
+`^[a-f0-9]{32}(?::.+)?$` 118 -> 0, `^[a-f0-9]+$` 396 -> 4, `^[a-f0-9]{40}(:.+)?$` 537 -> 55.
 
-| mode | hashcat name | why |
-| ---- | ------------ | --- |
-| 12 | PostgreSQL | not in the database |
-| 2630 | md5(md5($pass.$salt)) | not in the database |
-| 3730 | md5($salt1.strtoupper(md5($salt2.$pass))) | not in the database |
-| 4410 | md5(sha1($pass).$salt) | not in the database |
-| 4420 | md5(sha1($pass.$salt)) | not in the database |
-| 4430 | md5(sha1($salt.$pass)) | not in the database |
-| 17240 | PKZIP (Streaming) | not in the database |
-| 17500 | SHA3-384 | not in the database |
-| 18000 | Keccak-512 | not in the database |
-| 20710 | sha256(sha256($pass).$salt) | not in the database |
-| 21310 | md5($salt1.sha1($salt2.$pass)) | not in the database |
-| 21400 | sha256(sha256_bin($pass)) | not in the database |
-| 22200 | Citrix NetScaler (SHA512) | not in the database |
-| 22600 | Telegram Desktop < v2.1.14 (PBKDF2-HMAC-SHA1) | not in the database |
-| 24300 | sha1($salt.sha1($pass.$salt)) | not in the database |
-| 24500 | Telegram Desktop >= v2.1.14 (PBKDF2-HMAC-SHA512) | not in the database |
-| 24900 | Dahua Authentication MD5 | not in the database |
-| 27100 | NetNTLMv2 (NT) | not in the database |
-| 30000 | Python Werkzeug MD5 (HMAC-MD5 (key = $salt)) | not in the database |
-| 30120 | Python Werkzeug SHA256 (HMAC-SHA256 (key = $salt)) | not in the database |
-| 30500 | md5(md5($salt).md5(md5($pass))) | not in the database |
-| 30600 | bcrypt(sha256($pass)) | not in the database |
-| 31800 | 1Password, mobilekeychain (1Password 8) | not in the database |
-| 32800 | md5(sha1(md5($pass))) | not in the database |
-| 33000 | md5($salt1.$pass.$salt2) | not in the database |
-| 33800 | WBB4 (Woltlab Burning Board) [bcrypt(bcrypt($pass))] | not in the database |
-| 34800 | BLAKE2b-256 | not in the database |
-| 34810 | BLAKE2b-256($pass.$salt) | not in the database |
-| 34820 | BLAKE2b-256($salt.$pass) | not in the database |
-| 36100 | yescrypt | not in the database |
-| 40009 | sha224($pass.$salt) | not in the database |
-| 40010 | sha224($salt.$pass) | not in the database |
-| 40015 | AIX {ssha256} | not in the database |
-| 40016 | AIX {ssha512} | not in the database |
-| 40017 | AIX {ssha1} | not in the database |
-| 40019 | GRUB 2 | not in the database |
-| 40020 | Drupal7 | not in the database |
-| 40021 | Cisco-IOS $8$ (PBKDF2-SHA256) | not in the database |
-| 40022 | Django (PBKDF2-SHA256) | not in the database |
-| 40023 | SAP CODVN H (PWDSALTEDHASH) iSSHA-1 | not in the database |
-| 40024 | PBKDF2-HMAC-SHA256 | not in the database |
-| 40026 | PrestaShop | not in the database |
-| 40033 | Atlassian (PBKDF2-HMAC-SHA1) | not in the database |
-| 40038 | Juniper/NetBSD sha1crypt | not in the database |
-| 40046 | sha256($salt.sha256($pass)) | not in the database |
-| 40047 | sha256(sha256($pass.$salt)) | not in the database |
-| 40049 | sha256($salt.sha256_bin($pass)) | not in the database |
-| 40067 | sha512(sha512($pass).$salt) | not in the database |
-| 40068 | sha512(sha512_bin($pass).$salt) | not in the database |
-| 40071 | md5($salt.md5($pass).$salt) | not in the database |
-| 40075 | Citrix NetScaler (PBKDF2-HMAC-SHA256) | not in the database |
-| 40076 | sha224(sha224($pass)) | not in the database |
-| 40077 | sha224(sha1($pass)) | not in the database |
-| 40176 | Tiger-192,4 | not in the database |
-| 1711 | SSHA-512(Base64), LDAP {SSHA512} | regex does not match (SSHA-512(Base64), LDAP(SSHA-512)) |
-| 3711 | MediaWiki B type | regex does not match (MediaWiki) |
-| 4800 | iSCSI CHAP authentication, MD5(CHAP) | regex does not match (MD5(Chap), iSCSI CHAP Authentication) |
-| 5500 | NetNTLMv1 / NetNTLMv1+ESS | regex does not match (NetNTLMv1-VANILLA / NetNTLMv1+ESS) |
-| 6800 | LastPass + LastPass sniffed | regex does not match (Lastpass) |
-| 7300 | IPMI2 RAKP HMAC-SHA1 | regex does not match (IPMI2 RAKP HMAC-SHA1) |
-| 13600 | WinZip | regex does not match (WinZip) |
-| 23400 | Bitwarden | regex does not match (Bitwarden) |
-| 29544 | LUKS v1 RIPEMD-160 + Blowfish | regex does not match (LUKS v1 RIPEMD-160 + Blowfish) |
-| 40031 | PBKDF2-HMAC-MD5 | regex does not match (PBKDF2-HMAC-MD5) |
-| 40034 | PBKDF2-HMAC-SHA512 | regex does not match (PBKDF2-HMAC-SHA512) |
+Most of that is the field count. A salted hash type such as sha256($salt.$pass) (1410/1420)
+is in the same prototype as the unsalted SHA-256 (1400), and the prototype's regex makes
+the salt optional; its validator needs the second field, so it is no longer returned for a
+bare 64-hex hash. The same holds for the 40-hex and 128-hex prototypes, for the
+`32hex:salt` prototypes (the 3-field modes 31700 and 21900 no longer match a 2-field hash),
+for the LUKS v1 modes (each needs its own hash and cipher in the signature) and for the WPA
+hccapx modes (786 hex characters, `48435058` then `04000000`).
 
 ## What validation cannot fix
 
+The 1,663 that remain:
+
+| false positives | cause |
+| --------------- | ----- |
+| 1,296 | TrueCrypt and VeraCrypt legacy headers (36 modes, 36 vectors each). Binary modules (`OPTS_TYPE_BINARY_HASHFILE`), which `hashcat --identify` skips, so it accepts none of them. |
+| 108 | modes 3720, 3721 and 4210, which only hashcat-legacy has; 8.1.0 has no module for them. |
+| 55 | 190 LinkedIn (42) and 4600 triple SHA-1 (13), dropped from hashcat 8.1.0. |
+| 44 | Bitcoin WIF (28501/28502/30901/30902, 28505/28506/30905/30906): base58 that must decode to a 25-byte key with a valid checksum and version byte. |
+| 37 | 31500 DCC MS Cache (NT), `OPTS_TYPE_AUTODETECT_DISABLE`, which `--identify` skips. |
+| 27 | VeraCrypt legacy (28 modes): same tokenizer, the module checks the header's parameters after it. |
+| 6 | bcrypt's bridged duplicates 75000 and 79000. |
+| 5 | PDF 10410, 10510 and 25400: same shape as 10400 and 10500. |
+| 4 | WPA 2500 and 2501 on the two hccapx vectors (binary, `--identify` accepts nothing for them). |
+| 81 | single-vector false positives from prototypes whose hash types hashcat rejects for that one string. |
+
 Raw hex families are indistinguishable by shape. A 32-hex string is MD5, NTLM, MD4, Double
 MD5 and 95 other hash types in Name-That-Hash's database, and `hashcat --identify` accepts 23
-modes for the MD5 example hash (0, 900, 1000, 70, 2600, ...). Name-That-Hash returns 99
-candidates for it, 14 of which hashcat rejects. Validation of field counts, lengths and
-charsets cannot separate MD5 from NTLM from MD4 because they have the same shape; only the
-order of the results can. The same holds for 40-hex (SHA-1 and friends), 64-hex (SHA-256 and
-friends) and 128-hex (SHA-512 and friends).
+modes for the MD5 example hash (0, 900, 1000, 70, 2600, ...). Validation of field counts,
+lengths and charsets cannot separate MD5 from NTLM from MD4 because they have the same shape;
+only the order of the results can. The same holds for 40-hex (SHA-1 and friends), 64-hex
+(SHA-256 and friends) and 128-hex (SHA-512 and friends).
+
+## Performance
+
+Release build, `compute_hashes_for_api`, best of 5-10 runs on the same machine (load average
+about 2.5):
+
+| | before | after |
+| - | ------ | ----- |
+| 32-hex MD5 example, first call (compiles the 740 regexes) | 2.44 s | 2.37 s |
+| 32-hex MD5 example, warm call | 80 us | 77 us |
+| 767 fixture hashes under 100 KB | 407 ms | 426 ms |
+| all 784 fixture hashes (17 LUKS headers, 129-513 KB each) | 5.93 s | 5.68 s |
+
+The validators cost about 5% on the small hashes and nothing measurable on the LUKS
+headers, where the regex dominates. The first call is regex compilation.
 
 ## Reproduce
 
@@ -180,6 +210,10 @@ python3 scripts/extract_hashcat_st_hashes.py /path/to/hashcat
 
 # hashcat v8.1.0 release binary (hashcat-8.1.0.7z); about 75 minutes with --jobs 4
 python3 scripts/hashcat_identify.py /path/to/hashcat-8.1.0/hashcat.bin --jobs 4
+
+# the validators in src/hashes.rs, from the same checkout
+python3 scripts/extract_hashcat_tokenizers.py /path/to/hashcat
+python3 scripts/add_hashcat_validators.py /path/to/hashcat
 
 # the numbers above
 cargo run --release --example hashcat_validation -- --summary
