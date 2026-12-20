@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0-alpha.2 (2026-12-20)
+
+- 741 more hash types: 314 hashcat modes, 109 John the Ripper formats and 318 John dynamic
+  subformats that 1.11.0 and 2.0.0-alpha.1 did not know (240 new prototypes: 444 in all, 1129
+  hash types). Each regex is made from the example hash of the hashcat module (`ST_HASH`) or the
+  John test vector, so a hash of that format is identified as it. The hashcat modes are the ones
+  missing from hashcat, except STDOUT (2000), Hash Recipe (4000) and Plaintext (99999), which are
+  not hashes.
+- `tests/added_hashes.rs` checks the example hash of each of the 741, and `tests/hashcat.rs` has
+  a test for each of the 314 new modes.
+
 ## 2.0.0-alpha.1 (2026-12-20)
 
 The first alpha, 2.0.0-alpha.1, is released (2026-12-20) with everything below; 2.0.0a1 on
