@@ -33,6 +33,7 @@ include = ["/src", "/LICENSE", "/README.md"]
 name = "name_that_hash"
 
 [dependencies]
+regex = "1"
 
 [[bin]]
 name = "nth"

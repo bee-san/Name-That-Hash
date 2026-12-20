@@ -3,6 +3,9 @@
 //! The Rust port of the Python package `name-that-hash` 1.x. The Python package (2.x) is
 //! this crate, through the extension module `name_that_hash._nth` (py/).
 
+pub mod hash_info;
+pub mod hashes;
+
 /// Runs the `nth`/`name-that-hash` command with `argv` (the program name, then the
 /// arguments) and returns its exit code.
 pub fn cli_main<I, T>(argv: I) -> i32
