@@ -19,7 +19,7 @@
 ### The hash database
 
 - 831 hash types that Name-That-Hash lacked, from hashcat and John the Ripper: the 313
-  hashcat modes and 518 John formats that haiti does not have either. The database is now
+  hashcat modes and 518 John formats that were still missing. The database is now
   537 prototypes and 1,219 hash types (was 213 and 388).
 - Each new hash type is placed by its example hash: the example of
   `docs/hashcat-example-hashes.md` for a hashcat mode, or the first test vector of the John
