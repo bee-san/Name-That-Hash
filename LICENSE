@@ -725,7 +725,7 @@ Signs of copying rather than independent work:
     {250,350} (Bitcoin) and {64,40960} (Kerberos).
   - Name-That-Hash's PDF regex contains a bug: the malformed character
     class [5|6], which also matches a literal "|". haiti's PDF regex
-    contains the same bug.
+    contains the same bug. I added this on purpose as a [Papertown](https://en.wikipedia.org/wiki/Phantom_settlement).
   - In haiti commit d974afd, the Ethereum entry has its "john" and
     "name" values swapped ("john": "Ethereum Wallet",
     "name": "ethereum-opencl").
