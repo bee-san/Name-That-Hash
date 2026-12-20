@@ -10,23 +10,56 @@ const PRECACHE = [
   "./og.png",
 ];
 
+async function precache() {
+  const cache = await caches.open(CACHE);
+  // cache: "reload" so a new deploy is not served from the HTTP cache
+  await cache.addAll(PRECACHE.map((url) => new Request(url, { cache: "reload" })));
+  await self.skipWaiting();
+}
+
+async function deleteOldCaches() {
+  const keys = await caches.keys();
+  const old = keys.filter((key) => key !== CACHE);
+  await Promise.all(old.map((key) => caches.delete(key)));
+  await self.clients.claim();
+}
+
+// Pages are fetched from the network first, so a new deploy is picked up on the next visit;
+// the cache is the fallback when offline.
+async function networkFirst(request) {
+  try {
+    const response = await fetch(request);
+    const copy = response.clone();
+    const cache = await caches.open(CACHE);
+    await cache.put("./index.html", copy);
+    return response;
+  } catch {
+    const cached = await caches.match("./index.html");
+    return cached ?? Response.error();
+  }
+}
+
+// Everything else is served from the cache, and cached the first time it is fetched.
+async function cacheFirst(request) {
+  const cached = await caches.match(request);
+  if (cached) {
+    return cached;
+  }
+  const response = await fetch(request);
+  if (response.ok) {
+    const copy = response.clone();
+    const cache = await caches.open(CACHE);
+    await cache.put(request, copy);
+  }
+  return response;
+}
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE)
-      // cache: "reload" so a new deploy is not served from the HTTP cache
-      .then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: "reload" }))))
-      .then(() => self.skipWaiting()),
-  );
+  event.waitUntil(precache());
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim()),
-  );
+  event.waitUntil(deleteOldCaches());
 });
 
 self.addEventListener("fetch", (event) => {
@@ -34,32 +67,9 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) {
     return;
   }
-  // Pages are fetched from the network first, so a new deploy is picked up on the next visit;
-  // the cache is the fallback when offline. Everything else is served from the cache.
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put("./index.html", copy));
-          return response;
-        })
-        .catch(() => caches.match("./index.html")),
-    );
+    event.respondWith(networkFirst(request));
     return;
   }
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) {
-        return cached;
-      }
-      return fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      });
-    }),
-  );
+  event.respondWith(cacheFirst(request));
 });

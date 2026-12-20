@@ -10,4 +10,5 @@ self.onmessage = async (event) => {
   self.postMessage({ id, result: identify(text, extreme, base64, popular) });
 };
 
-ready.then(() => self.postMessage({ ready: true, version: version() }));
+await ready;
+self.postMessage({ ready: true, version: version() });

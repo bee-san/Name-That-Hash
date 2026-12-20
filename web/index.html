@@ -177,7 +177,11 @@ function start() {
 }
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch((error) => console.warn("service worker", error));
+  try {
+    await navigator.serviceWorker.register("./sw.js");
+  } catch (error) {
+    console.warn("service worker", error);
+  }
 }
 </script>
 </body>
