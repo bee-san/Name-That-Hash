@@ -43,6 +43,7 @@ clap = { version = "4.5", features = ["derive"] }
 indexmap = "2"
 log = "0.4"
 regex = "1"
+regex-syntax = "0.8"
 
 [[bin]]
 name = "nth"

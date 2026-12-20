@@ -39,6 +39,11 @@ jobs:
         run: |
           cargo build --locked --release --bin nth
           node scripts/wasm_smoke.mjs target/release/nth
+      - name: Version the service worker cache
+        run: |
+          VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
+          sed -i "s/__VERSION__/${VERSION}-${GITHUB_SHA::7}/" web/sw.js
+          grep -q "const CACHE = \"nth-${VERSION}-${GITHUB_SHA::7}\";" web/sw.js
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: web

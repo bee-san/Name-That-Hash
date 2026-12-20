@@ -42,7 +42,7 @@ impl NameThatHash {
         let mut output = Vec::new();
         for prototype in self.prototypes {
             if prototype.is_match_anywhere(chash) {
-                log::debug!("Found all matched a regex {}", prototype.regex);
+                log::debug!("Found all matched a regex {}", prototype.regex());
                 output.extend(prototype.modes.iter().copied());
             }
         }
