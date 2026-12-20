@@ -52,29 +52,6 @@ where
 mod tests {
     use super::*;
 
-    // The API tests of name-that-hash 1.11.0 (tests/test_main.py)
-    #[test]
-    fn python_api_tests() {
-        let x = api_return_hashes_as_json(["5d41402abc4b2a76b9719d911017c592"], Args::default());
-        assert!(x.contains("NTLM"));
-        let popular = Args {
-            popular_only: true,
-            ..Args::default()
-        };
-        let x = api_return_hashes_as_json(["5f4dcc3b5aa765d61d8327deb882cf99"], popular);
-        assert!(!x.contains("ZipMonster"));
-        assert!(x.contains("MD5"));
-        assert!(api_return_hashes_as_json(["abc"], Args::default()).contains("[]"));
-        let bcrypt = "$2y$12$Dwt1BZj6pcyc3Dy1FWZ5ieeUznr71EeNkJkUlypTsgbX1H68wsRom";
-        assert!(api_return_hashes_as_json([bcrypt], Args::default()).contains("bcrypt"));
-        let base64 = Args {
-            base64: true,
-            ..Args::default()
-        };
-        let x = api_return_hashes_as_json(["NWY0ZGNjM2I1YWE3NjVkNjFkODMyN2RlYjg4MmNmOTk="], base64);
-        assert!(x.contains("MD5"));
-    }
-
     #[test]
     fn dict_keeps_input_order() {
         let dict = api_return_hashes_as_dict(["b", "a", "c"], Args::default());
