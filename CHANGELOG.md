@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.0.0-alpha.2 (2026-12-20)
+
+### The hash database
+
+- 831 hash types that Name-That-Hash lacked, from hashcat and John the Ripper: the 313
+  hashcat modes and 518 John formats that haiti does not have either. The database is now
+  537 prototypes and 1,219 hash types (was 213 and 388).
+- Each new hash type is placed by its example hash: the example of
+  `docs/hashcat-example-hashes.md` for a hashcat mode, or the first test vector of the John
+  format (`john --list=format-tests`). Its regex is the shape of that example: hex and
+  base64 runs become character classes and the rest is literal. A hash type whose example
+  already matched a prototype joins that prototype.
+- `tests/added_hashes.rs` checks that the example of each of the 831 is identified as it,
+  and `tests/hashcat.rs` has a test for each of the 313 new hashcat modes.
+
 ## 2.0.0-alpha.1 (2026-12-20)
 
 The first alpha, 2.0.0-alpha.1, is released (2026-12-20) with everything below; 2.0.0a1 on

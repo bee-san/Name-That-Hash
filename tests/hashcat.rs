@@ -1538,3 +1538,2190 @@ fn test_hashcat_16700() {
     let x = api_return_hashes_as_json(["$fvde$1$16$84286044060108438487434858307513$20000$f1620ab93192112f0a23eea89b5d4df065661f974b704191"], Args::default());
     assert!(x.contains("\"hashcat\": 16700,"));
 }
+
+#[test]
+fn test_hashcat_24() {
+    let x = api_return_hashes_as_json(["e983672a03adcc9767b24584338eb378:00"], Args::default());
+    assert!(x.contains("\"hashcat\": 24,"));
+}
+
+#[test]
+fn test_hashcat_70() {
+    let x = api_return_hashes_as_json(["2303b15bfa48c74a74758135a0df1201"], Args::default());
+    assert!(x.contains("\"hashcat\": 70,"));
+}
+
+#[test]
+fn test_hashcat_125() {
+    let x = api_return_hashes_as_json(
+        ["83377286015bcebb857b23b94331e2b316b6ecbe9fbf26c4fc"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 125,"));
+}
+
+#[test]
+fn test_hashcat_170() {
+    let x = api_return_hashes_as_json(
+        ["b9798556b741befdbddcbf640d1dd59d19b1e193"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 170,"));
+}
+
+#[test]
+fn test_hashcat_501() {
+    let x = api_return_hashes_as_json(["3u+UR6n8AgABAAAAHxxdXKmiOmUoqKnZlf8lTOhlPYy93EAkbPfs5+49YLFd/B1+omSKbW7DoqNM40/EeVnwJ8kYoXv9zy9D5C5m5A=="], Args::default());
+    assert!(x.contains("\"hashcat\": 501,"));
+}
+
+#[test]
+fn test_hashcat_1470() {
+    let x = api_return_hashes_as_json(
+        ["9e9283e633f4a7a42d3abc93701155be8afe5660da24c8758e7d3533e2f2dc82"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 1470,"));
+}
+
+#[test]
+fn test_hashcat_1770() {
+    let x = api_return_hashes_as_json(["79bba09eb9354412d0f2c037c22a777b8bf549ab12d49b77d5b25faa839e4378d8f6fa11aceb6d9413977ae5ad5d011568bad2de4f998d75fd4ce916eda83697"], Args::default());
+    assert!(x.contains("\"hashcat\": 1770,"));
+}
+
+#[test]
+fn test_hashcat_2000() {
+    let x = api_return_hashes_as_json(["hashcat"], Args::default());
+    assert!(x.contains("\"hashcat\": 2000,"));
+}
+
+#[test]
+fn test_hashcat_2310() {
+    let x = api_return_hashes_as_json(["$openssl-pbkdf2$0$2$10000$8$8f27a82e7c38f7cb$b758cd41fa1284ba819440c50a992e926546806569fac48b8de674da4e983164$0$48$5f60d1695bb0f9f4619a2eff919fb350b758cd41fa1284ba819440c50a992e926546806569fac48b8de674da4e983164$1$hashcat"], Args::default());
+    assert!(x.contains("\"hashcat\": 2310,"));
+}
+
+#[test]
+fn test_hashcat_4000() {
+    let x = api_return_hashes_as_json(["N/A"], Args::default());
+    assert!(x.contains("\"hashcat\": 4000,"));
+}
+
+#[test]
+fn test_hashcat_4510() {
+    let x = api_return_hashes_as_json(
+        ["9138d472fce6fe50e2a32da4eec4ecdc8860f4d5:hashcat1"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 4510,"));
+}
+
+#[test]
+fn test_hashcat_4520() {
+    let x = api_return_hashes_as_json(["59b80a295392eedb677ca377ad7bf3487928df96:136472340404074825440760227553028141804855170538"], Args::default());
+    assert!(x.contains("\"hashcat\": 4520,"));
+}
+
+#[test]
+fn test_hashcat_4522() {
+    let x = api_return_hashes_as_json(
+        ["9038129c474caa3f0de56f38db84033d0fe1d4b8:365563602032"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 4522,"));
+}
+
+#[test]
+fn test_hashcat_4711() {
+    let x = api_return_hashes_as_json(
+        ["53c724b7f34f09787ed3f1b316215fc35c789504:hashcat1"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 4711,"));
+}
+
+#[test]
+fn test_hashcat_4900() {
+    let x = api_return_hashes_as_json(
+        ["75d280ca9a0c2ee18729603104ead576d9ca6285:347070"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 4900,"));
+}
+
+#[test]
+fn test_hashcat_5000() {
+    let x = api_return_hashes_as_json(
+        ["05ac0c544060af48f993f9c3cdf2fc03937ea35b:232725102020"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 5000,"));
+}
+
+#[test]
+fn test_hashcat_7401() {
+    let x = api_return_hashes_as_json(["$mysql$A$005*F9CC98CE08892924F50A213B6BC571A2C11778C5*625479393559393965414D45316477456B484F41316E64484742577A2E3162785353526B7554584647562F"], Args::default());
+    assert!(x.contains("\"hashcat\": 7401,"));
+}
+
+#[test]
+fn test_hashcat_9000() {
+    let x = api_return_hashes_as_json(["0a3f352686e5eb5be173e668a4fff5cd5df420927e1da2d5d4052340160637e3e6a5a92841a188ed240e13b919f3d91694bd4c0acba79271e9c08a83ea5ad387cbb74d5884066a1cb5a8caa80d847079168f84823847c631dbe3a834f1bc496acfebac3bff1608bf1c857717f8f428e07b5e2cb12aaeddfa83d7dcb6d840234d08b84f8ca6c6e562af73eea13148f7902bcaf0220d3e36eeeff1d37283dc421483a2791182614ebb"], Args::default());
+    assert!(x.contains("\"hashcat\": 9000,"));
+}
+
+#[test]
+fn test_hashcat_10810() {
+    let x = api_return_hashes_as_json(["ca1c843a7a336234baf9db2e10bc38824ce523402fbd7741286b1602bdf6cb869a45289bb9fb706bd404b9f3842ff729:2746460797049820734631508"], Args::default());
+    assert!(x.contains("\"hashcat\": 10810,"));
+}
+
+#[test]
+fn test_hashcat_10820() {
+    let x = api_return_hashes_as_json(["63f63d7f82d4a4cb6b9ff37a6bc7c5ec39faaf9c9078551f5cbf7960e76ded87b643d37ac53c45bc544325e7ff83a1f2:93362"], Args::default());
+    assert!(x.contains("\"hashcat\": 10820,"));
+}
+
+#[test]
+fn test_hashcat_10830() {
+    let x = api_return_hashes_as_json(["3516a589d2ed4071bf5e36f22e11212b3ad9050b9094b23067103d51e99dcb25c4dc397dba8034fed11a8184acfbb699:577730514588712"], Args::default());
+    assert!(x.contains("\"hashcat\": 10830,"));
+}
+
+#[test]
+fn test_hashcat_10840() {
+    let x = api_return_hashes_as_json(["316e93ea8e04de3e5a909c53d36923a31a16c1b9e89b44201d6082f87ca49c5bca53cad65f685207db3ea2ccc7ca40f8:700067651"], Args::default());
+    assert!(x.contains("\"hashcat\": 10840,"));
+}
+
+#[test]
+fn test_hashcat_10870() {
+    let x = api_return_hashes_as_json(["48e61d68e93027fae35d405ed16cd01b6f1ae66267833b4a7aa1759e45bab9bba652da2e4c07c155a3d8cf1d81f3a7e8"], Args::default());
+    assert!(x.contains("\"hashcat\": 10870,"));
+}
+
+#[test]
+fn test_hashcat_11700() {
+    let x = api_return_hashes_as_json(
+        ["57e9e50caec93d72e9498c211d6dc4f4d328248b48ecf46ba7abfa874f666e36"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 11700,"));
+}
+
+#[test]
+fn test_hashcat_11800() {
+    let x = api_return_hashes_as_json(["5d5bdba48c8f89ee6c0a0e11023540424283e84902de08013aeeb626e819950bb32842903593a1d2e8f71897ff7fe72e17ac9ba8ce1d1d2f7e9c4359ea63bdc3"], Args::default());
+    assert!(x.contains("\"hashcat\": 11800,"));
+}
+
+#[test]
+fn test_hashcat_12200() {
+    let x = api_return_hashes_as_json(
+        ["$ecryptfs$0$1$4207883745556753$567daa975114206c"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 12200,"));
+}
+
+#[test]
+fn test_hashcat_12600() {
+    let x = api_return_hashes_as_json(["3f3473a071b1fb955544e80c81853ca0f1e4f9ee4ca3bf4d2a8a10b5ef5be1f6:6058321484538505215534207835727413038041028036676832416353152201"], Args::default());
+    assert!(x.contains("\"hashcat\": 12600,"));
+}
+
+#[test]
+fn test_hashcat_12900() {
+    let x = api_return_hashes_as_json(["15738301074686823451275227041071157383010746868234512752270410712bc4be900bf96ccf43c9852fff49b5f5874a9f6e7bf301686fa6d98286de151f15738301074686823451275227041071"], Args::default());
+    assert!(x.contains("\"hashcat\": 12900,"));
+}
+
+#[test]
+fn test_hashcat_13200() {
+    let x = api_return_hashes_as_json(["$axcrypt$*1*10467*9a7cd609bb262c738d9f0e4977039b94*ecbe0fd05a96fd2099d88a92eebb76c59d6837dfe55b3631"], Args::default());
+    assert!(x.contains("\"hashcat\": 13200,"));
+}
+
+#[test]
+fn test_hashcat_13300() {
+    let x = api_return_hashes_as_json(
+        ["$axcrypt_sha1$b89eaac7e61417341b710b727768294d"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 13300,"));
+}
+
+#[test]
+fn test_hashcat_13500() {
+    let x = api_return_hashes_as_json(["24eea51b53d02b4c5ff99bcb05a6847fdb2d9308:4f10a0de76e242040c28e9d3dd15c903343489c79765f9118c098c266b9ff505c95bd75bbe406ff3404849eea73930ad17937c0ba6fc3e7bb6d37362941318938b8af96d1292a310b3fd29a67e411ecb10d30247c99183a16951b3859054d4eba9dcd50709c7b21dee836d7ed195cc6b33317aeb557cc56392dc551faa8d5a0fb42212"], Args::default());
+    assert!(x.contains("\"hashcat\": 13500,"));
+}
+
+#[test]
+fn test_hashcat_13800() {
+    let x = api_return_hashes_as_json(["060a4a94cb2263bcefe74705bd0efe7643d09c2bc25fc69f6a32c1b8d5a5d0d9:4647316184156410832507278642444030512402463246148636510356103432440257733102761444262383653100802140838605535187005586063548643765207865344068042278454875021452355870320020868064506248840047414683714173748364871633802572014845467035357710118327480707136422"], Args::default());
+    assert!(x.contains("\"hashcat\": 13800,"));
+}
+
+#[test]
+fn test_hashcat_13900() {
+    let x = api_return_hashes_as_json(
+        ["058c1c3773340c8563421e2b17e60eb7c916787e:827500576"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 13900,"));
+}
+
+#[test]
+fn test_hashcat_14000() {
+    let x = api_return_hashes_as_json(["53b325182924b356:1412781058343178"], Args::default());
+    assert!(x.contains("\"hashcat\": 14000,"));
+}
+
+#[test]
+fn test_hashcat_14100() {
+    let x = api_return_hashes_as_json(["4c29eea59d8db1e7:7428288455525516"], Args::default());
+    assert!(x.contains("\"hashcat\": 14100,"));
+}
+
+#[test]
+fn test_hashcat_14400() {
+    let x = api_return_hashes_as_json(
+        ["fcdc7ec700b887e8eaebf94c2ec52aebb5521223:63038426024388230227"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 14400,"));
+}
+
+#[test]
+fn test_hashcat_14500() {
+    let x = api_return_hashes_as_json(["$cryptoapi$9$2$03000000000000000000000000000000$00000000000000000000000000000000$d1d20e91a8f2e18881dc79369d8af761"], Args::default());
+    assert!(x.contains("\"hashcat\": 14500,"));
+}
+
+#[test]
+fn test_hashcat_14900() {
+    let x = api_return_hashes_as_json(["7090b6b9:04223875"], Args::default());
+    assert!(x.contains("\"hashcat\": 14900,"));
+}
+
+#[test]
+fn test_hashcat_15000() {
+    let x = api_return_hashes_as_json(["bfa9fe5a404faff8b0d200385e26b783a163e475869336029d3ebaccaf02b5f16e4949279e8a33b942ab647f8f19a83dbe89a6d39dd6d8f84812de7d2e556767:6422386434050716105781561510557063652302782465168686858312232148"], Args::default());
+    assert!(x.contains("\"hashcat\": 15000,"));
+}
+
+#[test]
+fn test_hashcat_15400() {
+    let x = api_return_hashes_as_json(
+        ["$chacha20$*0400000000000003*16*0200000000000001*5152535455565758*6b05fe554b0bc3b3"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 15400,"));
+}
+
+#[test]
+fn test_hashcat_15500() {
+    let x = api_return_hashes_as_json(["$jksprivk$*338BD2FBEBA7B3EF198A4CBFC6E18AFF1E229367*5225850113575146134463704406336350011656*D5253EB151EB92DC73E542D8C0A4D7A848A5B0C0E370E625E6547D4E6F23416FC85A27BC295731B8021CDFBD003551C66C434FFBC87DACAD1FDF39022320034A2F86E779F2B1B3325428A666518FA89507AD63E15FD9C57B9E36EF5B642A2F448A9A3F09B79AD93D65F46B8692CD07539FD140146F8F219DC262971AF019E18EDC16C3C240569E1673F4D98BC818CCF28298D5A7BFF038A663DD10FE5E48643C3217C237D342164E2D41EF15075431FBD5B34800E5AE7EB80FAA5AE9982A55F35379AA7B31217E7F1C5F1964A15024A305AE4B3981FE1C80C163BC38ECA5581F11867E5C34C5D124D0367B3737E5E5BB14D2CAB26A698C8DAAB755C82BA6B823BCAECDD4A89C831651ACE5A6029FD0D3515C5D1D53AD8B9062CE8C445373862035CBBF60D490CA2E4975EE6E0358EC32E871FAB15347E3032E21F30F543BAAB01D779BA833CA0B8C7591B42C7C59A8FDD46D7DECEC0E91ADBF331177605E7830ABED62FAD7D5D806D8EFD01C38765940B7F97168FC72C39BF4C98F944FFC310CA8F4EB1D0F960F352CC5E2BB23A1EB221072A5471EDA2CE81C04595B8D37088CFB5C14F6A4A881AD12125DEFBB8154EB4C130AB7FD9933FD36DF1A6A26B51AB169866788678FCED988C8E017CA84354F487A5508210181AFB8B3AD0753E3E28BE674DFBD4E4FBDFD1E30D592F4EA3A77A2F0F5CF9A175DBC590EF5D42971A39918F12B92DCD8BFD56BE9A3459856B5587603C7B53062663A4C8894BBC9894FB1663BF30F32D907664328138B7A50EAC7F8E3183D74562A5C90FE1889AC4C5FE43EBEB8974563B6682F92591ECA4FA0DA72236C3851DA102DB6BA0CC07BFD32F7E962AB0EDCF4A8DEA6525174F5BB5C021E2A9A3F7F761E9CA90B6E27FB7E55CD91DA184FAC5E534E8AD25314C56CE5796506A0CA70881782F9C5147D87705065D68BD67D2B0344205BA6445D562273690004CA5A303274FB283A75F49BA968D7947943AA98F2AF9CB8253B425B86225E7395A331AC4CB1B1700C64D4F458D5D642C54148AE6DA41D9E26657D331B157D76042C2CF3057B83997C23D8BF68FB3C7337CAFB8B324AD0DF7A80B554B4D7F9AD6ED527E7932F1741A573C152A41610F6517E3F4A3BC6B66685871A7CE3795C559BD47CDB8E34CB2C1DFE980518D79E2078C258C54F312EB38609F640E7DC013E0F2A16A25BB5971882B4308D27930CA99FEC231AE927B62215A1B56098C362B7F20593953B29428681875070E84BF5B60BEA3948127151634123DA77C814AAD54CE10905763C8C19BC191C0C40458C809402E1957C4C05C4EAE27576B2D30593F7FDCC9A248DB5DB23CF2FA22A92C016090F611690BF0AB5B8B2866ED25F345EFE85DF3311C9E91C37CEE709CF16E7CB09D01BECD2961D094C02D42EC85BF47FAB1B67A13B9A1741C15F7156D57A71BFFABB03B71E69707913A5C136B3D69CE3F71ABFE376F0A21D723FFA2E60AC180689D3E8AF4348C9F555CD897387327FC8BA2B9C51A7298547E556A11A60441EF5331A1BFB847A3D23DD9F7C50E636A2C6309BC82E1A8852F5A8569B6D93*14*78D6A2424484CF5149932B7EA8BF*test"], Args::default());
+    assert!(x.contains("\"hashcat\": 15500,"));
+}
+
+#[test]
+fn test_hashcat_15800() {
+    let x = api_return_hashes_as_json(["$xchain$*1024*000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f*3ce156b0a3960af99263a7ab09f420f6d556427b905edee06ce4563ea049d39ef11eaac4f3420dc6f7a367751cd69a19fe9337bf6181457a00ec238f1d0f0a2838f8b584513738a82e071e*97ac65d0d9fc3ec6c4895c00fbb4920af4b936a1b338af33eed30ff15b3b1d52"], Args::default());
+    assert!(x.contains("\"hashcat\": 15800,"));
+}
+
+#[test]
+fn test_hashcat_16000() {
+    let x = api_return_hashes_as_json(["pfaRCwDe0U"], Args::default());
+    assert!(x.contains("\"hashcat\": 16000,"));
+}
+
+#[test]
+fn test_hashcat_16100() {
+    let x = api_return_hashes_as_json(
+        ["$tacacs-plus$0$5fde8e68$4e13e8fb33df$c006"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 16100,"));
+}
+
+#[test]
+fn test_hashcat_16200() {
+    let x = api_return_hashes_as_json(["$ASN$*1*20000*80771171105233481004850004085037*d04b17af7f6b184346aad3efefe8bec0987ee73418291a41"], Args::default());
+    assert!(x.contains("\"hashcat\": 16200,"));
+}
+
+#[test]
+fn test_hashcat_16400() {
+    let x = api_return_hashes_as_json(
+        ["{CRAM-MD5}5389b33b9725e5657cb631dc50017ff100000000000000000000000000000000"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 16400,"));
+}
+
+#[test]
+fn test_hashcat_18100() {
+    let x = api_return_hashes_as_json(
+        ["597056:3600:613004:1234567890:322664:9876543210"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 18100,"));
+}
+
+#[test]
+fn test_hashcat_18300() {
+    let x = api_return_hashes_as_json(["$fvde$2$16$58778104701476542047675521040224$20000$39602e86b7cea4a34f4ff69ff6ed706d68954ee474de1d2a9f6a6f2d24d172001e484c1d4eaa237d"], Args::default());
+    assert!(x.contains("\"hashcat\": 18300,"));
+}
+
+#[test]
+fn test_hashcat_18410() {
+    let x = api_return_hashes_as_json(["$odf$*2*3*65536*4*12dd485f9c07259f7a5a6d355bb5a23a*36a3b740e7e7d8d3cf8cc5db*539ba3586c94feaf97090df2acda3c8564643e3f83470750538f7c46609b8189591d4db36937adfd932e57649f509d5f0ddd7c2b48b2d5a1272871787433df1e06a2294fe823a5ee7ba11b3b4a697e0fd5ece1b017c146a2464ffbfd0208476545607fb6b6ab52e7a1841b3776bdfed2397cd8240674e4e77b12e6d85f89b5336a21400d530096865ce392f2b7386224b3b31ff605e3b6c41ed8d84f4fd0b51e9bbd576864d8967a6d9ecbf5f37a93324125345347880259dd936b7a947257401a9146efb44f4696bbee048462d95e111dd4f7941cbb7c60084f03acdcc66aeb021b63bab494a77f33f10eeee4ba1a8a00a89426848bce975ddfbc18a3078ac432d290e36eabb6125898541301c81d250dafb38d83a3ff1121ca4f2d5299e38939cd26293c422df04bc88365f237e11246be74494aed7b358ce1b474b944b3cbeb6d922ef220952cb42952d243025e6cc096f5dc60c79b258406afbbf5e79ee3655ec1293648f0f066e9a55e92a8728bcd90537f9055721e6c974445a24f2c040d7a926c67ae4363f6a13a0c40e82c25b3508328d55aca86ced4287608b6526099f97ebb9d6c78d2f3c6a8d14ae1928d5ba2cce91f5b59f90dbc7b653f8153277508300d1ca2b9a9a5c04ed77216cbf5dbee0373f26eae4a28a33fff23960f43e713a65306f4819c1217ac87bdf9931f63f303e42f7e2c0dc147c4ef8ce9b8bd"], Args::default());
+    assert!(x.contains("\"hashcat\": 18410,"));
+}
+
+#[test]
+fn test_hashcat_18700() {
+    let x = api_return_hashes_as_json(["29937c08"], Args::default());
+    assert!(x.contains("\"hashcat\": 18700,"));
+}
+
+#[test]
+fn test_hashcat_19000() {
+    let x = api_return_hashes_as_json(
+        ["@m@75f6f129f9c9e77b6b1b78f791ed764a@8741857532330050"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 19000,"));
+}
+
+#[test]
+fn test_hashcat_19100() {
+    let x = api_return_hashes_as_json(
+        ["@s@0b365cab7e17ee1e7e1a90078501cc1aa85888d6da34e2f5b04f5c614b882a93@5498317092471604"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 19100,"));
+}
+
+#[test]
+fn test_hashcat_19200() {
+    let x = api_return_hashes_as_json(["@S@715df9e94c097805dd1e13c6a40f331d02ce589765a2100ec7435e76b978d5efc364ce10870780622cee003c9951bd92ec1020c924b124cfff7e0fa1f73e3672@2257314490293159"], Args::default());
+    assert!(x.contains("\"hashcat\": 19200,"));
+}
+
+#[test]
+fn test_hashcat_19300() {
+    let x = api_return_hashes_as_json(["630d2e918ab98e5fad9c61c0e4697654c4c16d73:18463812876898603420835420139870031762867:4449516425193605979760642927684590668549584534278112685644182848763890902699756869283142014018311837025441092624864168514500447147373198033271040848851687108629922695275682773136540885737874252666804716579965812709728589952868736177317883550827482248620334"], Args::default());
+    assert!(x.contains("\"hashcat\": 19300,"));
+}
+
+#[test]
+fn test_hashcat_19500() {
+    let x = api_return_hashes_as_json(
+        ["d7d5ea3e09391da412b653ae6c8d7431ec273ea2:238769868762:8962783556527653675"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 19500,"));
+}
+
+#[test]
+fn test_hashcat_20011() {
+    let x = api_return_hashes_as_json(["$diskcryptor$0*37f6252cf81f8049f68deb41de5becfb46851909e5d4f41f8f5da4c4dc830992c5e29905fa6e0cb755e42c6cfc0509a751a2a4f01fb884968c9fd18bc9007c1ee7e67d1b7cf0e23ba82235517b93db8ebcc96943eb90d782a210e38205af60388475386996c82a1d1dc6a9581057c264577b78f261870ec9cfb3c10a989c2cc8abb97ea18dc09b54d1723ebf74a0c6f9d1b1d6a633559d885d633243eb2108fa51b13aded97671c2281126ff74aae7f6ab9efa3f8a04cef5bcf6fad9d2f1d52275bdb5c12e402baad1f42390af081bea192d2f392bccd57eedfc6fb82b66839d02f6468eb32834980580121466873d8694195628ab46195a6eb06c8d06f9ec9d6093d91d440ae35d890a6f4d92d2cda4254dace1be9bdbaf979c011b28425cfb26803b66a85ee46f5b8bfe72ba16052775bbe28e22306d708143da0c1b5f20887967d1f26bd85112213d303035e0187cd2386db8d02dd2d30171c5276b69529d0de9851812a6ab726b27eb2a539a578fd53a98b64e65be8c0b98db42e266d755f9247706aa503d70d6e9ed3d2b0c81a653ca87dda4c94687e177380738ffe50fe43a08132aa8a898b482df6dd59cd3c3738c36f4d316d648667ae65841eeda636ce16e74668b635d261912d58d96e34843a61004a1b5b8ca4c3221ff8bdde75af488d32089b62dbb5b23aec9d8b6366746b8ed71868e691faf05fd288751f79875a474bf2c2f27d543b2f411aad3432776a1201c4e0e026f081d04b907e231cf59280689708357ab9a96734e104a59f6a9b9853f2702229408f7e1de9fa09e682b3f10ca1398bdadbc4586a0ca6cd75c51bd3793039bc1017ac14722f0007032b78d931e06a80c298b90f820c14f8fe597caf3212bac02da64b5a7517a5a33d32fb4debb9f4f7880d749ede9e60bbe9bb60c5ca344aa08ec60d5b1356ee78d7935efdf72da581dff8fb88f166b75d732a60ea3d4a5899d053bc93ca2d61e6c874ea5845de27f0fc1f93689de6233157912ca1174fc4652c70a49aa0fd47a76eca905619706c0d5b8a5331dbb01b18ca782b06c07656856049ebc3df24975a18ccf666583d8534cc4da34336d5bacb878674c19772b97d95c6bbf5b2f4e23f5b3f223990cd5ad6e639cf790253c524a518cd38036856b00c76a195983783c21f30f92acbd822a20f8201216273a03436eb73b7aeda816ef7c7b767f1449700e88979ad690b52e95f9e00cb5b8dac58503cb2be74f9f1c7a0f469095275c08c4cd11e38d249b083ffb46fee84a4e3caceec00ac54bcc62bf504674a39e01b5f081e513d6c54f305c4f76ed9d8be9dd3f6c143ab81f55c7928f3fea3ea1fb0852b3cc2180d0809b1b38e403acf4d03a507b3f940260af48e1e40cb77c54f386e72d56b2637464a1c49f30460dab6109f1c0d9a50dd64eaeb0a43974095e972149c1b06be3b3420cb445d68280678c4fd42616933828d1f69e3dd5ad231b0f9424a0d4a03b2b078468d8a3e8d72cff262d55d1cbf12925e6b510dfe0afdee35bfd6563b9d72a7c6e0106921dc7913d2573439c9d3999aff7bf0fb4cb8c4269c97315ab0eff22077b5e3107c6779136a4ebc5be5d0ba3dafa2d91423ecc78541088b27cfe0782262aba458acc6a4bb73831591d663ab9081a9bda29036127cc29c29f47edb32c813ba126b85fe5458a215deb017221bd5888db5b3bf7e2096692579d38f9d615b5b0b1415deac13937d5359de70b28ed3817669a955c0852a2bf1dc602c6d37a29d576dc5d748e678d35812d8cef3faba407de7e294034d7a34bd9dc3cf4df3b32fad4b9c0ebd253673df0f1e53c17a2e6159f73bd24e3ab0acbb89e12832816e1fc87103e7bcb1bbab395810066c3bc79a5f580d9645c20977e76f01b9f2f1fcbfecdd19e21030cf91dd460ecd19befdcbee3c6ea8a55a92b5cd2f51efb650d3d585a8da91d50cb27877d7317b1a28f93d30597b5b98acbdf71d544771b5fed1bf3a2e0271c950baad47112038662107873f4b8d422cf07a14686925eff4d37c37debbc5d625e2be713095b30dbc62ab572f2c072551871ccc4175a84657dbe12c7d08077a1169fd1ef258de6bf32ea872c7d6d2401ab6fd1d8fe0fa426c84700d231bee87124a5cbd91fab435de01e7025792c2e5e78342b3d04dc9798bb00fe8e66cb3861762b1c3de99c3c7bd1f4275e13b0d37d5ace24624e0c5ae7c3151835eec2f9864cabbba2d801981587c164e63d61844452dbaaeefa7332241d1d55a25722b475bcfe0b6fd31cb505d042708cd1e11f15bb1c8f5b9b3216ebbfb65a6a80c8a5d0ea85e08e9cc858efa532740501fa075c4dfe5823fc0e478f24d2acba43a86bf832f0cf88d762eb0174bcb6c9bbdcc8168cd4a68948e4c7a4320aa12fbd8e76e228d03cd07d7e625838689d9ecbb4c049dbaafc95999979035b93799fd75cd2c1669d05500fad4f5c2c8a328ac8473aba545f469f2f1b03fe2667c1aabc26f1930cf913deb1c7154473178a6ebada4bccfc70d0ad7aa38cc112146ae7921efdda088d5cb897e084886845a4fa0871b1d6fad873a6263431f0569b133f25c30ccd85921abb1cccf364072af20eb6e08f4521e4a2c83f2707250d1b81c7397b37182bcc6cd0e918a474855c21806638ebd1af67445dc073938a9d35fd58076eff2919cd36b5c6fc0e3ae4ce60720fcbacf8093109d9241d646f87e157a31b7738970279b58488b1e4cd07792ebc8e87ba6b43870fab867cfbc55ddc1e6c4ab1a7c3a1cfc1d9a4d09f1fea3633d5f3462b8d78716111ed7aa7b505ee96fff24b4bd3918e952a7d13021325ba543ff0cdb90cb74621ec74fd9a6e6add2b1ea21115c39f083c3534cb3e946db992128984fddd4d85e8cf6c39"], Args::default());
+    assert!(x.contains("\"hashcat\": 20011,"));
+}
+
+#[test]
+fn test_hashcat_20012() {
+    let x = api_return_hashes_as_json(["$diskcryptor$0*37f6252cf81f8049f68deb41de5becfb46851909e5d4f41f8f5da4c4dc830992c5e29905fa6e0cb755e42c6cfc0509a751a2a4f01fb884968c9fd18bc9007c1ee7e67d1b7cf0e23ba82235517b93db8ebcc96943eb90d782a210e38205af60388475386996c82a1d1dc6a9581057c264577b78f261870ec9cfb3c10a989c2cc8abb97ea18dc09b54d1723ebf74a0c6f9d1b1d6a633559d885d633243eb2108fa51b13aded97671c2281126ff74aae7f6ab9efa3f8a04cef5bcf6fad9d2f1d52275bdb5c12e402baad1f42390af081bea192d2f392bccd57eedfc6fb82b66839d02f6468eb32834980580121466873d8694195628ab46195a6eb06c8d06f9ec9d6093d91d440ae35d890a6f4d92d2cda4254dace1be9bdbaf979c011b28425cfb26803b66a85ee46f5b8bfe72ba16052775bbe28e22306d708143da0c1b5f20887967d1f26bd85112213d303035e0187cd2386db8d02dd2d30171c5276b69529d0de9851812a6ab726b27eb2a539a578fd53a98b64e65be8c0b98db42e266d755f9247706aa503d70d6e9ed3d2b0c81a653ca87dda4c94687e177380738ffe50fe43a08132aa8a898b482df6dd59cd3c3738c36f4d316d648667ae65841eeda636ce16e74668b635d261912d58d96e34843a61004a1b5b8ca4c3221ff8bdde75af488d32089b62dbb5b23aec9d8b6366746b8ed71868e691faf05fd288751f79875a474bf2c2f27d543b2f411aad3432776a1201c4e0e026f081d04b907e231cf59280689708357ab9a96734e104a59f6a9b9853f2702229408f7e1de9fa09e682b3f10ca1398bdadbc4586a0ca6cd75c51bd3793039bc1017ac14722f0007032b78d931e06a80c298b90f820c14f8fe597caf3212bac02da64b5a7517a5a33d32fb4debb9f4f7880d749ede9e60bbe9bb60c5ca344aa08ec60d5b1356ee78d7935efdf72da581dff8fb88f166b75d732a60ea3d4a5899d053bc93ca2d61e6c874ea5845de27f0fc1f93689de6233157912ca1174fc4652c70a49aa0fd47a76eca905619706c0d5b8a5331dbb01b18ca782b06c07656856049ebc3df24975a18ccf666583d8534cc4da34336d5bacb878674c19772b97d95c6bbf5b2f4e23f5b3f223990cd5ad6e639cf790253c524a518cd38036856b00c76a195983783c21f30f92acbd822a20f8201216273a03436eb73b7aeda816ef7c7b767f1449700e88979ad690b52e95f9e00cb5b8dac58503cb2be74f9f1c7a0f469095275c08c4cd11e38d249b083ffb46fee84a4e3caceec00ac54bcc62bf504674a39e01b5f081e513d6c54f305c4f76ed9d8be9dd3f6c143ab81f55c7928f3fea3ea1fb0852b3cc2180d0809b1b38e403acf4d03a507b3f940260af48e1e40cb77c54f386e72d56b2637464a1c49f30460dab6109f1c0d9a50dd64eaeb0a43974095e972149c1b06be3b3420cb445d68280678c4fd42616933828d1f69e3dd5ad231b0f9424a0d4a03b2b078468d8a3e8d72cff262d55d1cbf12925e6b510dfe0afdee35bfd6563b9d72a7c6e0106921dc7913d2573439c9d3999aff7bf0fb4cb8c4269c97315ab0eff22077b5e3107c6779136a4ebc5be5d0ba3dafa2d91423ecc78541088b27cfe0782262aba458acc6a4bb73831591d663ab9081a9bda29036127cc29c29f47edb32c813ba126b85fe5458a215deb017221bd5888db5b3bf7e2096692579d38f9d615b5b0b1415deac13937d5359de70b28ed3817669a955c0852a2bf1dc602c6d37a29d576dc5d748e678d35812d8cef3faba407de7e294034d7a34bd9dc3cf4df3b32fad4b9c0ebd253673df0f1e53c17a2e6159f73bd24e3ab0acbb89e12832816e1fc87103e7bcb1bbab395810066c3bc79a5f580d9645c20977e76f01b9f2f1fcbfecdd19e21030cf91dd460ecd19befdcbee3c6ea8a55a92b5cd2f51efb650d3d585a8da91d50cb27877d7317b1a28f93d30597b5b98acbdf71d544771b5fed1bf3a2e0271c950baad47112038662107873f4b8d422cf07a14686925eff4d37c37debbc5d625e2be713095b30dbc62ab572f2c072551871ccc4175a84657dbe12c7d08077a1169fd1ef258de6bf32ea872c7d6d2401ab6fd1d8fe0fa426c84700d231bee87124a5cbd91fab435de01e7025792c2e5e78342b3d04dc9798bb00fe8e66cb3861762b1c3de99c3c7bd1f4275e13b0d37d5ace24624e0c5ae7c3151835eec2f9864cabbba2d801981587c164e63d61844452dbaaeefa7332241d1d55a25722b475bcfe0b6fd31cb505d042708cd1e11f15bb1c8f5b9b3216ebbfb65a6a80c8a5d0ea85e08e9cc858efa532740501fa075c4dfe5823fc0e478f24d2acba43a86bf832f0cf88d762eb0174bcb6c9bbdcc8168cd4a68948e4c7a4320aa12fbd8e76e228d03cd07d7e625838689d9ecbb4c049dbaafc95999979035b93799fd75cd2c1669d05500fad4f5c2c8a328ac8473aba545f469f2f1b03fe2667c1aabc26f1930cf913deb1c7154473178a6ebada4bccfc70d0ad7aa38cc112146ae7921efdda088d5cb897e084886845a4fa0871b1d6fad873a6263431f0569b133f25c30ccd85921abb1cccf364072af20eb6e08f4521e4a2c83f2707250d1b81c7397b37182bcc6cd0e918a474855c21806638ebd1af67445dc073938a9d35fd58076eff2919cd36b5c6fc0e3ae4ce60720fcbacf8093109d9241d646f87e157a31b7738970279b58488b1e4cd07792ebc8e87ba6b43870fab867cfbc55ddc1e6c4ab1a7c3a1cfc1d9a4d09f1fea3633d5f3462b8d78716111ed7aa7b505ee96fff24b4bd3918e952a7d13021325ba543ff0cdb90cb74621ec74fd9a6e6add2b1ea21115c39f083c3534cb3e946db992128984fddd4d85e8cf6c39"], Args::default());
+    assert!(x.contains("\"hashcat\": 20012,"));
+}
+
+#[test]
+fn test_hashcat_20013() {
+    let x = api_return_hashes_as_json(["$diskcryptor$0*37f6252cf81f8049f68deb41de5becfb46851909e5d4f41f8f5da4c4dc830992c5e29905fa6e0cb755e42c6cfc0509a751a2a4f01fb884968c9fd18bc9007c1ee7e67d1b7cf0e23ba82235517b93db8ebcc96943eb90d782a210e38205af60388475386996c82a1d1dc6a9581057c264577b78f261870ec9cfb3c10a989c2cc8abb97ea18dc09b54d1723ebf74a0c6f9d1b1d6a633559d885d633243eb2108fa51b13aded97671c2281126ff74aae7f6ab9efa3f8a04cef5bcf6fad9d2f1d52275bdb5c12e402baad1f42390af081bea192d2f392bccd57eedfc6fb82b66839d02f6468eb32834980580121466873d8694195628ab46195a6eb06c8d06f9ec9d6093d91d440ae35d890a6f4d92d2cda4254dace1be9bdbaf979c011b28425cfb26803b66a85ee46f5b8bfe72ba16052775bbe28e22306d708143da0c1b5f20887967d1f26bd85112213d303035e0187cd2386db8d02dd2d30171c5276b69529d0de9851812a6ab726b27eb2a539a578fd53a98b64e65be8c0b98db42e266d755f9247706aa503d70d6e9ed3d2b0c81a653ca87dda4c94687e177380738ffe50fe43a08132aa8a898b482df6dd59cd3c3738c36f4d316d648667ae65841eeda636ce16e74668b635d261912d58d96e34843a61004a1b5b8ca4c3221ff8bdde75af488d32089b62dbb5b23aec9d8b6366746b8ed71868e691faf05fd288751f79875a474bf2c2f27d543b2f411aad3432776a1201c4e0e026f081d04b907e231cf59280689708357ab9a96734e104a59f6a9b9853f2702229408f7e1de9fa09e682b3f10ca1398bdadbc4586a0ca6cd75c51bd3793039bc1017ac14722f0007032b78d931e06a80c298b90f820c14f8fe597caf3212bac02da64b5a7517a5a33d32fb4debb9f4f7880d749ede9e60bbe9bb60c5ca344aa08ec60d5b1356ee78d7935efdf72da581dff8fb88f166b75d732a60ea3d4a5899d053bc93ca2d61e6c874ea5845de27f0fc1f93689de6233157912ca1174fc4652c70a49aa0fd47a76eca905619706c0d5b8a5331dbb01b18ca782b06c07656856049ebc3df24975a18ccf666583d8534cc4da34336d5bacb878674c19772b97d95c6bbf5b2f4e23f5b3f223990cd5ad6e639cf790253c524a518cd38036856b00c76a195983783c21f30f92acbd822a20f8201216273a03436eb73b7aeda816ef7c7b767f1449700e88979ad690b52e95f9e00cb5b8dac58503cb2be74f9f1c7a0f469095275c08c4cd11e38d249b083ffb46fee84a4e3caceec00ac54bcc62bf504674a39e01b5f081e513d6c54f305c4f76ed9d8be9dd3f6c143ab81f55c7928f3fea3ea1fb0852b3cc2180d0809b1b38e403acf4d03a507b3f940260af48e1e40cb77c54f386e72d56b2637464a1c49f30460dab6109f1c0d9a50dd64eaeb0a43974095e972149c1b06be3b3420cb445d68280678c4fd42616933828d1f69e3dd5ad231b0f9424a0d4a03b2b078468d8a3e8d72cff262d55d1cbf12925e6b510dfe0afdee35bfd6563b9d72a7c6e0106921dc7913d2573439c9d3999aff7bf0fb4cb8c4269c97315ab0eff22077b5e3107c6779136a4ebc5be5d0ba3dafa2d91423ecc78541088b27cfe0782262aba458acc6a4bb73831591d663ab9081a9bda29036127cc29c29f47edb32c813ba126b85fe5458a215deb017221bd5888db5b3bf7e2096692579d38f9d615b5b0b1415deac13937d5359de70b28ed3817669a955c0852a2bf1dc602c6d37a29d576dc5d748e678d35812d8cef3faba407de7e294034d7a34bd9dc3cf4df3b32fad4b9c0ebd253673df0f1e53c17a2e6159f73bd24e3ab0acbb89e12832816e1fc87103e7bcb1bbab395810066c3bc79a5f580d9645c20977e76f01b9f2f1fcbfecdd19e21030cf91dd460ecd19befdcbee3c6ea8a55a92b5cd2f51efb650d3d585a8da91d50cb27877d7317b1a28f93d30597b5b98acbdf71d544771b5fed1bf3a2e0271c950baad47112038662107873f4b8d422cf07a14686925eff4d37c37debbc5d625e2be713095b30dbc62ab572f2c072551871ccc4175a84657dbe12c7d08077a1169fd1ef258de6bf32ea872c7d6d2401ab6fd1d8fe0fa426c84700d231bee87124a5cbd91fab435de01e7025792c2e5e78342b3d04dc9798bb00fe8e66cb3861762b1c3de99c3c7bd1f4275e13b0d37d5ace24624e0c5ae7c3151835eec2f9864cabbba2d801981587c164e63d61844452dbaaeefa7332241d1d55a25722b475bcfe0b6fd31cb505d042708cd1e11f15bb1c8f5b9b3216ebbfb65a6a80c8a5d0ea85e08e9cc858efa532740501fa075c4dfe5823fc0e478f24d2acba43a86bf832f0cf88d762eb0174bcb6c9bbdcc8168cd4a68948e4c7a4320aa12fbd8e76e228d03cd07d7e625838689d9ecbb4c049dbaafc95999979035b93799fd75cd2c1669d05500fad4f5c2c8a328ac8473aba545f469f2f1b03fe2667c1aabc26f1930cf913deb1c7154473178a6ebada4bccfc70d0ad7aa38cc112146ae7921efdda088d5cb897e084886845a4fa0871b1d6fad873a6263431f0569b133f25c30ccd85921abb1cccf364072af20eb6e08f4521e4a2c83f2707250d1b81c7397b37182bcc6cd0e918a474855c21806638ebd1af67445dc073938a9d35fd58076eff2919cd36b5c6fc0e3ae4ce60720fcbacf8093109d9241d646f87e157a31b7738970279b58488b1e4cd07792ebc8e87ba6b43870fab867cfbc55ddc1e6c4ab1a7c3a1cfc1d9a4d09f1fea3633d5f3462b8d78716111ed7aa7b505ee96fff24b4bd3918e952a7d13021325ba543ff0cdb90cb74621ec74fd9a6e6add2b1ea21115c39f083c3534cb3e946db992128984fddd4d85e8cf6c39"], Args::default());
+    assert!(x.contains("\"hashcat\": 20013,"));
+}
+
+#[test]
+fn test_hashcat_20800() {
+    let x = api_return_hashes_as_json(
+        ["74ee1fae245edd6f27bf36efc3604942479fceefbadab5dc5c0b538c196eb0f1"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 20800,"));
+}
+
+#[test]
+fn test_hashcat_20900() {
+    let x = api_return_hashes_as_json(["100b3a4fc1dc8d60d9bf40688d8b740a"], Args::default());
+    assert!(x.contains("\"hashcat\": 20900,"));
+}
+
+#[test]
+fn test_hashcat_21000() {
+    let x = api_return_hashes_as_json(["caec04bdf7c17f763a9ec7439f7c9abda112f1bfc9b1bb684fef9b6142636979b9896cfc236896d821a69a961a143dd19c96d59777258201f1bbe5ecc2a2ecf5"], Args::default());
+    assert!(x.contains("\"hashcat\": 21000,"));
+}
+
+#[test]
+fn test_hashcat_21100() {
+    let x = api_return_hashes_as_json(
+        ["aade80a61c6e3cd3cac614f47c1991e0a87dd028:6"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 21100,"));
+}
+
+#[test]
+fn test_hashcat_21200() {
+    let x = api_return_hashes_as_json(
+        ["e69b7a7fe1bf2ad9ef116f79551ee919:baa038987e582431a6d"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 21200,"));
+}
+
+#[test]
+fn test_hashcat_21500() {
+    let x = api_return_hashes_as_json(["$solarwinds$0$admin$fj4EBQewCQUZ7IYHl0qL8uj9kQSBb3m7N4u0crkKK0Uj9rbbAnSrBZMXO7oWx9KqL3sCzwncvPZ9hyDV9QCFTg=="], Args::default());
+    assert!(x.contains("\"hashcat\": 21500,"));
+}
+
+#[test]
+fn test_hashcat_21501() {
+    let x = api_return_hashes_as_json(["$solarwinds$1$3pHkk55NTYpAeV3EJjcAww==$N4Ii2PxXX/bTZZwslQLIKrp0wvfZ5aN9hpyiR896ozJMJTPO1Q7BK1Eht8Vhl4kXq/42Vn2zp3qYeAkRuqsuEw=="], Args::default());
+    assert!(x.contains("\"hashcat\": 21501,"));
+}
+
+#[test]
+fn test_hashcat_22000() {
+    let x = api_return_hashes_as_json(["WPA*01*4d4fe7aac3a2cecab195321ceb99a7d0*fc690c158264*f4747f87f9f4*686173686361742d6573736964***"], Args::default());
+    assert!(x.contains("\"hashcat\": 22000,"));
+}
+
+#[test]
+fn test_hashcat_22300() {
+    let x = api_return_hashes_as_json(
+        ["755a8ce4e0cf0baee41d714aa35c9fca803106608f718f973eab006578285007:11265"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 22300,"));
+}
+
+#[test]
+fn test_hashcat_22400() {
+    let x = api_return_hashes_as_json(["$aescrypt$1*efc648908ca7ec727f37f3316dfd885c*eff5c87a35545406a57b56de57bd0554*3a66401271aec08cbd10cf2070332214093a33f36bd0dced4a4bb09fab817184*6a3c49fea0cafb19190dc4bdadb787e73b1df244c51780beef912598bd3bdf7e"], Args::default());
+    assert!(x.contains("\"hashcat\": 22400,"));
+}
+
+#[test]
+fn test_hashcat_22500() {
+    let x = api_return_hashes_as_json(["$multibit$1*e5912fe5c84af3d5*5f0391c219e8ef62c06505b1f6232858f5bcaa739c2b471d45dd0bd8345334de"], Args::default());
+    assert!(x.contains("\"hashcat\": 22500,"));
+}
+
+#[test]
+fn test_hashcat_22700() {
+    let x = api_return_hashes_as_json(["$multibit$2*2e311aa2cc5ec99f7073cacc8a2d1938*e3ad782e7f92d66a3cdfaec43a46be29*5d1cabd4f4a50ba125f88c47027fff9b"], Args::default());
+    assert!(x.contains("\"hashcat\": 22700,"));
+}
+
+#[test]
+fn test_hashcat_23410() {
+    let x = api_return_hashes_as_json(["$bitwarden-server$1*5000*10000*aGFzaGNhdEBoYXNoY2F0Lm5ldA==*qDOLMo4j1Lec7oOI/8SSOpY+Ab4ay74RCWEoMdSlzbh2iS6OxnEF2dsIVGyH4UDmO35gXLPN/NhoH7yAMUtscw==*Viy22wQNpEOOiuD0BsafOTuK5hzwAL4zEhvHugIytq0="], Args::default());
+    assert!(x.contains("\"hashcat\": 23410,"));
+}
+
+#[test]
+fn test_hashcat_23411() {
+    let x = api_return_hashes_as_json(["$bitwarden-server$2*5000*10000*aGFzaGNhdEBoYXNoY2F0Lm5ldA==*Q5nvXDKi7Kzd48k1PXHy2w==*aeuVnxpJqKBhzxcStCVcjJUDn0dyQKmMX0IBb0FPb+s="], Args::default());
+    assert!(x.contains("\"hashcat\": 23411,"));
+}
+
+#[test]
+fn test_hashcat_23420() {
+    let x = api_return_hashes_as_json(["$bitwarden-pin$0*5000*aGFzaGNhdEBoYXNoY2F0Lm5ldA==*lIJv6ffQVTChqHqlaW4cTw==*ZzRsw9PDphHQYNwlxejCraO0bw7r2XFL+3JTJ9uVi9NWbvmKlNhuiXnRXtgNExfqULXGrYOAM1KpMJ//BZxgBmlLgQlSOpMBHTLD3EBVl1w=*bp7YVqBNMSvMjcqmm6lMIp5+dTYal3aUNiJpnYQMqjA="], Args::default());
+    assert!(x.contains("\"hashcat\": 23420,"));
+}
+
+#[test]
+fn test_hashcat_23421() {
+    let x = api_return_hashes_as_json(["$bitwarden-pin$1*3*64*4*aGFzaGNhdEBoYXNoY2F0Lm5ldA==*t1ti13XDlwv9RxVd02gAwA==*yEjOzpf4ro6WJ3kjt+DH1eJrLx2Rkzf6IMtlS0lKX/DDe0FLlTg3dej3LW5ginEhmP9cwR4LJwe92cy58u/Sl0SMHcPlTE2Cq5/qacKSkQc=*U7TUdzjL5GWeKmc7WQoql8MCxwhb+89p0B/q+3Xf3f8="], Args::default());
+    assert!(x.contains("\"hashcat\": 23421,"));
+}
+
+#[test]
+fn test_hashcat_23422() {
+    let x = api_return_hashes_as_json(["$bitwarden-pin-envelope$1*3*65536*4*1*dC2WZfCt33wLGNsX+mYeRw==*I45waQJwCsyr8qxS*pQEDAxhlOgABFVxQHqQoi4AwYa2gpn3VsrzgOToAATiBAToAATiAAQ==*9eys8rq3+UqbO1EzgUNBFJJgY9V338H8iXM0YqK9Nx8Q7SrGprKHIC5NNOci3EV2BiPXGuOEn257vWB1UoIyNlNnz1E=*OjvbmiJv+JmlsGVIX9Mbcg=="], Args::default());
+    assert!(x.contains("\"hashcat\": 23422,"));
+}
+
+#[test]
+fn test_hashcat_23423() {
+    let x = api_return_hashes_as_json(["$bitwarden-pin-envelope$0*5000*1*vrVb6ueEVlD/PO/8aSJzSQ==*h4oHfREOo2x59GvA*pQEDAxhlOgABFVxQtvWO6/tuP9lWVMiCkUyxgzoAATiBAToAATiAAQ==*qhxmcKhPpk2+PzzV7txjCGmRhqUhvZ+OvhakkDiFw8AreCbOCpwrYiVhOCnwnSF2no1ox5N+rxi0BMCKwRW3l2J4UGs=*ls1Jlu9iFOBHzzayj5Pjqw=="], Args::default());
+    assert!(x.contains("\"hashcat\": 23423,"));
+}
+
+#[test]
+fn test_hashcat_23600() {
+    let x = api_return_hashes_as_json(["$axcrypt$*2*10000*79bea2d51670484a065241c52613b41a33bf56d2dda9993770e8b0188e3bbf881bea6552a2986c70dc97240b0f91df2eecfa2c7044998041b3fbd58369cfef79*4982f7a860d4e92079bc677c1f89304aa3a2d9ab8c81efaff6c78a12e2873a3a23e6ae6e23a7144248446d8b44e3e82b19a307b2105570a39e1a7bed70b77bbf6b3e85371fe5bb52d1d4c7fcb3d755b308796ab7c4ff270c9217f05477aff5e8e94e5e8af1fba3ce069ce6fc94ae7aeebcb3da270cab672e95c8042a848cefc70bde7201b52cba9a8a0615ac70315792*1000*e2438859e86f7b4076b0ee4044ad5d17c3bb1f5a05fcb1af28ed7326cf71ced2"], Args::default());
+    assert!(x.contains("\"hashcat\": 23600,"));
+}
+
+#[test]
+fn test_hashcat_24430() {
+    let x = api_return_hashes_as_json(["$pkcs12$1$2048$16$0123456789abcdef0123456789abcdef$100$308200003082000006092a864886f70d0100aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa$ae3c0125849b1d877327a42c0aa768be0b1509c6"], Args::default());
+    assert!(x.contains("\"hashcat\": 24430,"));
+}
+
+#[test]
+fn test_hashcat_24440() {
+    let x = api_return_hashes_as_json(["$pkcs12$256$2048$16$0123456789abcdef0123456789abcdef$100$308200003082000006092a864886f70d0100aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa$5b3715d7e4ee5fab89f56e803447637e69b8965cdcc6e2ef27e0c97448203671"], Args::default());
+    assert!(x.contains("\"hashcat\": 24440,"));
+}
+
+#[test]
+fn test_hashcat_24600() {
+    let x = api_return_hashes_as_json(["SQLCIPHER*1*64000*25548249195677404156261816261456*85b5e156e1cf1e0be5e9f4217186817b*33435c230bbc7989bbd027630e3f47cd"], Args::default());
+    assert!(x.contains("\"hashcat\": 24600,"));
+}
+
+#[test]
+fn test_hashcat_25410() {
+    let x = api_return_hashes_as_json(["$pdf$1*3*40*-4*1*16*f9838efb6039a042bb270c1ecc15e1d8*32*616241a822ff0b8bbe827326fb2e5be628bf4e5e4e758a4164004e56fffa0108*32*f1cf41e2283ec3b9681db949812ff9d10f28706204ec7b8b5ce63a8fc3397945"], Args::default());
+    assert!(x.contains("\"hashcat\": 25410,"));
+}
+
+#[test]
+fn test_hashcat_26150() {
+    let x = api_return_hashes_as_json(["$mozilla$*AES*95f6acda22fbfb543226eca01b2e65099730d20cb3114c47536bc33a96b9137ea4a1dcebbcb8d924d20f5784be1fb1f3*b3edd4ec861f2e7a16c72771302a55f11b1504ac1792a4c408c44aa82023ef7f*10000*040eaff904bd66d4f3ba86cbb13ced52*a0b908a87ba816a5cb4d9632f015a972"], Args::default());
+    assert!(x.contains("\"hashcat\": 26150,"));
+}
+
+#[test]
+fn test_hashcat_26610() {
+    let x = api_return_hashes_as_json(["$metamask-short$jfGI3TXguhb8GPnKSXFrMzRk2NCEc131Gt5G3kZr5+s=$h+BoIf2CQ5BEjaIOShFE7g==$R95fzGt4UQ0uwrcrVYnIi4UcSlWn9wlmer+//526ZDwYAp50K82F1u1oacYcdjjhuEvbZnWk/uBG00UkgLLlOw=="], Args::default());
+    assert!(x.contains("\"hashcat\": 26610,"));
+}
+
+#[test]
+fn test_hashcat_29400() {
+    let x = api_return_hashes_as_json(["$veracrypt$5cacfcfa44c793ba8b2e0e1246fcd2e9fe034e579edb4627cf84d9c0163697bcc7875432be5bf639d1d6f91af8760b312564465cf817b63b98240a72311a0ccb$73d94780e4ec54e44200ddb6693f990faa7c204a30b447a870b064d6f58492abf4d5389b80fc6f55028e66703acbec1e44e5b5c0f80c8edd4f3835cbd310c8553d23d62758cdbe549db24097b431db69ad4e8ee072b7de475d924da74b1d37bd345b8a4e891a346bdfce84548c819f4055d5fcf45f36cd43d7fef1ffa17b49fa1c3e2379390697d9b5c0350d0af93ecb6bfde9ec1a33eee984397ba5fddc5b66f1770ee8bf5674b019acf8a5e51e23e8d993dbacb986e504014922548d2d6fe144df9b10880dcaeac1a969a2b81ee830b0f7f0baa832509e2a62ce8f851f0eba4c1176753297c34710cc27c3ae7e29f1d2d3adcb856958664c5bdb6b3b78d382936e0cc16124e208abaf76f8d3084959382531834d43902fde6098ce8ec51c0693ce370c3432f8cf019f801dd3bbbc7ae6934479c7ac136fea28e96272703263857ce95eb49127ce0375417e75b24e04dbece537312a17f00368b03e54a7d195a3df76952ea1b8a32ed869eefd8f9e23da8056ca653a48c450d5d8763d845e6dab4b435103a72c6da3da3af95f1b63203158c2db84fcdbbd12266b53132fabf8f30e53daa5aae9e2ca5428c02045f114b6a22cd4b567b734971e76a9e5d11e3e"], Args::default());
+    assert!(x.contains("\"hashcat\": 29400,"));
+}
+
+#[test]
+fn test_hashcat_29423() {
+    let x = api_return_hashes_as_json(["$veracrypt$d44f26d1742260f88023d825729cc5a64cf8475d887632a2fb4a84af27af138cfadc4bcbb122f6ba68339ae8427d1f72c0c4aeef041291492ae0a7d8677d8da4$3227ae2a26d9a433076b44458b14f52766cf0e4baeb473a789180660d62e42bbea7c042379a5a74e259463e1c18381fa13aee27141264be381de71c12f8f704913f211c45fda0295e963d90fc35272e907858c0522601f6e7a73b43ff222663f149a485fc6c464e5f3b7cc0b6508f30621385365ca8a4e0bff4061f64f5fbdb11f70f19d77e56fa6ff015ad76ecaaccd759d30da05d2a6fbf00ac9673ac3c23efd339313c2a99511e928f976bf9b2664d97685498d5931af2d453edc6fb1129e324eaba64264711fbe21d0d202b3659106e8100634f09c38cd15b1b3acba79d7f31d31fe23c166392e300db09f10550c83187566dc0fdf768b872555851b34e3c15ad7e7438a72e6126c895cf1204987df4b42cb7bc2fe03c5777867d269378c6e496df2a1a3457b907f7143a139d800868ad95e2901723c6ebb991054b4e991c67fe4c17702d9829d9dc1fe8bf4a956460721c858e31dbcbe56850a4ed31558c6ee89ba2cba2ef4bde77fed11848f9f92e0add54964a683c3686dbab4695ebc42554da922a08c6fff32cac936ea447e771aa74a689eb269ffef677294ef297600dfd73bbbb734d2968e38a98b4a8a77ff0eec8246d93b542e3521a3eb636101"], Args::default());
+    assert!(x.contains("\"hashcat\": 29423,"));
+}
+
+#[test]
+fn test_hashcat_29443() {
+    let x = api_return_hashes_as_json(["$veracrypt$1a8c0135fa94567aa866740cb27c5b9763c95be3ac0b7b5c744a36e48c08ae38d6d06ae5db926c64d05295cef134fb4d8eaa96a7b5673a1439f55c8ab829390e$a945babc464e63f3aa33dcfed72c1bcf4051af13da96a2601a060d8c8be0343a7a4f0394b2bdd419b019bd10c3d39f0b6d9afd833816ee9ee5a8afada52db174a85ee029c46b706f8f96e937bb71569b65c2339a3ac8d831733888717fe08029013931ebed1fe932ceb16e52a5d54204e181057584d06991b8e9b16ba557d38f00e7c2be5ea864473e5e35d00a58b7ef8888c78d52ac1933011ca6c447bd16751024186657d1e314540e2c847115b70a51a23e61426ae09e646d715f807eed85e5c14ab2130da0ba86ddc40d3cdce035b454fceb969094d8d1b66e69f34e24d642dc244a81d163c395837d4cd9e2d581f4bb470ad4e5a2037068947f14676796f4adf208621c3db4629b3fec9a24edebfc37f97ea657295a2efbdd18fc44a0cc04f429d4da374db3ba2f3fc7dece70b64ac2c2a94ce5334b20b4251534f9ff3f60b1b252019d2617379bba68a4bc621cbd070881301beb0300bee243d113347d2f0a52fa79fb9fb349eba0056678618c006287e9730a0af32daa17841d88b99e25a9afcedd292a0592565f0ba533f1022ed4d6e51e64b98bab390fee3646133a0e02a5724bb14203fd50006e4be86544b62a9cb64188fbbf4ccd90a32022aa7c"], Args::default());
+    assert!(x.contains("\"hashcat\": 29443,"));
+}
+
+#[test]
+fn test_hashcat_29451() {
+    let x = api_return_hashes_as_json(["$veracrypt$b8a19a544414e540172595aef79e6616f504799b40a407edfb69d40534e93f0bdb3187876f0b7a21739b3a9bb02bd4752eac4d2021e65a2a9413cc389964fad4$6e2cd37f337eb3fe3c75909fe9911609d084fb8c09543f949e738fc2fcfa4825ca5f1e08678e711142553f95b19ba720fa6c8ae5d325be0b36b93c1b2683b0944d2ad4e858c1d83f21a302ef721b9a570233219b9fcf95919fef9ca353af32d7ceb0b3058986c4ed9580b8058325403d45048e43d9e94a1e8fbaa0658f82f81940ea821e1bd526829ee6478a32da4095ab9e7c04dac3b6cc08f99348467a5bf068ba54d0aededdf6005c18ee37e21ee8d980cabe470be49d332661761934f5c07126001c290002587ba4b49982fefaac41b62f7e74ce943bb40a2d78094f734d1bc2aa3dedff43ee2a7b8f3525743c76194637da9ebc2794bac14601e03aa98e9118023a184970b6b8f84f546af88b81e2fde836e286b57cbcbdd7d39334860571a5cc612b77f0c51c741854abeb320bf961aea99b88798199bf826970f2b1b8027499955f68e15328080289d8cf0569057e1ed887f956ce72b14dd13a1f61134e1195d13c68d9c298ae0183107e3a93dd13ee0730f1fabe3935ee70f4c6a1923abb3e0d0c8ecf45260c1444e7e73386acf29d3239d0160e097e6193099e10cc98f61bfda49df6b0635e73a9ccc7bdcc543306b40dd12b91023f61b21418af91"], Args::default());
+    assert!(x.contains("\"hashcat\": 29451,"));
+}
+
+#[test]
+fn test_hashcat_29491() {
+    let x = api_return_hashes_as_json(["$veracrypt$38473cf835ddc41e67a7a73bce5dded37054e381f617e77d5bc148cd4765be050a9a0ace60d18cb84bb636e0e433052017045f2b629af411736c0f611d09c402$18fb2a90f247ffd8d4cc68f90094892b203c3b3c7131a88973b50515ff4743584f2e8f58572746d4ad92d40edffe4399a23507b497a2041f31f40bab43405c439dd31ea703bd4806e987a53c5211a13ea266a9a3a17327d93bb56f90f6f01775e021d798862f84ec35c793620ecd6fa4f25ab531b0468caae08f4692274b150f9356e2714761bf76649c982a5c6913c638ddb0d26896a69f00fb1c672dd64c157626d350863dc815cd0620561b4a748331ac9884525a3b3f04682b459b7bf522dcc4126350152d574dc5b853fe916ae757a487725a4607bacaf21a0edf4b54d37c5557412b0ec2854289690638d38b34ffa5fe3dcf709da3eca0dbb42695b42fa2e0fdfb8e53f4a666ee2e7ea07f235fa371a1651cd0579898e45213d93eb5dd6fcc52847c8c778df4299d192cc89fccc70e19bab316bc011d175c05d4ba596e829155108c3c8b0a42779189316249e4bc13b10da2a00ab5c4d47339de291a1dd0d2b0fe990af69ec3f10b11a808e351acfda53221b32fc3c698d8def54c4021b27c4f4e177f288f79e42731c6f6136e8d226ea5158f1b0077cc52309c0cd907dbe8510aa332546f83de861e67ffabf272be7c459490ee47927aafb02ec925a2"], Args::default());
+    assert!(x.contains("\"hashcat\": 29491,"));
+}
+
+#[test]
+fn test_hashcat_29492() {
+    let x = api_return_hashes_as_json(["$veracrypt$302d94ef690d9c1638b2bb0d48ee19f5f43d115d625d9ac0e73aad15b586c284ed93359f358f9362b9a01813ac7bdb96cb81a4c8b474e1a14d8d05d20c2c2546$b9a3426ff9a9bb188d8c18df961a5ee4097a0e9dde1fa8e853aaf98679b93673a36d5e7133367f1622a0606bdfab033285dc9c3209c89d82d458ce711afa98e7231e2e7c2bffebd10d45ffc446de4d1f10058ea5726017ac483ef8d84af0a3e2081c95f522c27ace1b3e5fb58a421c75b00da9985e9b94b178e60f60bfa983d9f312baaa9c0b74ec8ffed7d03632624d2b278668fc60113d2a06a374479a6df24886c6eaddcd623bc8c3ed110bcba3e8400853eb6e9fa38c0d1169f70145975d7322140c7e28dc92a36e721633c12b7cd6d5bb4ff61d7b4bf268dca0ffd8f8681b248e2e46b3614f9ea940a57214de34c5b7baa8136b5b21c824c46871625d6f4208e7bc84611cb39610d247470f9e5c6c395986ef114ede9cacb1db692b467c4f402843c65da7727120dcdc7b0d9c3312143d0db7c7d707ce8b3310cd6d294215fab0c75fd2750518f636d951abe96212d2e5c7ae5e6419543441b0f9f7806c89498945d95d3a1309eeae55e870d41fb39f6753472bbae459d303b678c8f93ac5f092576c5988a5f930fe5497656f615c61d3943c8ea7867f875fb63a3ffe86884112a681a7992ffa35883747c33aa8da25b4bdc7f7b9ed9f8dcd8029a99fda"], Args::default());
+    assert!(x.contains("\"hashcat\": 29492,"));
+}
+
+#[test]
+fn test_hashcat_29493() {
+    let x = api_return_hashes_as_json(["$veracrypt$04c394cd1c02605128eebb85cce6595ba631ad607646f7491103a16dceb56a71336ade3ba847b7468aa027e5db3ff2bcf2c30b31d91ebe10494d3ae9f50da11c$c17b477a485a3ec8e5940cc93819e3a0e66c0cb47561c4132cbe2d453ccfe31b77e2ae8bed494878a0a32739bc5c851e44d48674dbac10a7c8ecf2bb9149f50bcd13edac46fc67952fee16b39ae52517aa24727dca458543191c002f1ebd5c0f47f0b5c0f7087ea0e78c7c428c9b29ce1b90344b96acbe94afcba43c0cc2c0155e6ac7253b11bacea070572f82ad764029592b7f0bbdd199e66f535bc8c3cfe7a020095344b4b0028845101a14def80e860f025fde2defc34fa344345781df781c64b2be3b7b7e9ccc0e8e1127f57284f3ac8ff15e64c3aecb42aaacd528e4166ccb3ae5c90d421c96509a94ca51a2898ba50aa149e1c1990ca0abc31c6e8bf76bdc34da96e8e09cf96fd0946b660c2b5a0ce32d9c8a4903d0c377e3f857ca19ba231b671294f3daa0dd99ba02ed64306730e386cf87b6b5f9f1d1fef1617f9c6ce7abfa712d939671c028731a996bb4c990ba6d758be8935b4385e6b883c8f91e372279878bee77a69b478070bcc2ec19572f580ce404b2a683b499e3317d34515eb46d6119331df18e746fe0447bc2863e01f291d2beccc4832cdc1f7caa4540dab35cab6e096657e221b54c32846d60e4ab0110ae9f97f73b83c17c191b0e"], Args::default());
+    assert!(x.contains("\"hashcat\": 29493,"));
+}
+
+#[test]
+fn test_hashcat_29544() {
+    let x = api_return_hashes_as_json(
+        ["https://hashcat.net/misc/example_hashes/hashcat_luks_testfiles.7z"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 29544,"));
+}
+
+#[test]
+fn test_hashcat_29700() {
+    let x = api_return_hashes_as_json(["$keepass$*2*60000*0*02078d460c3c837003f22ee2ba42b3ac2a9ad9e913efb61349b3f91aacd0b004*c901781373cb6806df4b4c7b427ba698440f9e9dd68101e6a198e4a95cb10098*c602f182f8b03671c944a5af357eede7*135443633e6d2b6dba314dee0a1e2b5d0c025ca5fcaf692a20d77fb62cc44f63*51b0b2d19d82c88a0d1a646151be0b68c5e3c841a7a21b4abb2e9be14f298ed1"], Args::default());
+    assert!(x.contains("\"hashcat\": 29700,"));
+}
+
+#[test]
+fn test_hashcat_30800() {
+    let x = api_return_hashes_as_json(["$tronlink$37623463666432613965366231386433*b60fdbf851a8d4d8822dbc5e3959464202a5b3d51a2da85b0832bbd4c8ff1e3072ce7e403cc3ed58713b70c9b4130aba5d763dd07d127a22d1eec3ef6190ea85"], Args::default());
+    assert!(x.contains("\"hashcat\": 30800,"));
+}
+
+#[test]
+fn test_hashcat_31000() {
+    let x = api_return_hashes_as_json(
+        ["$BLAKE2$2c719b484789ad5f6fc1739012182169b25484af156adc91d4f64f72400e574a"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 31000,"));
+}
+
+#[test]
+fn test_hashcat_31100() {
+    let x = api_return_hashes_as_json(
+        ["51227e48ea74827b77fc142c3ec21d25cc42c794e6ac422825cd47ad4ac7913d"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 31100,"));
+}
+
+#[test]
+fn test_hashcat_32100() {
+    let x = api_return_hashes_as_json(["$krb5asrep$17$user$EXAMPLE.COM$a419c4030e555734b06c2629$c09a1421f96eb126c757a4b87830381f142477d9a85b2beb3093dbfd44f38ddb6016a479537fb7b36e046315869fe79187217971ff6a12c1e0a2df3f68045e03814b21f756d8981f781803d65e8572823c88979581d93cf7d768f2efced16f3719b8d1004d9e73d798de255383476bced47d1982f16be77d0feb55a1f44f58bd013fa4caee58ac614caf0f1cf9101ec9623c5b8c2a1491b73f134f074790088fdb360b5ebce0d32a8145ed00a81ddf77188e150b92d8e8ddd0285d27f1514253e5546e6bba864b362bb1e6483b26d08fa4cc268bfbefe0f690039bcc524b774599df3680c1c3431d891bfa99514a877f964e"], Args::default());
+    assert!(x.contains("\"hashcat\": 32100,"));
+}
+
+#[test]
+fn test_hashcat_32200() {
+    let x = api_return_hashes_as_json(["$krb5asrep$18$user$EXAMPLE.COM$aa4c494f520b27873a4de8f7$ebc9976a77f62e8ccca02d43d68bafcc66a81fcbb44a336b00ce401982f32975a5f9bcdc752643252185866685b0a30aaf50e449e392a5994e6979f23aba25f7704c90b2efa03b703c3c2f9e3617cc588ed226d0417e7742d45407878fd946d046b4a9732b9a203cb857811714b009c195b7c96b9bccb7e48832b11a4e92ecf24c49e54de8d0d5d5351445b5126db90bb7eebc7861db1e61de1175824b0a45023a6fa06c2a9d3035fdcf863bea922648e3dc28b48e39b1dec0869e7fe4de399cb52dfcf2596599da54a4bb0169c72d9496de2e137a4594e0e8a69082fc558ac9ace65d32eae5e260a65ca3f2f5871aaeee7a3b090b50f39321d120c144421e0abe7d"], Args::default());
+    assert!(x.contains("\"hashcat\": 32200,"));
+}
+
+#[test]
+fn test_hashcat_32501() {
+    let x = api_return_hashes_as_json(["$dogechain$1*5000*bF98K2vULFQ/eh8kqwKU3hST7DYFTMQKvnJrL5iGxTDlLvkKEmo0KrB5qB6YMkGcdet2xHVEcuEUuPiM9r6MIHGsBaQ49oSJX6gucGnlszzFBDpFu5XnOO96s4NMmdwF52n85xG1tHEtRwYMyIOHvOYzxTs3I6WTxbkE0XRCLGlOyVmSQf9EWzw9fAXm6FJ2qD3jpAXIoKGiL3GTrkoJL0SWbccTn+OereIIQIB6ZCirmXYd//eJR1DYomSyzmKTpyZMv3uLzq4QXlYG2muuvjqEd5qnJU5GaNA9qpsdpT+RntKI0w==*qrvM3e4AESIzRFVmd4iZ/w=="], Args::default());
+    assert!(x.contains("\"hashcat\": 32501,"));
+}
+
+#[test]
+fn test_hashcat_33600() {
+    let x = api_return_hashes_as_json(
+        ["8339009b816d4e4c2a6be3c6e1daac6aca69a7670ecdc583adfca0db17cc8f08ce35d6c759b038ab"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 33600,"));
+}
+
+#[test]
+fn test_hashcat_34000() {
+    let x = api_return_hashes_as_json(["$argon2id$v=19$m=65536,t=3,p=1$FBMjI4RJBhIykCgol1KEJA$2ky5GAdhT1kH4kIgPN/oERE3Taiy43vNN70a3HpiKQU"], Args::default());
+    assert!(x.contains("\"hashcat\": 34000,"));
+}
+
+#[test]
+fn test_hashcat_34200() {
+    let x = api_return_hashes_as_json(["ef3014941bf1102d:837163b2348dfae1"], Args::default());
+    assert!(x.contains("\"hashcat\": 34200,"));
+}
+
+#[test]
+fn test_hashcat_34201() {
+    let x = api_return_hashes_as_json(["73f8142b4326d36a"], Args::default());
+    assert!(x.contains("\"hashcat\": 34201,"));
+}
+
+#[test]
+fn test_hashcat_34211() {
+    let x = api_return_hashes_as_json(["73f8142b"], Args::default());
+    assert!(x.contains("\"hashcat\": 34211,"));
+}
+
+#[test]
+fn test_hashcat_35300() {
+    let x = api_return_hashes_as_json(["$krb5tgs$23$*user$realm$test/spn*$b548e10f5694ae018d7ad63c257af7dc$35e8e45658860bc31a859b41a08989265f4ef8afd75652ab4d7a30ef151bf6350d879ae189a8cb769e01fa573c6315232b37e4bcad9105520640a781e5fd85c09615e78267e494f433f067cc6958200a82f70627ce0eebc2ac445729c2a8a0255dc3ede2c4973d2d93ac8c1a56b26444df300cb93045d05ff2326affaa3ae97f5cd866c14b78a459f0933a550e0b6507bf8af27c2391ef69fbdd649dd059a4b9ae2440edd96c82479645ccdb06bae0eead3b7f639178a90cf24d9a"], Args::default());
+    assert!(x.contains("\"hashcat\": 35300,"));
+}
+
+#[test]
+fn test_hashcat_35400() {
+    let x = api_return_hashes_as_json(["$krb5asrep$23$user@domain.com:3e156ada591263b8aab0965f5aebd837$007497cb51b6c8116d6407a782ea0e1c5402b17db7afa6b05a6d30ed164a9933c754d720e279c6c573679bd27128fe77e5fea1f72334c1193c8ff0b370fadc6368bf2d49bbfdba4c5dccab95e8c8ebfdc75f438a0797dbfb2f8a1a5f4c423f9bfc1fea483342a11bd56a216f4d5158ccc4b224b52894fadfba3957dfe4b6b8f5f9f9fe422811a314768673e0c924340b8ccb84775ce9defaa3baa0910b676ad0036d13032b0dd94e3b13903cc738a7b6d00b0b3c210d1f972a6c7cae9bd3c959acf7565be528fc179118f28c679f6deeee1456f0781eb8154e18e49cb27b64bf74cd7112a0ebae2102ac"], Args::default());
+    assert!(x.contains("\"hashcat\": 35400,"));
+}
+
+#[test]
+fn test_hashcat_35800() {
+    let x = api_return_hashes_as_json(["e65e9e4f3cd2f28dd8f18de72a465b3a8cd982ba615fada61842ecea05ca0c9c:3fd6486e7c9d4eb920275412198bb7f8ed7eacd53ba953dd50f1e481952c15b5"], Args::default());
+    assert!(x.contains("\"hashcat\": 35800,"));
+}
+
+#[test]
+fn test_hashcat_35900() {
+    let x = api_return_hashes_as_json(["$hashids$0**1,2,3*ROiyIx"], Args::default());
+    assert!(x.contains("\"hashcat\": 35900,"));
+}
+
+#[test]
+fn test_hashcat_36000() {
+    let x = api_return_hashes_as_json(["abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about:33747aCmUp8PkWmWWY8epR1Cph8Tf9Aozt:m/49'/0'/0'/0/0"], Args::default());
+    assert!(x.contains("\"hashcat\": 36000,"));
+}
+
+#[test]
+fn test_hashcat_36001() {
+    let x = api_return_hashes_as_json(["abstract lunar skin valve feed ? argue nut dinner hood carbon excuse:1PqtiyoSVEqUmSPMHVTLDmGxoCxW6pqmy7:m/44'/0'/0'/0/0"], Args::default());
+    assert!(x.contains("\"hashcat\": 36001,"));
+}
+
+#[test]
+fn test_hashcat_36400() {
+    let x = api_return_hashes_as_json(["$kwallet$88$45975b748f882d01a9584f6bd2a564b3a0a3ceb0d9a192c7a1a335282a1b276c57d7a529016dd943bfa1cfffdd1387f029c9aaab41ba3ff4f07c07f71f222301$1$56$8f90f3b63faf4049373703f896d3511136696af6ce60b92010daa397c6eb8ea4c867288e61694002d3c152ef4d8e3119bf39cbcd6b65edb8$50000"], Args::default());
+    assert!(x.contains("\"hashcat\": 36400,"));
+}
+
+#[test]
+fn test_hashcat_36410() {
+    let x = api_return_hashes_as_json(["$kwallet$88$45975b748f882d01c2bf498e329f20000810fcf38c4803e0985006270fabde065b41363475a9753a54687fae112c326915658aad6901b32dff0f62b96346dd4e"], Args::default());
+    assert!(x.contains("\"hashcat\": 36410,"));
+}
+
+#[test]
+fn test_hashcat_36420() {
+    let x = api_return_hashes_as_json(["$keyring$8a6b1c4e2f3d5a79*1891*384*0*285f8e83a47844e4b0e00dc7154cca26c8be10de91cdd855981d83ccbef4d0cd446cd47239e3126c31247f88d987d1b2e4b7765c5606bbcb0bb7f50bf26bd3ae228e58ab206b62eb75e055be5ebe7fab1d6ec4b2ab761ce5d0012580897832b0fd6561f4c79f82e5bbb0d3617d9ec39794f73d494562daf70822e1de1797f4280236276451d835449ffbad1f2ebfafd0b98bb77867aaacc3164a7d5ccfeb5360a8f91c1918c5b9b58cb7b4156d6be6d012b85b101080252e9f3076847af1ed4ae417993f5bfc12cb27615a30ac850f5b137606a05e380892b8e9d8f189dd59b2593cf77440535185dcecb6d49bf6c5864350cd22786ff454896fcb08b7ce58b3a07e0dbf0756690f9b0c3e4820db8a6bcb149042c4d0d1529b72b6a88a6162968c79b1eeff720a55b93871b99c36cbaccd8b48c9be483765097f6ef6795e531302c36331c68a127d21844679da6b6e89d8fcf464bc2e69fb2852d838f78d6e213c0d9d64903e29e5898e3854a1b5d3f42e34b2792439852f6669a338c27a3386"], Args::default());
+    assert!(x.contains("\"hashcat\": 36420,"));
+}
+
+#[test]
+fn test_hashcat_36600() {
+    let x = api_return_hashes_as_json(["sha512utf16le:1000:NzY2:fFLtxyYSGqaQoUV6LPbVhRBLxzTJSLtHZgUD6Aj7R75dCfAI9OlV5Uqekezy1KW6TEipM7oLIPhjQVbPMsj0RQ=="], Args::default());
+    assert!(x.contains("\"hashcat\": 36600,"));
+}
+
+#[test]
+fn test_hashcat_36601() {
+    let x = api_return_hashes_as_json(["0x03004DB403DDD3A508F81058E6AD92A6A20E5C72A06AD0B00C0A733EAD6582BE2443AFA70C9516C2DFDC60EA927B40BD732D7763477484FC014435AAC4D57EA88237B39806C1"], Args::default());
+    assert!(x.contains("\"hashcat\": 36601,"));
+}
+
+#[test]
+fn test_hashcat_36700() {
+    let x = api_return_hashes_as_json(["$cardano$2$16384$8$1$582024d30367feda5ece6185c0b1eeb70af43746ce7c48c3a7cf09afcdf01f636df7$6379785ebb2033411f194070c7a925ae367e932a9b7f1e0248c14eec7a561699"], Args::default());
+    assert!(x.contains("\"hashcat\": 36700,"));
+}
+
+#[test]
+fn test_hashcat_36900() {
+    let x = api_return_hashes_as_json(["$iclass$75e0cd15feff12e0$fcffffffffffffff00000000$adc8761a$fcffffffffffffff00000000$adc8761a"], Args::default());
+    assert!(x.contains("\"hashcat\": 36900,"));
+}
+
+#[test]
+fn test_hashcat_36901() {
+    let x = api_return_hashes_as_json(["$iclass_leg$0003020102060301$feffffffffffffff00000000$1d49c9da$feffffffffffffff00000000$1d49c9da"], Args::default());
+    assert!(x.contains("\"hashcat\": 36901,"));
+}
+
+#[test]
+fn test_hashcat_37000() {
+    let x = api_return_hashes_as_json(["$mfulc$1$3$0$ec9c5cf763244367$2283bfe8debe1780$922327794d0706ef$48444c4a4044524200000000544e5846"], Args::default());
+    assert!(x.contains("\"hashcat\": 37000,"));
+}
+
+#[test]
+fn test_hashcat_37230() {
+    let x = api_return_hashes_as_json(["$copay$1*10000*128*fdd3d69769caba38*56fd843210de7ce0106da6f89b29a792*189381870ef3cf7d39eaa9be2418c0e8"], Args::default());
+    assert!(x.contains("\"hashcat\": 37230,"));
+}
+
+#[test]
+fn test_hashcat_37231() {
+    let x = api_return_hashes_as_json(["$bitgo$1*10000*256*7b4fa2ad3e8b6e4a*0f1e2d3c4b5a69788796a5b4c3d2e1f0*8ee5e9900936f4c80015c10df3666d34"], Args::default());
+    assert!(x.contains("\"hashcat\": 37231,"));
+}
+
+#[test]
+fn test_hashcat_37232() {
+    let x = api_return_hashes_as_json(
+        ["$blockio$1*0*2048*-*-*43c003fa3c4d44a5837d4130bedff2fc"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 37232,"));
+}
+
+#[test]
+fn test_hashcat_37240() {
+    let x = api_return_hashes_as_json(["$metamask-short$jfGI3TXguhb8GPnKSXFrMzRk2NCEc131Gt5G3kZr5+s=$h+BoIf2CQ5BEjaIOShFE7g==$R95fzGt4UQ0uwrcrVYnIi4UcSlWn9wlmer+//526ZDw="], Args::default());
+    assert!(x.contains("\"hashcat\": 37240,"));
+}
+
+#[test]
+fn test_hashcat_37400() {
+    let x = api_return_hashes_as_json(["HASHCAT*0BB703A26E8B0BC7C4"], Args::default());
+    assert!(x.contains("\"hashcat\": 37400,"));
+}
+
+#[test]
+fn test_hashcat_37500() {
+    let x = api_return_hashes_as_json(["$racf-kdfaes$*HASHCAT*E7D7E66D000140000008003200100010*00112233445566778899AABBCCDDEEFF*B0AA0E1CF87660F27154933C0D403044"], Args::default());
+    assert!(x.contains("\"hashcat\": 37500,"));
+}
+
+#[test]
+fn test_hashcat_37600() {
+    let x = api_return_hashes_as_json(["$sasl$DIGEST-MD5$WORKGROUP$admin$OA9BSXrbuRhWay$YDgMb0MHFhY9LOl9Tg5hH4GD8JHF8MaZ$00000001$auth$ldap/dc01.workgroup.local$ce9c97bcd0f0bf9d00c456514496814f"], Args::default());
+    assert!(x.contains("\"hashcat\": 37600,"));
+}
+
+#[test]
+fn test_hashcat_37601() {
+    let x = api_return_hashes_as_json(
+        ["$apop$<1234.1234567890@DESKTOP-RESPONDER>$2a4fe2feddb704ea75cd7c773509dcb0"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 37601,"));
+}
+
+#[test]
+fn test_hashcat_37700() {
+    let x = api_return_hashes_as_json(["ETERNL:42391a067b83d88e429c63da8004599b1f8b0e94ed47f1acea9c274b55d8b311b38cc419fd3b63c12ed48cd8b307651fd4e4be4a400f19df778146d7e392d8bb5811e376cff1bd71810f4c92ac973d6eb3e390ade856febd97c067e5cf40e9fe23c3655c25dc406686679e601a544acda56a51553f57305c969a2eb58331db5b215023b0de63e7cc15fe1de0afdb9cc45e45d6e127c20c28c63ccb32c8d6346240e7b81dfe7367a0e3a2f6f9f20c4b6e75a8486d5c052e42a085be2f41817ccbc6c0be5e9518253f7e0a66d33fdea5966aca494d6230a92092349d8659d982e346"], Args::default());
+    assert!(x.contains("\"hashcat\": 37700,"));
+}
+
+#[test]
+fn test_hashcat_37800() {
+    let x = api_return_hashes_as_json(["$ppk$2*7373682d727361*6165733235362d636263*686173686361742d74657374*279*000000077373682d727361000000030100010000010100f29873dc52a9d790e2fce16d93232bfd7f0df8800dffe790b4c41e18f38de19ff817a084c23f330df65315f78e4a14b90799ee01401e1e41bcc3b4d6c0f5e5dedca05d3749347a0ea88846acc61891bf2a909014b67572a795147bdca3b613ec8071adb6c205e21a629eac8b509fd23e1ac1fa59cb0730ffac0436386ac106132b53da087af3baa3164ea5f56db401712d49ac6bf971b266403a8f402d7f462e3fed48552bc4e1910d6982cc3304eb738b730c1283185f3875e7bf30969d73bf250da52afbbd6668c4867c2b98583cde4e0aad0c3f32fe0d607d73b1d9f4f3930bc1ae2ef0fe3438441a3c3ec892ed25ba041376867b9eb314ae98901b8f0fc7*672*a289922b282c92716771f3f53b279b0dfb595a04ed09d640e67c15db5ec615407f04f8ae18d74f8c565a8660d292b3e126f1c70d92dcf2ccce5ed013657b81321cf4ffdf087cf7d76be74569ee3e029f315326b4765dafe9b3bb763b7b156e15e0466937d7d3862df974b8d521de4b93b9f0b3537401a55080c2f5baa54aff3bbfbfad1c5b3a404530d794adeca41563f734037fb93477c35089f60452dff091c72156df55df05f25860b4fcf1b2ca1ce2ee837268a6988e7f379e248e301d85489b220bd6425ae5e82359354babe017b2501f7191c8d48f691c646f148bb4eb07598e9ba97726a8b0dcff472a398da44c17be0493916bcda7174a5db89abb58a8568edafe9abef04430a965fe1800859afb0e829b216e9c92f14bb052ea822d2e6b0b3940814f1160ef38c213b3157eb0e7118a37787b45be70d7efb2a5c1748ee9d05b5d715f9e1980dd1f84f895dadadeade61e31b451ddd8202764d38c1fca2a03862e760e18ccb1a8aae5be21381cf35fb766f6ddb375ad932ee9fe4ff35aebd347dc3d6418ca26fc477e0eddabee56451870e075df9682319e3bb0cc4ce0de21930ddf7cbcf26ca9a3a1de1f664faff708bcafc5c8ff031b0748d0373010ea6368ab6d0d1d34b65162ff68731a1514630450afe8db5a38a90f445e6892cbdd2792eeabf983f3776644884769e8b284db46bd49cdbf1bc95ea2f6c8b4ddb723a26aa5c80486b6ef477010cb36214940462e4a79d8fe4271f1b94ba9aed9576ba0ea808f34eda231e8f1acc28ad6a33f8e97e66896967be838fc743b19107bd1c7bd54eb63e11d9695bf535af7e475cf314c38a4fc9f615a00f242ddaf0bee60c966222b24fb7ff8b9ca96d2d2eae4f262b793dab9f0ba31a4d2b2894a75f2e8d28c632a203dcadce665a944ab1ed28b7f94bb70389ee480aec457d9c397*9997e19941a1b91f2c5b065a146dbd78d5254d10"], Args::default());
+    assert!(x.contains("\"hashcat\": 37800,"));
+}
+
+#[test]
+fn test_hashcat_37801() {
+    let x = api_return_hashes_as_json(["$ppk$3*7373682d727361*6165733235362d636263*686173686361742d74657374*8192*5*1*23b9cc046d6d9af8e60be2e6eed39d2a*279*000000077373682d72736100000003010001000001010098bb6c83ccc27f6fcfed487e58b2d93187bb3401a0931f45f4d02930b1a5c5d4e305a487f6a19f4ea125ef08a5f5452defd64c18e0da11eea41f905368cafbe61dea46a8a315f55018129cdb830dad3a43ee8d45300c1aabd9de9878bd7805930b331c649ff8ae723aef6aa7bffa09b9efa08e57ae9406d335063a7d0a13bc18731a21c8797d09a063d66b914dab2e6878e9c4a194526775c19554373b92d218904ea79d7a149ebbbf6203baeec704aa227a5630cdb840a14fda4ff4382e26689a2df3520e19de4f905f8d2a13d53f50d7907ad3b1b07a20dafbf8e1c786cf831eb775519ca03d1334b50c37983361508878cd1be2d0e11ce80476e25eccfa51*672*9756c8801c2642539ea538f3c22c25e8a91dd61aa7e898d6ebcf35f4f4d11c8d03dd5e4b77e6d8accc61dc9ef8ac5fc2bf53c2b9dc45159031de698865f90e7edb11fb912f6f32f0e42bfe597782d8c69355e15eb112fbfa82adee68094180f85e90f757db7bc12a047e95372bf297d857729a7ed29381c0d9f99610f60a0268ff35f6986ab760155b2d4247fc00af69c8e009f52453a9788b6e7c4063820a8a0ba9f28d8df832cbfab6d29848d5b7665534438232790da8a47df5601958e6b2cb1582d9e515a5b70c10a442c9902d49f3fb319553a875d677d3ecab3813731a6056a14af6b3b0996ade62a046ed06beb18a571745850bbf1b007fd39e4d079cd13652d9756b1d7c2c2fe3c1400d3555764f4c7ce2e825cfa012a3ada6baaa7fd58022060aa36da310acdd87b095a402e3325751d4d68779d1bb9e336d57e2083565c05444bcae0a0c2b8d7bf19a5c52709f5cca52bca1d0750a1e2b740a865d8380fec80e32b9e5d1981da676f36435461a11b7f423f24f94d867a5c5d327a8486d9a6bae62172b3fd303fc231e981e83d29416579fa592600fc415d727c764cf4eddf5ff492c2000556c240787e108ca94b0bd2fdc53e1a1f6e49bf871162be3e3de7aef8819f0db008cd304f90bc3019b8f782dd77456b8865959dda6dcc00d8a0a3c57b827844266cf208919641c690ebe5f9780e642f41b80b5017e32ea7006d7695b1c29a3f8b68c34c0695b47ca94b0ef601cc4e3ced893880cb61b6d68cabcb7386f5a155f22b53a3852b277a794016d7085d8eaf2a4a69a37b2bc95e03446feeb0c405ff660c17ef9fd9be52f8cc6d8e5fb0c384e91b9ac36b50831d1afc17733b7faafa45b5d9d70583848c28586e9b1ebd0a03559c9fb149f05303aaa4e80427a4492d920800f38652e9b029ad08ae364786a84195fc61abb51df*2d4ae0f2609f6900dbefb4a2d8760da6dc37d37de63e97fdd4f1677050de7ad9*2"], Args::default());
+    assert!(x.contains("\"hashcat\": 37801,"));
+}
+
+#[test]
+fn test_hashcat_37900() {
+    let x = api_return_hashes_as_json(["$BestCrypt$1$5$3$16384$240$3154116610$128$32$42ea77745d3430a906f988ce035de539626dd6ef256120cabca0995e3682b89b$1$4ba52a18d7a31b9e460fe89940e879d51e3ef775240233864f11e4cbba50cb716488878ab4d5cc039c56d3cf5eb6682e8a97c35edd5b187d1f361e05c3714fcca4acc7dd158ee2cb43a5043aa795d8cf992abdcb1bb3d159b90a934ff5b9f2faa5112ed43d88c55b6cc19e478c3d7a6f6198f51273ce99a6910837227a8f681e1cc3c10b0573644628775a03b40c0e651aecf19599578a1d5de5f2791267b67beabc40e40632261190663484d0d9f4ffb5403a60cc14bcfd803d83871cbe1dfd5b6d31452c6696fb3d563d0bb28b7b8010dd0b161441530cac8a345d867146edb3a09c4b35e928add8955a414dc402b5ee89bfde514769f93defa22c6399b07f"], Args::default());
+    assert!(x.contains("\"hashcat\": 37900,"));
+}
+
+#[test]
+fn test_hashcat_37901() {
+    let x = api_return_hashes_as_json(["$BestCrypt$1$5$3$16384$240$3154116612$128$32$51f7450dccbb1c947dd46138bf0d80d588b6938b02505642dde9e1ea61481485$1$a186f281fbbc68f3b27c7b4cc16b7916a2e19c2695b34ee4133a6ac6373db67b88fb54e3def1c0d288d3170dcb5860c2f190ab199fde7f1072a2a109441e608ae46890c5f18ab80803012a43d9cc595a45c5b9ed8b3ed3330cab1a29e5a96512e2f2e0e5927d6836c3a67c1cd13a61a8201a0a99be84c3e19e6d8a12330ae72c22179d37bb7d55034bb96b5cf9f73c11fa82be31d06bfe33305b616cc72079777a5f1f4a720b56470a83da08c17cbc86e34961c4f0bdb8556e2afa0b2b890780e03304725ce7cf8c592f037beb04b393f4f02e3bc9f6582082a39d31f2e643c5f7811f30eeee2ccc6c11496b7d70dc0d300e145408d28448ff5d929c42007dbe"], Args::default());
+    assert!(x.contains("\"hashcat\": 37901,"));
+}
+
+#[test]
+fn test_hashcat_37902() {
+    let x = api_return_hashes_as_json(["$BestCrypt$1$5$3$16384$240$3154116612$10$64$7f36390c85bc5695d49d5d135cb09e00cbf738bb203d0f0a0181805acc15d1cc6f856af0f738c44eead724a854700700a1595b5b30d47242a277b60df6491dde$1$a5b6a69b5cb04be789b42e1f50d3426048ea0df06c3b9a9932d85bd54b99aae202c1ca2e283786a4154f09fa01014ecab7f95c3b9a9b6adab1a695153ca8bffec2408566a7da986c0f107c57404c96823bbdc18a4b11337d211b49d7a133cf951b03c54aaccf3ed9b6445e472ba508add524fb67343e954efe313f544d8ecd6f99e9731fa147c62e17a07954f4a265b43cad4247d61529a3e8760d91c5a4314238eb78e10c2521309b7b827be302a32ee37e03854a8c4f872a07fac709b6170f2e7bd9d723f65ba3fd3766c42ed4a4f8dcc55e4c3b9d4e1dcf2bc54a23a87763f4379afdd9d8e934f254f713f3ba80369f26de2c5195c5e04405acdb2893990a"], Args::default());
+    assert!(x.contains("\"hashcat\": 37902,"));
+}
+
+#[test]
+fn test_hashcat_37903() {
+    let x = api_return_hashes_as_json(["$BestCrypt$1$5$3$16384$240$3154116612$129$64$06b513b2ac314636f616747c4171700133c00d335ee6a6c3a8db60bf672531624f099fa90b8047a5aceb2492c5858cab529cf9ba5d7e8c715e33517b64ef4251$1$5fc5bf3251a22f40cd23bf7a2bed453915f9037d80630d50c4c1d9d5ed3380fbf495e3013a2f1ada864afb2d4cdcc8dcaa8f86be5898bad53244d4382a42ba857420cff29b85c644c43305e9d0daf70a8db9dcaa0acc2d6b7c7e16374c30936a7d457a155ad5f6427c2818b85065eb6ab3751f91d8321ccdbfd13df038a26a01dbee887db43564588a7387e001ec5d23b22cb003a814ebb7cb4cec9b4cfd93e15bdedff0dd6dbbfff6e7fb3abf5f29ce891e3e432795600ea447c95a0900bd48d5ecc18fd6191b34dffe411412e8e8a8a8840d95cf77a51fb58248fbf940429a977f6f392cf6d1fe7b1ead0ee7ccc5264725c476b3f1fe087ffb8d811b6b2a8b"], Args::default());
+    assert!(x.contains("\"hashcat\": 37903,"));
+}
+
+#[test]
+fn test_hashcat_38000() {
+    let x = api_return_hashes_as_json(["$mikrotik$hashcat$3069ece5c30baced372fb3d64647d42f$25772ddb1fa2e0f13511d7d7dc8c611b6529dd915d10482243dfca38"], Args::default());
+    assert!(x.contains("\"hashcat\": 38000,"));
+}
+
+#[test]
+fn test_hashcat_38300() {
+    let x = api_return_hashes_as_json(["$dmg$3*20*20a528dfdc3dc653d5da26923cd7b07d03eda76e*192*64*17b5d1683f6cd8b076943f1397d96f2d7a966596bd4c816334f444b26c33b6dd1a2f309a375ed9c3a612b5877c75ea6c2f3053fdb4c2b9a477d6291573fcb7cd*384615"], Args::default());
+    assert!(x.contains("\"hashcat\": 38300,"));
+}
+
+#[test]
+fn test_hashcat_38301() {
+    let x = api_return_hashes_as_json(["$dmg$2*20*d5a8b5c49c9e5c2f0f2f6e1d4c3b2a1908f7e6d5*32*0123456789abcdef000000000000000000000000000000000000000000000000*48*a1933cbe0c2e058e2cb461699cf4ca28e356eedeba184f0c97e483212662157f6c6e2cbbd3c5fcdb79e89605e6b0ca2f*1*16*913bbac2f8cef4efe5cddb4fc0c74068*0*1000"], Args::default());
+    assert!(x.contains("\"hashcat\": 38301,"));
+}
+
+#[test]
+fn test_hashcat_38302() {
+    let x = api_return_hashes_as_json(["$dmg$1*20*9c82b419bdac1b3e6b71f8a6b99a7501f34b6950*40*5da479e292e0acf67a9fa3e24d0a767cae2f645ff63836665068637188f4b80295de79aabdbc2536*48*9b136165ee73418631ccf28d5e77073788ae921df596649a7a7789585db0f13f446d5927967e2ede20ce8a4f5389185d*1000"], Args::default());
+    assert!(x.contains("\"hashcat\": 38302,"));
+}
+
+#[test]
+fn test_hashcat_38400() {
+    let x = api_return_hashes_as_json(
+        ["$krb5db$1$test$TEST.LOCAL$7f153708497ae385"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 38400,"));
+}
+
+#[test]
+fn test_hashcat_38500() {
+    let x = api_return_hashes_as_json(["$krb5tgs$3$*user$realm$test/spn*$bf121bf846245e8f7ca288e61797866d$dd842b865809244a05fcb67176bfd4e5443389c9f37b2c336aa2fb1ac4ddcc518444a576ae7f94a2cc21eb1349ba843e3cc1b641362838f97a2a06c6e169580ee3f76c8a57b6f15113bb20b650b3dd806864388bfd05c55d8b6c822648b10e08b574b5e3c4383b6103f1556c81cca31cd20af1965df0a2cb7adb9d21521c9c1f2abfdf6a93a1299a5e2eee00d3a202da9d4921f3e370da4b0afe75c26f48d92497ca36b88f5203936222eeb4e87e99efefd0edc0c8bce0e26a88e383f1b7a7f7"], Args::default());
+    assert!(x.contains("\"hashcat\": 38500,"));
+}
+
+#[test]
+fn test_hashcat_38600() {
+    let x = api_return_hashes_as_json(["$krb5asrep$3$user$realm$a2afda2f7f57adde2d3359f7427b0f7d$73fa8102fd97b2d911b0217306de09f2c3291373695cedb678c14d0d7a0e085754520ae4326daad0e40c26851d711e64a3cd4c83239e8b62aa99c718db38de8d01ccd3069efb1fc1c3cdfa75911a01944d920bd1cdf191469dc47b59140cb727e8732563eb9edaa1d33af55bf2586920050a69f092157a1c6f7cdc4a7e0860255073dc5afe1793c44fccc0377d4b0c701ff2cee8e8868f96ad1f730d51a0cc76aad0834e0a1d15e1e233b79222ca4a9f56041c53f6ba0ad679175119041b30a10762d11f7d1ceea17195dee83bdafe9024e288a2abb94b254a204cb9e2a53e647bb32d8bc89f5e340bb4f6ece082abc1"], Args::default());
+    assert!(x.contains("\"hashcat\": 38600,"));
+}
+
+#[test]
+fn test_hashcat_38700() {
+    let x = api_return_hashes_as_json(["$geli$0$7$22$128$0$1$1000000$6766eb29e48dacb779060e57047a40f5a652810f3c20dd0eb81dbe8cd86cc7c5c5da0fa4d0336a789719894708ce9feed9529d52d9e6be9e83f1b2a998d674e0$7ed5e5f9eedd2f78f9b8665db67caedf46c45fb55c0ee8069749cd92b6d48a4d8d4d7a8d4917af1d63d8c1d4d7e1d7dce5f530b3208edc31d32c4d7156575d59332261c24fcbb0252ac9c70a2c0ae274819263d216dd2b9a7281c40a852b090bccabea718c87f0cb926444783792607803893a1d9a3fdc689dd75978ead7bd2b2392b1378a24d3794c422fd22638cde2d15dcb5cca97f41355d0b07d0cd329dcdbf7009013559d64e91fa2c7d8589e9b8aec0caa99955d03e287040f1743ec0e5da9a8d67331c7261d0127f67ddae8af8c790da48bcb34f38bda537250b62acf6082d6adfda42157c67313bfabc59ec63c5ccd897f12386baab56294658f23b53dde1c63935ac959b2f9af295a156a879e0675e1094a2bc0307d2f5a5adbe99687d221bdaccc22f119e3a9c85598711bffb58c33d415dbbdea4f0589de6c4fa722e5348d7ae3b58b52c8319a949e6b6ce640cee254c6e3f5dc39f2c73ed53e932586b01b281c66f2a77d49f20a9d08506ad55821d1adefea40536c39e87c2a8a"], Args::default());
+    assert!(x.contains("\"hashcat\": 38700,"));
+}
+
+#[test]
+fn test_hashcat_38800() {
+    let x = api_return_hashes_as_json(["$openbsd-softraid$8192$9106b090975d34311921d71bc2c87e6dcc430a32671a71cacb7f2f8ec08d650c35f2fe2460d41f1be32e6883463c23590637e9cc6a2f3399756158d023e21d597bfeb05ee9ee065f1d09ad4691b6f48ee2d0bbb903274cfcb86e02836bc03d33d1ec76972882dfb5fea15c7cc3fa5ee2856d3abdf49f6bac3331d9322d03a4b6$1dd92a43ff64f2ee013df59ae96eeab8bc793eccc0764bd5ffc141cea0f66054ab61c99804b6a047a7794605e971d9fb426bab2b36f6a23435857930b392365ed505fbaf1af1e706cdf2c0f0e0e7bdfb0046db938d97ea037c225740bb00f0bee608202d0dcc218d23f8a5d703c2ef6ca0a26558dc5906a151cddf8f2513722030cd91dbb6c0af7ea8d30c0789f8ff30e4ec216b1f43bad24409199b5c937d77f2885e72a6062b066c2f91889f72771ad9387c8b36c3d4cb2ed79a2c9b4bb5a9c36a32403d38aaa9cbcfd4df504606427ec6d6f20b910840f52725c39f9a0376f8a1f8e5f032444e9aaf421547f2daffa2dbacebe157ecc481af13eba04f983413d925434379754d10a152caf996c274cae5cdc528f71ee6af6abb5eb5319b9bd60ad3c5b387fa9c2ce00bca76c94f50c5f28724fdcbb2a39c76c116a4ecfc75902f11392c87387f6ecd3dfd7991525c933eb62eebc1ac32d47173bdf2b73083644343a2034fe9af5505470d0f74e70d190ffe60cb6ce4e0e3440ab59dece37eb1292ee1f25e8109a6253163fc45aff0184aae3b70ef50ba6c16fbfe449e8d47e7389e4c6aab5f5e27cfc468f460d90f75da36301d664b531202e9c07d9c2fd5785f88290c9c878b31c4f51918f2d9cfcaefd0a50d4b2619b2b45923dd612b4d9c89d8390badfcaf4f9adc29b830652a1e01aaa352d19034a8f49888209149739b06ef3e659a989e091957179e4eba7ea13eb486821f9d256851f033d7803a64088b346452ff986ebfbdcb68191a103b59b911a15e826557e69ba934c27ba8e005d5c17e58fecaa152f9cd8e22d28c5e84a3a7237a682b71a23dad3b0e38a270e5681a18843e3ba692c79ee55ec27c3bbc6fb384d472defd83055348ba5e39b37e880520fe942aaace7926dc0db3b3b8654b8d72aceaf757f54aec2b606dc4d2854480f9fbc73bdaee2fbb3fd55dc5a2327b45930f233e65619d5425f0e8c4dec34d927d26a137bc36c8a5bb30e3ac145808593f9058a09df5759614c1a165b00de169abdd02083bb580345683d2e5d3b51067e3ca3db0c90edfec9b2c288ea5bb8e82a6e9709c0212e476111353cd335da6f59c97bfc77d097712a7f16a43a72d089f24f006406afbd71beec6238011b27a4e45383568f300f7a19eb80dad51b519c5a3bcc8b8ded80c32124ae81799592c911ea5cb7cf4a4b180d3dc5ef3b5a5e4be5d89a2612310a9271b40ca7f1328de407de57e9f1a0b785af9304ac3e1a70fcceabe9253ce08a8080f99ab8c3e3efa6432d9f5b8d9193318159487ea87a770ac7886c2665a964745f53194b66901d1607bf227a466c60ac98344f264c4f8cc36ad299cdc1c1dcc0e4b86be034324c00ab9df9fa6ec7c557a294bd2b5971229866cd92a465335251526a70a7699f89a262e9f33d61635b41a85d735fb0e88f2c632eece92c8349be1ffdca59bd912e5a7eebe63588b6fabfcdc0685a8eb95789f41f8fdb6fe22d41b6ba3551d3f05332f3ea2718b442bb09d89566afd084a796cb08fb667f853173ac52729d3d9b0db909f692bfa92bf2a33227c1d5d4754efbab0c949fae0c55f2b4c51d69bf6e058f5c7e76dffbbbebd13c483bdce3b2aa61bd84bed485ccf85563a4bb7043da2c922c4830b2292511c585f59b0ea47aa3b783cadd229091d899c4ca275f95247e3edd16a94fa3e649bcdbd5a1a6e1ae8bee3c65a1ffb1c52a58aca9c0461c7444d0958b5fd3c3c6583816570e416d0bb714177b408c37d750903c2abef6ee84e649fe07b7298feb67385b79ac649c1e7dbf2bfe3bf789ee48e950329ef358167372a1acc88c4cf29b8277826a981030fd0e7516a78bdf4beb14de061fda0a2286a4e9a3884dc5be96f106ed2265761f936a1bb2a5c9e69130263c80618eff0cab349559b8ffe032fb6bc04cb6735b7f8d4710b38fd30b2c64e7f41609d3279a017d4950acdbda42df75198ebf060c78b8f3964f7595bc13b2d4bbf82c48988e29e4e89c5c4466039e1c9262a7757741fb01be9974a8077a458ff0a908f7987f7e86bc1193d8f4e059d1371973bc4ad36909aa0152eda5cc686e8c5ce1a85a371edfdeb3c7482849c7c8af07e94c0f6801087dd5e801a8436d08cfead47f935526a3851346f75b916d1b997383a2ab73fb4cbac8d4ad5ace108f2d3223c768e94212c5a05965dd78d30070f2e045d0e96b2f1e769f35e45c3209154ea2054eb7e0367b94e8669d348dc630e65d0946246eb96bc0eb4345a286dfca8d101965dac354a925cc3ae67140b17fcf9b8259e13fa573b7734517a778d1a86dea262fd6099829a16a73142d9889ee0a0ca13d4efea79b730e59cae2b29fdf8751df9eaa98aecf160a5a2adb1f52cc0cf99699b1b3fb031f0c1a2cce50108112c927fb45a08bbbd470f1c1d7ffc82ace4fa8b897da23a02c607aed185a3fcf83d510fb164b2b9c4fae20050e45d564e637bc5d592d0013ac33925ae43a010c510e43fc3c3bde231c69d36ef070d6de568f45f8830ede285d5a68d95fafd206e7b4d3956c1c8fca04c1794fe13dc489fb61d7b2c3eac6859e12f3120f3f07e99d94ac81630637f06e0cab4a38f2245851f45be18fc7b671139055c41e1ee266fdc4faa807ca0d6fbc109fe1646c2bb2f3dc77df3c883ce47735a39e3626c68060d44fe1ec13c89120f499faf74e3afffbcc4508d91e50119d8c4164a20451cee1b6e9a8db8c841a10326d2557a5152ccb7a4f84fd74df6101f552665a372b963936aefff336507c4052bacab3ca6fe88cffa9a0b14c283a4cb5207c59d054a11ce08f3602a339ae749141036ccaf7fb4974a8c7a93715f55398487bc516611210001ddeb5fed8596125f0fb2ae20ed6d4f1fb6e8$919e5722d6e670321cebf0a581b9d65eeec6feb4$1"], Args::default());
+    assert!(x.contains("\"hashcat\": 38800,"));
+}
+
+#[test]
+fn test_hashcat_38810() {
+    let x = api_return_hashes_as_json(["$openbsd-softraid$16$178073496b872f79303905bdd4729a84152e0a0d8aa21e69961a1fc4c8154a8bc20b7fd2d2c2b39eb5576f7b5fcc6f8f683d5d59e323aac36a431b31b080b64c30a09303a6aadea7f5351c5e23fcf7aa9f9aa91c09a436e95e5f416e597c3eb6f34c97c0577ba3b3a6403e04ff952d49819d58471d95673982a8c05f50d11f29$441433c062f69de0755a58517bb530c54a6443646052c2bb3641cf1795c95560ccee996a3ea8bfe64db497e3f779c8c2c8446b6f7cb4f2d8d27e72f19474b491c2aeaf791ada3b6adbf04326d40ec6416e905b7fdb6d275a4b77f434bf6a5c590e81b02c00a335f56e47902458b4dd0a4c6a69b04e6c066f81615253093a5d48c253e5b7b1420fa5379be7f4f3e00a427bef64611c7ea1ca4fb2342c878a008a48fcf2ee9b66ea66ba10d4785e2d7cdabc0d475aea66477006851a778d70a1875b20fababd925cef2fe50b5cda0f583891f398cf21b2fc1981da769603b3ed4cd08d98e3dacf4541fb8d22a75c08f11b44875a6da711ed1ebe2454ec3d85f18649ba066578a350049a33f8f1a3e1236454952f22c2725a036d01884690d8c3d49ec3311bdf15d5aa0adb9d913ebf17384e3ff896f6bcdb923f9eed51208d4955df43c16301a1339a5bc8598ad0315984f1622383627e87eedcbfc57b9bb1c63f7b81a54574e47171ff93aeb3562cced6380396c195277513b6bd5ac6f75562ab8465035eabd56a6e7d4126c4581100b9ac7053fe31f8e7957be2a6e31b730d132b67b34137cf9bcd90cd6ff27bd3ccd16f024a94273233544705d7acabaf015ecb3d25efd41e9585da8c412876f6041ce6198a68d5c66c1b1198d2c8bf77edd2fa28997d34bd10768fce33b5fb3a1c228f87517928c64326a904d4e56b1b7fbbec3174f1e8a76000ea0f8fa1cefe78f55cb074decafd3692326305fba49b6d8ea2f38015995b8fee4de6f0522bb06413b6f07c0974a68bf61312e99be7879428c6bef8cca9261c74088a84443420e97f81184863b27a897b383b17d61ffb4b95e47fbd84ac63bf1ba874af3eb87c0b346ea32c56e0be477c69b428f8118fa08af8d10e816b499b6dbd0db5bcadae18e170ac7ecc2b17f9b3074b097ef439c2edc03526a02b601f2a0caac715a043ee7f6d6f07e8c59abe4e4443cfc48075249eba041c01a73fbca9734130a12dd008f64bf7454935eae4cde30894f117c7efcd8167052b7ee9f5ffcbccb02886963432cebe72f9170b1e44c2bc133eef769aa4817497b52d8ad23decf1c1728700d8a3e6cc034594b65b81438f0d6159e31479d1e77abf9fbd07b8bfe8d5fd1934969b456551be0780fe3677a4e1823880577aa7c0a78252e1b8b8fa40bece18f79d18bb8dc1c8501631f009276b451595e13b8dd3ec928a939e3d08c1c67a051dde3f5a9545b5b216849d6b26b6300c58f2332eae1fc01b390629c0d849b7fe41352e7c5406a855beec9b97044a59cad00f529d422d148178dc338469d8b162d312ce10b41627709f54c42e7aa23a1a424dd2eda725a90ca43f9cd18fe613f328f17faec5ee206cd66a8c063429a4e5148a84ebf6bca1ee6ab17fe1c6319f479084842d5a107766ae262205e96d1a229023dc3fafd6c4d0cf485aa63b6103314196dde95c21dd993fbe5dcfbfa58f59aff785ee8bc605529a5a367f2fa75428e57339fe948243e01287ed13375022eccb8bb58b61d7868c157225c7241ac69b00da6f2d239bf2fb73d2315cabc38e4c44402a17aaa8506e1b79cd0c3a1ad8de50a099dc5e17b060cb17008d822b3d18a4f2780b151dc16f3cda5b912d064ae8c1d53922a045e1097ce3ff4d1e8db4310e3d17049a23627ba4f72cd5bb225d96c3ce74f6d33f810973d7c5b95238c2b77117142c89de45fb8f1e914e95a55693a929abbfda089e0d495a0a468a99b5f2237a40d18c9f535b433e9bc981e0e738003f71b259ab53183471c2837209b5880204f5e9ada332903b43e90a7b876e0d0630a2198e2bc2d6d23407b88abb38129cc360e7ac840c038c3c02ae8262e579d2f4ae9160754463db595b02b84a01d2d94b64d62cd9a291df477a2efbfc39084f860ca20ca89326509371ddd60f4b201f6b88e5462b99359973ea2af78e43954a76f07f23997eb8828f2a6dcdf772db532aae0b0a0bfa08a95128774a4da31930ff6107c4fe1993f055bb35437577ccd48a8540cef2797b450b21cbd77ea6cacf0d5d4dd382f1c5c8d85af1879880e0f03a931645e57c20c19126fbe0998942228d19bb39fd7499295f1d2f2b3a0532b8e5f06a0444975f5d19f95cbe7cb755b86de197190a02c438cd68a28f6556545bea721444c538f26eaed9fad1c73a3a25c8a12b8987b1786204078256c7421e0f781f976f4e1b36132089f7d029e8608e6c69574793a23be80217aa24676cfe3c996073c33651d41ea1d780ee652584aed36f1e15e101a51fd7e760c84ef62e9f13e280ec13296581d5115f0c4cf8a15b19ab6c16dd8babf9e5bd6dea5e16826cad16ea99152ba5362765151493715af7f44ccbefcb6f0ec53e48265b4c8782e558e385b139d5c15878714d0ea263e0dc38fbf1612d73ba0eae33dd35b4768935023cee842ec1a396d3fc5f74ee7fdb650cfff737aeaa7c2a47016d914d28a42821c31c8bf391b25b4dc12ea4d8815253bf6cb1a181f547f9d2bbd132e15e54dc4310164c92e5315b2381ace534dbc8f04171ad50f3230fbcd08e7671d5f13947a8c1ed2135349f9604ec8157fb57b21fcc7115b35ea4f2e0c6a8e4644d135eecb05b085c69b14b3a731200d0640fd46af0936c352a37138a4bde0f79bc6a8b58dd9d3bc33c6bcf72d979fe95755e07ca54d0569558e8d57c14bfd75800a74e6180a2ca45e307995c684d6683b426839eff45815ed31608a43f4a2e95f2619eb6162b7fb9637e754b9d51df729ef51d00dce46e81042bea8a113ec4bb0ed203812890969108a278a0e143bfc0feb0b73868bdd35d925b16d5d856383e8913b2a11d44e073a563ed7d53e28f2de15abb63af799764125bc933f83e115a4a3253faaca3$e3d8de0fe5bd91e2ca7fcd3bfe009a3f4cc0aa27$3"], Args::default());
+    assert!(x.contains("\"hashcat\": 38810,"));
+}
+
+#[test]
+fn test_hashcat_38900() {
+    let x = api_return_hashes_as_json(["$fscrypt$3*16384*4*bd06956efc6c4367f8c2fb7e36674c7a*1f73cb6880c2f95c1fdca66d483669a0*b88c32fe656578d54a3d867bb9db0eaf50eab23c12ba60273dce90f68517ecdf*251e99b532b0d8a5eef1afcef71747bb508736d2059ceeecce875ebaab25921d"], Args::default());
+    assert!(x.contains("\"hashcat\": 38900,"));
+}
+
+#[test]
+fn test_hashcat_39100() {
+    let x = api_return_hashes_as_json(["$krb5tgs$1$user$realm$0a47b86e58028355b853b493fde21c3b$71dc52f58d538ed229fb3b0ce43e9a0e4801773037e956cff5547b558e295dbc0a89a48c7efb1b5c6fd856a37db0adea1a76fefcf8a922d4d5c288cc69e542b5de3eb02876e0e018783b3fcd5b9fe8f0b8b208928c8912a5039812078d5b100e4914875c8d8178ff41756945496d507b1a062f52c28b79f9668171a8cf3d2a3ebb97d5d6ba5a136f0d9845b14058455e681f7b067177a96c5cfc20fb78a04b8838f6b86dd52fb316e74ab1c884bdae20"], Args::default());
+    assert!(x.contains("\"hashcat\": 39100,"));
+}
+
+#[test]
+fn test_hashcat_39200() {
+    let x = api_return_hashes_as_json(["$krb5asrep$1$user$realm$a8bece37ee9e682bd37952f99c5df055$5a9bac2e1d9f689f507266ca6b4ef13ee73c7129ed9437634938a2acc624d50ae038ccb4d0903601e792279f14e019175a51e6c3c17dce7ed213111d85fb82df9e299f72d1cd06d4b5cf9bd0cf7f1f92b8477f0da117f12de55d530a4a1eab3e8b9b4fcef3aafeb56fbf6916d8cce0f44a20e3b9458fb14fbfbb472fb947f86128970423d27d7149a937ed72e0984eaef795543dd198b39a7f871128daf111a47c4f4be353197842e9e1d956acc7dabf40dc1816b738d49a74ce452850e3c6018a9a31232926ac153b670a0107c6d25e52f7666e21d044cf8f3aafcf97811053"], Args::default());
+    assert!(x.contains("\"hashcat\": 39200,"));
+}
+
+#[test]
+fn test_hashcat_39300() {
+    let x = api_return_hashes_as_json(["$krb5pa$1$user$realm$d14232b792340ad0602eb4be61e1d559$52b90599796726835e3562f6ad2f9c840d0978312ddd5317"], Args::default());
+    assert!(x.contains("\"hashcat\": 39300,"));
+}
+
+#[test]
+fn test_hashcat_39400() {
+    let x = api_return_hashes_as_json(["$krb5pa$23$user$realm$b3515d146dc326af0fd885c8079207ba$36a581548d55c65278ca30d2189c106176015a8e2c04145a6d91b736a387a9f5f8a245d3"], Args::default());
+    assert!(x.contains("\"hashcat\": 39400,"));
+}
+
+#[test]
+fn test_hashcat_40000() {
+    let x = api_return_hashes_as_json(["Tcdf012ed7637ca3b9F579C6659725E28985A90E17E16072D4A371293F233323EAEB302C4A39575DEBDA03053860298920FBA3985F7E1A9B9045E56543B8D05A72BCFFB984FB3EF33"], Args::default());
+    assert!(x.contains("\"hashcat\": 40000,"));
+}
+
+#[test]
+fn test_hashcat_40001() {
+    let x = api_return_hashes_as_json(["$netmd5$0201002c0a0a0afe0000000000000002000001106225f41bffffff00000a1201000000280a0a0afe00000000$46ab0f2c7f0a65102bcc25b1c4ea445b"], Args::default());
+    assert!(x.contains("\"hashcat\": 40001,"));
+}
+
+#[test]
+fn test_hashcat_40004() {
+    let x = api_return_hashes_as_json(
+        ["ab419066-13e0-3b0a-81e2-78d838da75dc:6ba7b810-9dad-11d1-80b4-00c04fd430c8"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40004,"));
+}
+
+#[test]
+fn test_hashcat_40005() {
+    let x = api_return_hashes_as_json(
+        ["1cc9c588-793e-5098-a328-1dcf2519d238:6ba7b810-9dad-11d1-80b4-00c04fd430c8"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40005,"));
+}
+
+#[test]
+fn test_hashcat_40006() {
+    let x = api_return_hashes_as_json(["$mysqlsha2$336a0e5d214b713776503223785a39014c6d3842*1087166c986227f1ab6cfc071e7392b95a869ba94456a7429620614095b01be2"], Args::default());
+    assert!(x.contains("\"hashcat\": 40006,"));
+}
+
+#[test]
+fn test_hashcat_40007() {
+    let x = api_return_hashes_as_json(
+        ["uncrypt>3b406c893a8ee69e02f80c771a420717061499aa:1"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40007,"));
+}
+
+#[test]
+fn test_hashcat_40008() {
+    let x = api_return_hashes_as_json(["$o5logon$22E8FA41826608560F0B2A713724689F3D28640577B511B9C36178418C138210D820F7800C14C579D5094F4BBB0E0EBD*A0F9FC5E0D992692AA35"], Args::default());
+    assert!(x.contains("\"hashcat\": 40008,"));
+}
+
+#[test]
+fn test_hashcat_40011() {
+    let x = api_return_hashes_as_json(["50575333e4e2a590a5e5c8269f57ec04a8a1c0c03da55b311c51236dab8c6b96b0afca02000800005eaeee20c6cc10d5caa6522b3ca545c41d9133d630ca08f467b7aae8a2bbef51aa2df968d10b9c4cfb17a182c0add7acb8c153794f51337e12f472f451d10e6dcac664ed760606aabdbb6b794a80d6ce2a330100c76de0ff961a45cca21576b893d826c52f272b97cdf48aca6fbe6c74b039f81c61b7d632fb6fddd9f96162ab1effd69a4598a331e855e38792e5365272d4791bf991d248e1585a9ad20ea3d77b5d2ef9a711ef90a70ec6991cb578f1b8bdaa9efa7b0039e9ea96f777491713047bdd99fa1d78f06f23406a66046b387d3034e46b1f84129bba853cc18fa49f107dc0290547258d30566a4b1b363ff4c1c16cb2f5f400059833d4b651bfa508200cbdc7a75fc57ef90eb1d90b0deea8505753332d454f46505753332d454f466236710e2e2477878e738b60d0aa2834a96b01e97764fe980243a06ad16939d1"], Args::default());
+    assert!(x.contains("\"hashcat\": 40011,"));
+}
+
+#[test]
+fn test_hashcat_40013() {
+    let x = api_return_hashes_as_json(
+        ["4f5edca01734e03dd7e735362625a76e6bcb61b2:52355614946067"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40013,"));
+}
+
+#[test]
+fn test_hashcat_40014() {
+    let x = api_return_hashes_as_json(
+        ["34d8e55a2ae1e9549a291326ce2f0a8dcdc75c5c:08523202563542341"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40014,"));
+}
+
+#[test]
+fn test_hashcat_40027() {
+    let x = api_return_hashes_as_json(
+        ["0f71c7c82700c9094ca95eee3d804cc283b538bec49428a9ef8da7b34effb3ba:08151337"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40027,"));
+}
+
+#[test]
+fn test_hashcat_40028() {
+    let x = api_return_hashes_as_json(
+        ["d5c6b874338a492ac57ddc6871afc3c70dcfd264185a69d84cf839a07ef92b2c:08151337"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40028,"));
+}
+
+#[test]
+fn test_hashcat_40029() {
+    let x = api_return_hashes_as_json(["be4555415af4a05078dcf260bb3c0a35948135df3dbf93f7c8b80574ceb0d71ea4312127f839b7707bf39ccc932d9e7cb799671183455889e8dde3738dfab5b6:08151337"], Args::default());
+    assert!(x.contains("\"hashcat\": 40029,"));
+}
+
+#[test]
+fn test_hashcat_40030() {
+    let x = api_return_hashes_as_json(["bebf6831b3f9f958acb345a88cb98f30cb0374cff13e6012818487c8dc8d5857f23bca2caed280195ad558b8ce393503e632e901e8d1eb2ccb349a544ac195fd:08151337"], Args::default());
+    assert!(x.contains("\"hashcat\": 40030,"));
+}
+
+#[test]
+fn test_hashcat_40036() {
+    let x = api_return_hashes_as_json(["8F75FBD166AFDB6D7587DAB89C2F15672AAC031C5B0B5E65C0835FB130555F6FF4E0E5764976755558112246FFF306450C22F6B7746B9E9831ED97B373992F9157436180438417080374881414745255"], Args::default());
+    assert!(x.contains("\"hashcat\": 40036,"));
+}
+
+#[test]
+fn test_hashcat_40039() {
+    let x = api_return_hashes_as_json(
+        ["888a2ffcb3854fba0321110c5d0d434ad1aa2880"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40039,"));
+}
+
+#[test]
+fn test_hashcat_40045() {
+    let x = api_return_hashes_as_json(
+        ["otm_sha256:1000:1234567890:S5Q9Kc0ETY6ZPyQU+JYY60oFjaJuZZaSinggmzU8PC4="],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40045,"));
+}
+
+#[test]
+fn test_hashcat_40048() {
+    let x = api_return_hashes_as_json(
+        ["799dc7d9aa4d3f404cc21a4936dbdcde:68617368636174"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40048,"));
+}
+
+#[test]
+fn test_hashcat_40070() {
+    let x = api_return_hashes_as_json(
+        ["PBKDF1:sha1:1000:cGVuZ3VpbmtlZXBlcg==:J4BrIhXDUHNQ9lPPrWKn4V7Of9Y="],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40070,"));
+}
+
+#[test]
+fn test_hashcat_40072() {
+    let x = api_return_hashes_as_json(
+        ["0d541ae24d30aff2627c4d1a910f766088a64809edb46a05d29649a9b944da6c:1234"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40072,"));
+}
+
+#[test]
+fn test_hashcat_40073() {
+    let x = api_return_hashes_as_json(["e740440e7bd65056a90f1aa4eb00e00308a9f1788866b4eacbd46cfc8032301d4e5b3a9d179be044:95454599772294521162217"], Args::default());
+    assert!(x.contains("\"hashcat\": 40073,"));
+}
+
+#[test]
+fn test_hashcat_40074() {
+    let x = api_return_hashes_as_json(["345136b13b3a6e52901e2a414efa0cf5fca2fecf8b03279656d3b0f42c30df3006c5ad186494996b:2436077107013929602"], Args::default());
+    assert!(x.contains("\"hashcat\": 40074,"));
+}
+
+#[test]
+fn test_hashcat_40079() {
+    let x = api_return_hashes_as_json(["$H$9ZtU3uM7Twc8X53ImNRhaec4b3QHJ91"], Args::default());
+    assert!(x.contains("\"hashcat\": 40079,"));
+}
+
+#[test]
+fn test_hashcat_40083() {
+    let x = api_return_hashes_as_json(["gAAAAABpVS3xV437a0DY_zbCoSrtML-DrLC6xSi-9CLArB06FXVZNbNmnp-4EfrJ6RplpoNb3VEhyHnDLdYjbtVpfvuqw42KoZ1KKsUoor--DAXjjBOR0TY="], Args::default());
+    assert!(x.contains("\"hashcat\": 40083,"));
+}
+
+#[test]
+fn test_hashcat_40084() {
+    let x = api_return_hashes_as_json(["742fd7197420380cf5bb80b9c85a117d"], Args::default());
+    assert!(x.contains("\"hashcat\": 40084,"));
+}
+
+#[test]
+fn test_hashcat_40085() {
+    let x = api_return_hashes_as_json(
+        ["d288d613d6945bd9acb2dba2fcf4f5d27d40e0f4"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40085,"));
+}
+
+#[test]
+fn test_hashcat_40086() {
+    let x = api_return_hashes_as_json(["c79c5eefc7c8e629c12aa936f1bda9a9"], Args::default());
+    assert!(x.contains("\"hashcat\": 40086,"));
+}
+
+#[test]
+fn test_hashcat_40087() {
+    let x = api_return_hashes_as_json(
+        ["33d5166e2930db590e82d3a855564acc526568c39679d778844ebf9b5be75738"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40087,"));
+}
+
+#[test]
+fn test_hashcat_40088() {
+    let x = api_return_hashes_as_json(
+        ["256f021ad5729ca0a89fcb8377027f2f3a769748c8cdcb469cffab9aa2fac60b"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40088,"));
+}
+
+#[test]
+fn test_hashcat_40089() {
+    let x = api_return_hashes_as_json(
+        ["6e2d24e09a70a02bdd9c4885ea199b064982130432331b44"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40089,"));
+}
+
+#[test]
+fn test_hashcat_40090() {
+    let x = api_return_hashes_as_json(["6e2d24e09a70a02bdd9c4885ea199b06"], Args::default());
+    assert!(x.contains("\"hashcat\": 40090,"));
+}
+
+#[test]
+fn test_hashcat_40091() {
+    let x = api_return_hashes_as_json(
+        ["6e2d24e09a70a02bdd9c4885ea199b0649821304"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40091,"));
+}
+
+#[test]
+fn test_hashcat_40092() {
+    let x = api_return_hashes_as_json(
+        ["6ff6a5dc0f02836902a17fe15816fad45d6d39de1d14b240"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40092,"));
+}
+
+#[test]
+fn test_hashcat_40093() {
+    let x = api_return_hashes_as_json(
+        ["4f5e0dc524eaf4c41fe58b74aa23d7e74db94153073c09cb"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40093,"));
+}
+
+#[test]
+fn test_hashcat_40094() {
+    let x = api_return_hashes_as_json(["ba1d02bbc8eb20ace9162b1653da8483"], Args::default());
+    assert!(x.contains("\"hashcat\": 40094,"));
+}
+
+#[test]
+fn test_hashcat_40095() {
+    let x = api_return_hashes_as_json(
+        ["7f224f9a530d90acae8c051c87e9f2dfd60232c6529aee3aec16e0578d625f7e"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40095,"));
+}
+
+#[test]
+fn test_hashcat_40096() {
+    let x = api_return_hashes_as_json(
+        ["24a3df2fc779538c1c8f2372b9b87f9176922086fefd099bf9efca6f"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40096,"));
+}
+
+#[test]
+fn test_hashcat_40097() {
+    let x = api_return_hashes_as_json(
+        ["45e91567c3263a5fb2bcb4a4e403c3b776c087be7176335b2b4d97d3ef47614c"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40097,"));
+}
+
+#[test]
+fn test_hashcat_40098() {
+    let x = api_return_hashes_as_json(["ae07ebdbdc899f2e0fdd8ec11378ed673ed407eb4d947b334fc8ff4ae0da0b4b0505e43a5efe143cb33167bf3bac0e1e"], Args::default());
+    assert!(x.contains("\"hashcat\": 40098,"));
+}
+
+#[test]
+fn test_hashcat_40099() {
+    let x = api_return_hashes_as_json(["67a6caf6e02968509ea3893d65eda0d8ffcaf22c6c5466357d3fd1e34c9a9e8c2b349b6ba6f8b2c2ee672f30c2ee982e5da7ee20509125830af88ff57169a742"], Args::default());
+    assert!(x.contains("\"hashcat\": 40099,"));
+}
+
+#[test]
+fn test_hashcat_40100() {
+    let x = api_return_hashes_as_json(
+        ["ec3600d769166760e905fd928fd1172ea4e706eb23aff9dea91e052a6c699b7c"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40100,"));
+}
+
+#[test]
+fn test_hashcat_40101() {
+    let x = api_return_hashes_as_json(["5da8fead05e8cd9d4d5424957b5bb4d6"], Args::default());
+    assert!(x.contains("\"hashcat\": 40101,"));
+}
+
+#[test]
+fn test_hashcat_40102() {
+    let x = api_return_hashes_as_json(["7bdb3946de69fa2bbd719b97f4472b4c"], Args::default());
+    assert!(x.contains("\"hashcat\": 40102,"));
+}
+
+#[test]
+fn test_hashcat_40103() {
+    let x = api_return_hashes_as_json(["6e2f70e6b9f2dd69cc6b85f6e4098292"], Args::default());
+    assert!(x.contains("\"hashcat\": 40103,"));
+}
+
+#[test]
+fn test_hashcat_40104() {
+    let x = api_return_hashes_as_json(["c339c70717f3448624ed14bf5e4c7784"], Args::default());
+    assert!(x.contains("\"hashcat\": 40104,"));
+}
+
+#[test]
+fn test_hashcat_40105() {
+    let x = api_return_hashes_as_json(
+        ["7e7e7fe1c80992a5183138e3948e4424c4121e6a"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40105,"));
+}
+
+#[test]
+fn test_hashcat_40106() {
+    let x = api_return_hashes_as_json(
+        ["0a51a5fd18e4e288ae1a9234634af9df1b2a5b44"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40106,"));
+}
+
+#[test]
+fn test_hashcat_40107() {
+    let x = api_return_hashes_as_json(
+        ["5d91ae221d22b2a9a4eba549fd6b3743ea2ca8d5"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40107,"));
+}
+
+#[test]
+fn test_hashcat_40108() {
+    let x = api_return_hashes_as_json(
+        ["5d97366a5be117a571a6e0541397c2e3d051aab557a224b0"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40108,"));
+}
+
+#[test]
+fn test_hashcat_40109() {
+    let x = api_return_hashes_as_json(
+        ["31fd78faba008a0dab71adc7d2acb60c43c34cb5ccc4f84c"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40109,"));
+}
+
+#[test]
+fn test_hashcat_40110() {
+    let x = api_return_hashes_as_json(
+        ["2b0836388e3b8fbc0b2a675ac3668c6fe14e2957cc3f3084"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40110,"));
+}
+
+#[test]
+fn test_hashcat_40111() {
+    let x = api_return_hashes_as_json(
+        ["fa9f54ea58a54f14bc9592e27b8aea42f21e3851a3d724be32e5813d"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40111,"));
+}
+
+#[test]
+fn test_hashcat_40112() {
+    let x = api_return_hashes_as_json(
+        ["62c10f8cdb079d349e5d6af1c78c22e84beb332ba750a6c257c6177d"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40112,"));
+}
+
+#[test]
+fn test_hashcat_40113() {
+    let x = api_return_hashes_as_json(
+        ["ce7053168ec92d0bb83e6039ada7477fef6eecfc3116d93278c0f36a"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40113,"));
+}
+
+#[test]
+fn test_hashcat_40114() {
+    let x = api_return_hashes_as_json(
+        ["9ddb8d41435015df7caf22cbe436f512f90008a119fb7836c79af30a15e61e37"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40114,"));
+}
+
+#[test]
+fn test_hashcat_40115() {
+    let x = api_return_hashes_as_json(
+        ["b5f791bf79336c8d34efceb2adf89550261640a122b05c3620740967c64e84aa"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40115,"));
+}
+
+#[test]
+fn test_hashcat_40116() {
+    let x = api_return_hashes_as_json(
+        ["72f72ddb75c084e6bfe4b939299c55f3d1c1d79f5ec5a9cc3470e0fa56914e9a"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40116,"));
+}
+
+#[test]
+fn test_hashcat_40117() {
+    let x = api_return_hashes_as_json(
+        ["b97223695a40301e703fde4f93c7e376635f5545b36302dff81e7f44"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40117,"));
+}
+
+#[test]
+fn test_hashcat_40118() {
+    let x = api_return_hashes_as_json(
+        ["5cc8cc69c778c46c5a27790a887addda9b7b155e12adfbba7e97c5c1a6eac3dd"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40118,"));
+}
+
+#[test]
+fn test_hashcat_40119() {
+    let x = api_return_hashes_as_json(["665ce5461d27a7a3d7b907b5d7822ed08ef5be964d4e46a550abf63fe08b0bfa0ac52357c3ac3903492d38dcb882e531"], Args::default());
+    assert!(x.contains("\"hashcat\": 40119,"));
+}
+
+#[test]
+fn test_hashcat_40120() {
+    let x = api_return_hashes_as_json(["dbe858c23dc30b73d4df036696ce3189dbf971070bddebdd76004c9fbc0bf010d18aa1448212b098b569ef0b08ceedfe50f0899b4162d7c2115be3f7a725713c"], Args::default());
+    assert!(x.contains("\"hashcat\": 40120,"));
+}
+
+#[test]
+fn test_hashcat_40121() {
+    let x = api_return_hashes_as_json(
+        ["e307f60003a3440b5a324e3cbff297d752ccf07ec8474062f7030b1e"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40121,"));
+}
+
+#[test]
+fn test_hashcat_40122() {
+    let x = api_return_hashes_as_json(
+        ["94a9c07402d39d630c9d301d3ab3aa8a7d55493ab8417412d103a1212b0c5170"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40122,"));
+}
+
+#[test]
+fn test_hashcat_40123() {
+    let x = api_return_hashes_as_json(["7dc6a952dc1b116958198cf1d1ca9e972549a5558464e6ffe51b18f237d08ab43487e5a76288647cb18bb1c49cfe7f04"], Args::default());
+    assert!(x.contains("\"hashcat\": 40123,"));
+}
+
+#[test]
+fn test_hashcat_40124() {
+    let x = api_return_hashes_as_json(["1eaf35f8c9ccb48d6305f10df3f220bdffb416fc5b7335630a27f77f251f54e20933d8bcc784703ce2eafa1856df8879664d8d2a18f22ecb3cd40646b3c6c006"], Args::default());
+    assert!(x.contains("\"hashcat\": 40124,"));
+}
+
+#[test]
+fn test_hashcat_40125() {
+    let x = api_return_hashes_as_json(
+        ["4b87a448b4ec677c4748cf8d00efac7662933807c37e3f837b5f9c57"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40125,"));
+}
+
+#[test]
+fn test_hashcat_40126() {
+    let x = api_return_hashes_as_json(
+        ["83197263f83cd8665bd7aa75f3df2a569559a79a8eefe3057d30259b55334dc7"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40126,"));
+}
+
+#[test]
+fn test_hashcat_40127() {
+    let x = api_return_hashes_as_json(["312a0146534d4ad452d696d8a44fb2d3fb4739cc83eb217a8a04620cfeac43a4c83ccdbd9a8c0cbe2a22aeb884dbc878"], Args::default());
+    assert!(x.contains("\"hashcat\": 40127,"));
+}
+
+#[test]
+fn test_hashcat_40128() {
+    let x = api_return_hashes_as_json(["8884ea07f9b0a33433c734caaa28db1eb662958e0f7594f7199a336467ffe99711c6d0951c2f0ce717bdc9f757d979b360c4199b984a55a30147cc4cd3fb029b"], Args::default());
+    assert!(x.contains("\"hashcat\": 40128,"));
+}
+
+#[test]
+fn test_hashcat_40129() {
+    let x = api_return_hashes_as_json(
+        ["dda4e7ebdab515a590e23a0160debb6467ddb124a3a4620f7511673d"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40129,"));
+}
+
+#[test]
+fn test_hashcat_40130() {
+    let x = api_return_hashes_as_json(
+        ["4d8ab56039659b602c114b58688a8151f5f78b016b882e95b4c8ba0198d1c6c3"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40130,"));
+}
+
+#[test]
+fn test_hashcat_40131() {
+    let x = api_return_hashes_as_json(["313332f8ddf5fbb4bbf34485cfc74c179ecb3fc0e8df1c82efdb4092859632bd2542e61f87a6a187c4f591226a6ccdd2"], Args::default());
+    assert!(x.contains("\"hashcat\": 40131,"));
+}
+
+#[test]
+fn test_hashcat_40132() {
+    let x = api_return_hashes_as_json(["94d8804c8eb3de22edd238e80a74d6b91284853121fae4a78dc8c0f658e2a202d8eab1d266bc5fa99e81feef96c3d71e84be1e30b213354d52f1b9f0f22d4eb9"], Args::default());
+    assert!(x.contains("\"hashcat\": 40132,"));
+}
+
+#[test]
+fn test_hashcat_40133() {
+    let x = api_return_hashes_as_json(
+        ["0b1aaf18cd6cd949867b99aa28e7f19d368b064269e753e8c5ee01c6"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40133,"));
+}
+
+#[test]
+fn test_hashcat_40134() {
+    let x = api_return_hashes_as_json(
+        ["e545a4d7a9252cccd07152377af7326b262f43ce0a83eb447cbb82713b307e78"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40134,"));
+}
+
+#[test]
+fn test_hashcat_40135() {
+    let x = api_return_hashes_as_json(["adde0faf0065af5c2b5c41b177142870e4add47b54651f09bdf940c1a654c771f2c7908e486e5cb5b8cd2488a0f2ebeb"], Args::default());
+    assert!(x.contains("\"hashcat\": 40135,"));
+}
+
+#[test]
+fn test_hashcat_40136() {
+    let x = api_return_hashes_as_json(["920e968668a8a3aacff1c855449e7db1572fcbaa5d16a1ae7973a5868c95bddeae9551e6fc7d98760f23d320f614d175fd0e52068654bca17ca27080c68e9180"], Args::default());
+    assert!(x.contains("\"hashcat\": 40136,"));
+}
+
+#[test]
+fn test_hashcat_40137() {
+    let x = api_return_hashes_as_json(
+        ["088233a104bb48b9fbc22e96267488207f0520c102a5bbc3fbc5caa9"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40137,"));
+}
+
+#[test]
+fn test_hashcat_40138() {
+    let x = api_return_hashes_as_json(
+        ["fd032bc81a0ffed5201add8209a80c4f8d06c2b96a17ae5e1452e1a78ff3a31a"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40138,"));
+}
+
+#[test]
+fn test_hashcat_40139() {
+    let x = api_return_hashes_as_json(["1a66a7e00890353567076161c13f20a180ebda13b5bc9185cdbaeab28ba07c818b860e71fa1a9344c7978bf5ccbbf757"], Args::default());
+    assert!(x.contains("\"hashcat\": 40139,"));
+}
+
+#[test]
+fn test_hashcat_40140() {
+    let x = api_return_hashes_as_json(["a579375673904bf1cd42a7776744e7ff596e4896830aa441867795b4bf372d0a7567003dba016ae6f5f838eafc940f87367897c1578f3c31d274877cf5174ec2"], Args::default());
+    assert!(x.contains("\"hashcat\": 40140,"));
+}
+
+#[test]
+fn test_hashcat_40141() {
+    let x = api_return_hashes_as_json(
+        ["56b7c2cd4d31621bb5350f7b915e3a534582285a7bd25845950449d5"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40141,"));
+}
+
+#[test]
+fn test_hashcat_40142() {
+    let x = api_return_hashes_as_json(
+        ["23992c5687d75482dc8ccd8873f51fa597da826f777941e0ae19c11582592305"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40142,"));
+}
+
+#[test]
+fn test_hashcat_40143() {
+    let x = api_return_hashes_as_json(["0b7fb3ab0059dab2664f896182e48b1b6b711bf87bc737aa4539b24a15078d8309b74f33112bec9b57b1ff6391c455b3"], Args::default());
+    assert!(x.contains("\"hashcat\": 40143,"));
+}
+
+#[test]
+fn test_hashcat_40144() {
+    let x = api_return_hashes_as_json(["6086c74b28820775e4ab101a521ced7680985b43abe586d97096beaf87e89a5ebc0d4923decd9449c5226299e8f10961aff44747d088d98a47c662a137b543bf"], Args::default());
+    assert!(x.contains("\"hashcat\": 40144,"));
+}
+
+#[test]
+fn test_hashcat_40145() {
+    let x = api_return_hashes_as_json(
+        ["69ff0662d2eb9ca2819fd714e14cad1ae1a3e8dffd6f56ac61e3db7f"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40145,"));
+}
+
+#[test]
+fn test_hashcat_40146() {
+    let x = api_return_hashes_as_json(
+        ["d9a369b52c209dd119397326b8a16b0aca7dad7ada830bcba2a9e8739f1337f0"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40146,"));
+}
+
+#[test]
+fn test_hashcat_40147() {
+    let x = api_return_hashes_as_json(["f3f78e8b52b7c24d49938d91ad406bae1b7879662f0acf95bf8bb93710bdf603f594e90292fdb135f130ad71206e0a42"], Args::default());
+    assert!(x.contains("\"hashcat\": 40147,"));
+}
+
+#[test]
+fn test_hashcat_40148() {
+    let x = api_return_hashes_as_json(["824904b6ebd86ba610043d2e69f7e0755de4178a21a56960c39a26ec1b8046c48b2363b92c5de090ab4100c80703a3fc81cb75711057369541ed529b46770ad5"], Args::default());
+    assert!(x.contains("\"hashcat\": 40148,"));
+}
+
+#[test]
+fn test_hashcat_40149() {
+    let x = api_return_hashes_as_json(
+        ["22f54680de2d223b759198c33907627fd2f77aabf6888d37532b3000"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40149,"));
+}
+
+#[test]
+fn test_hashcat_40150() {
+    let x = api_return_hashes_as_json(
+        ["22f54680de2d223b759198c33907627fd2f77aabf6888d37532b300073c6d069"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40150,"));
+}
+
+#[test]
+fn test_hashcat_40151() {
+    let x = api_return_hashes_as_json(["8dd83061ff0d2fa32a84c98a360b3f1a509e5186fa64895e812decd9112cff72cfb450f8ef51c8264d3ef3307284b4d6"], Args::default());
+    assert!(x.contains("\"hashcat\": 40151,"));
+}
+
+#[test]
+fn test_hashcat_40152() {
+    let x = api_return_hashes_as_json(["a2d33bd8e84794c6bf3fefe2019c6af5ccf25a19b96e1a0ca83260812bf1f56a882d3e554710668b79ab886b3463245994ab70bc59765f285a0bbfc714745725"], Args::default());
+    assert!(x.contains("\"hashcat\": 40152,"));
+}
+
+#[test]
+fn test_hashcat_40153() {
+    let x = api_return_hashes_as_json(
+        ["3262dad883ed99f43a344fb2c5045253ce935fe36bb461826e27f09f"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40153,"));
+}
+
+#[test]
+fn test_hashcat_40154() {
+    let x = api_return_hashes_as_json(
+        ["69f72ed7674889359266a38a602f900505944cde9b9341e42018eb797a69cfdf"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40154,"));
+}
+
+#[test]
+fn test_hashcat_40155() {
+    let x = api_return_hashes_as_json(["c795ef512476e7dd3e9df347196ceadf0e5c34122ee092468941fa2ee96c904332e1d2764c74789b4f3bfe9edc8f5559"], Args::default());
+    assert!(x.contains("\"hashcat\": 40155,"));
+}
+
+#[test]
+fn test_hashcat_40156() {
+    let x = api_return_hashes_as_json(["d3d3b8e1030607bea0b49558e5e4a583a0365a611d615823895766b0449580228edf9c8c396cb0bb62c5ee8b589431640d9fc6e1f546d9921b37f2651e807ae8"], Args::default());
+    assert!(x.contains("\"hashcat\": 40156,"));
+}
+
+#[test]
+fn test_hashcat_40157() {
+    let x = api_return_hashes_as_json(
+        ["dcd131d53b576e0615fd3c68e8d7bf32e4a70669e41b727db7f218ca"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40157,"));
+}
+
+#[test]
+fn test_hashcat_40158() {
+    let x = api_return_hashes_as_json(
+        ["4822be4d566dc19f8c8cd67290eeeeeebd7579ba84a1a4a3fa0d58840a113b44"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40158,"));
+}
+
+#[test]
+fn test_hashcat_40159() {
+    let x = api_return_hashes_as_json(["80d57b047711a509e9444c769e65c258e2feacdab7c4970cbb3e66f96a726c307f135e86022d270e26c8b92a6f186cca"], Args::default());
+    assert!(x.contains("\"hashcat\": 40159,"));
+}
+
+#[test]
+fn test_hashcat_40160() {
+    let x = api_return_hashes_as_json(["6fc6c372cbbc8dfddab17b65ada3818795282ae5da4162ce4b2724c3b67636a494c15972792eb155106cbb2cc53d559c7fdd0f5937a3935ac55fbf25080acfc9"], Args::default());
+    assert!(x.contains("\"hashcat\": 40160,"));
+}
+
+#[test]
+fn test_hashcat_40161() {
+    let x = api_return_hashes_as_json(
+        ["2f74b6bf688efcf84af322aaae9d520c14c73a7c2f23a950990b61b6"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40161,"));
+}
+
+#[test]
+fn test_hashcat_40162() {
+    let x = api_return_hashes_as_json(
+        ["7cb7c2409260124fa0b3738b0dc42183d57fc92abf36e077bcb553bf493d9a12"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40162,"));
+}
+
+#[test]
+fn test_hashcat_40163() {
+    let x = api_return_hashes_as_json(["6f6c2f83b43a3fe173ba9b58aaccee8e5e3fc2e4f191514c485acf79db9932edba23034f69530eb91a059bda05545ef9"], Args::default());
+    assert!(x.contains("\"hashcat\": 40163,"));
+}
+
+#[test]
+fn test_hashcat_40164() {
+    let x = api_return_hashes_as_json(["fc4623e13134947b85f567426734c80f65d2c7cfd9ff410c4a26058731aed3d1efd3709d8a31ec1e10b4c38f587aa43740ab52ec6dae8dd8ead0818e808ef87f"], Args::default());
+    assert!(x.contains("\"hashcat\": 40164,"));
+}
+
+#[test]
+fn test_hashcat_40165() {
+    let x = api_return_hashes_as_json(
+        ["f070541c734597e89e371337bd82d7ebec8fe096"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40165,"));
+}
+
+#[test]
+fn test_hashcat_40166() {
+    let x = api_return_hashes_as_json(
+        ["31b2db8e815040dd1cc7b632fbe7cca6b9acc8e2045076fe27e9105015d418f0"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40166,"));
+}
+
+#[test]
+fn test_hashcat_40167() {
+    let x = api_return_hashes_as_json(["3f27d20214108d30863c32e73d64b1d51041fe478dbdb3c16e9b4c280472a7c1373efd6bdd81b530217e2f58c5f981ff244b50587fc528fca61023066f4a0e20"], Args::default());
+    assert!(x.contains("\"hashcat\": 40167,"));
+}
+
+#[test]
+fn test_hashcat_40168() {
+    let x = api_return_hashes_as_json(["387369565c845fffaa4e8c56d79f245d"], Args::default());
+    assert!(x.contains("\"hashcat\": 40168,"));
+}
+
+#[test]
+fn test_hashcat_40170() {
+    let x = api_return_hashes_as_json(["06bb86c04bb969f9057a034f0024b1b7a25f8378938d61e594f9a5b4dfb9fc122c8641eaf75d7b7c07de63cb7870822b8793c0e10b8177da56700bf2131eba75"], Args::default());
+    assert!(x.contains("\"hashcat\": 40170,"));
+}
+
+#[test]
+fn test_hashcat_40171() {
+    let x = api_return_hashes_as_json(["d013f6fde4161f6260784ac0940ab1d0"], Args::default());
+    assert!(x.contains("\"hashcat\": 40171,"));
+}
+
+#[test]
+fn test_hashcat_40172() {
+    let x = api_return_hashes_as_json(
+        ["f972538913e4a99b318236833101e312c4922d83b40c8301ab3d81e0c82460a7"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 40172,"));
+}
+
+#[test]
+fn test_hashcat_40173() {
+    let x = api_return_hashes_as_json(["540a38d3ed9357f8f331867815733fae"], Args::default());
+    assert!(x.contains("\"hashcat\": 40173,"));
+}
+
+#[test]
+fn test_hashcat_40174() {
+    let x = api_return_hashes_as_json(["21d9e5d0674ea7bfa40f2bdcae869cdccc2a2771481a1c08e084775a1424011a1c42149b2db396bc19ab2844b0cbcf9bf4043dd12bb6a91c12111f585f322dce"], Args::default());
+    assert!(x.contains("\"hashcat\": 40174,"));
+}
+
+#[test]
+fn test_hashcat_40175() {
+    let x = api_return_hashes_as_json(["e57fc143265bf3a566290cd59f7cd31ffe607e0acffe5a98bc7bb104e3f5bbd1fe047b42d054737a1adf37a626064bf6bba271e2b4dbaeab9e14c6d824a9246b"], Args::default());
+    assert!(x.contains("\"hashcat\": 40175,"));
+}
+
+#[test]
+fn test_hashcat_40177() {
+    let x = api_return_hashes_as_json(["$sccm$aes128$0000edec1400000086230000902300000e660000000000005a05df1a50ff0fd4589760697394b145"], Args::default());
+    assert!(x.contains("\"hashcat\": 40177,"));
+}
+
+#[test]
+fn test_hashcat_40178() {
+    let x = api_return_hashes_as_json(["$sccm$aes256$0000edec14000000c61a0000d01a00001066000000000000dfdc644bc4119438157122cd8b2213ed"], Args::default());
+    assert!(x.contains("\"hashcat\": 40178,"));
+}
+
+#[test]
+fn test_hashcat_40179() {
+    let x = api_return_hashes_as_json(["$shiro1$SHA-256$1024$zjNKIJUWV35iVjMOxyshtw==$Mql/l/2a9BdWWQD2raUoHCq0i+QAmUJkO1VBnSPtrSA="], Args::default());
+    assert!(x.contains("\"hashcat\": 40179,"));
+}
+
+#[test]
+fn test_hashcat_44000() {
+    let x = api_return_hashes_as_json(["$androidfde$2$32768$8$2$13371337133713371337133713371337$5dd21c96b437d15ee0872e036b10e9f2$feb569167b96053827662d19c67a1148c7f2ff9315cc0b5f9bf3ccb44571df0d749937d324f587e78d2c1df93b5c5ac1a46bea30d0cd5841caf5f00fa203ce1b407ed0bce9c65d7b6546e697efdf8b5c95bc8fc845b3221dd76a6e1e9be09c633b714fae535d3349f56ed56db9a6ceb92fef6714b8addecfd6964b18a396ee53a757fc5c73a42efafd76bd3d093986f27053d363e7534fd0327908a9031b12c07f5cd2c2b2f0ead2a639e992d31bdda60e018c9d16d5cb3ee058dcf9500bd007e3145785405c8bacbfa93c5c89b324e0176a94e312d864806af435c4c34d74fcfddc68af960caeaa6f51e1f6ffd577602066c53c3f8e5195b4c12b32108da6fdd0498ba6c50a66887664dc6394aa572067964eb84a7e93053b8f6dff41a2b3ff84a68da645ba70890d7b570b51f2cfef51d2b94088d672de0193d2232838623f3da8022128f9ef67e28926c1921731a81daa6832b54fee6683dd3b9ac145e1a1e27cc925062861664e38b51f30bcc61a41f7f44837f83fbeb5736c4cdf570592e6d76655cf350a41d09cc6e7b729d240f93a9ed1ba78566c017427058b631ff8f4f4b7bc1d81853ae04ea5a3013f8eeacb5bfea49310aa5f8c15630c7907b3109b9830c0f0f9e70c3e5234356a293df0d6ea48038e460d0e9235cdded3384fde87d0d0ace000dcebd151b016eab80935bfc043b5e059e688462b6fb34d737b8f19700ad4f0728992a95e0b29e02574b0847d202a87d2053404b5b65700ce94294aa5be64a6c27953cd0360d841516904daea8a0a96f0d330c04adad1a0c650f84d335ee004dce1e90f63b3147e678958d098a1a5fa4a40e505986bfe5761ffe21a36ea63a4026d7794194f585c37be3e0a6e3fe2d800a450c7166fc5d83d5543e573c673844121d92e26d8766b0c7ccf87dd64031dd9eff9829276142e3f91f0b617ef1a3ffcb9310326d7f78196ecacedeeebde0ed459cf296297001be38956cfe5cbedc5ee4a6ad32a01ce0c2f61fd58f1e39456aae45839556148ca516c3b0a0b56e8beab7088d7deb134f49814547f1f173d5c79f684a4c2ecf2cf05f01ab93df79f0bff5f64ce33bb5ca71b58da30a8a7d8dcea51eae887b6da630473bab5a7a92d464c9343efe5687f1c6a472f50a45d6e292b8c7906eaf70939cdab77701ee3178e8f61efeaf58da092de535ddd844b3f02c458a77cca1f3a6c64d636b4ae82695d1a457bf70f74281f3887056c3138f3bbf52c732d7d33959f47bb55d22b0ba6b2ea72b2e614f20903b2655f1c4b57091064da7594d3f4d70c9c98c7a5b36afb284186e7eecf60be532ef6ec728b413a6732c89cc520591747c023ca9e1a06dcbf1ba4c5a03293086fc4aed6ac9056c56bf6e94e2d54e11299d9ba33767cdc540eed589f62f9d6712d7687be4f43119362ff939bbea6c30e9653048fc0f27d91370858cddea4507f2935705520fce952335fcc902d3e803f9498488d33d2b10d12032b912b4a769a121e47a1e24d65bef566e9f213dc15cbb8615f6db7499298b4f2506a644f9354ef6db0c7247144b2efbd059db953365ec01d679fcfc4b11601400952770b449e79af50ae7672f06ac0b7a849b69ae99b238739e88fe0450f3aff0edc19751492af4dac1fa77566c4a32b26f24837a22e067d146dd2bb2950d870fb3c934a50b898f7bdab6c5131b8bd1907b8617fa92f0c8ea06b0818e3abdd91f43da37bea038208f68cc2a6a276db491b007f236c5b5f905ac7fc13610ed2c4a60182921cdd634262424f5d52d732babbcb93b7f4c8b34fb7eeef73270dd6e53475e0c3bc18acec920622c7813abe23d6af1bfbee44229138b4da8102a252673aa903a7034f32ca8069ff0cea4793b5c67c0a3453e56f04717600d579737836ce7bac32f5528414bf85c57dae5e9f0669c7dc32d169a4aec11a5ba9688bbfa59b1cf30dbe9c699b1a0939217547174629a0947b61e685eaeeed2cb2647d2a90c647b75b300f40ab41e0586a9163c61ce56fadad90293be016d43c4d4b37308afa301087b6142ff320f9ca509c78029906310d3f964a5b2d103a0eee815c114e3ca2ddd304af55dd592e9a43c6b898736c6f3ee0d3f51da52ae75ae115f8284148ef27c98638c91bc521704cd819bcd96f1625157e5116e71a45"], Args::default());
+    assert!(x.contains("\"hashcat\": 44000,"));
+}
+
+#[test]
+fn test_hashcat_44100() {
+    let x = api_return_hashes_as_json(["$androidfde$5$32768$8$2$13371337133713371337133713371337$c671211ebeebd2e4e11fa8e4dc64ecb1b3ec2dffe70775bfb88790fb41d422bf$afbe0089c719a57972e83c1f2c48fea06e4ad9b9297f435bc715c418fe9edf2dc2a4d346aeaff6062f97ce74d77470b4ace6ba75a4ba744267d66b71983e07cc3187c92b539cb766bbf31f04d29f4f868b210289099d6e408051a3d5c7367c44eb175075ee75ff752975b8607dfea60fde890fcb3626343fcd812c4347cc66b7925afda94083d9add37dfc65b2584fd61b891303153c2bd6909162c46ffd2c5c9207d4e56278cb4127828a7342f8ed408f447e8804499b5295ed15186b35fcb19840bac2fbda66a2815145213adc786a606f8bf36c0c90b0828f9498d376241eec0f2ddf61e312f55785b88e33c98a1fa65872bcced915f23a5b4d69e9093815$0f60ce2dc03b1d887cd6570a7846d3e728778ac941d915c5166cf069aa802ef1d3663669a938130c740631e5f60385a83db7fbe976f66cdd71b628d53a17f57937fd548c62c6e4228c8047fed54a64fc5638d77eb3d56f941bd669027829eba2613afb4ab288e747728f0f48fc4577f50c094cd540a203b0f093e4d2675a3ac3a0a25ed46039f66cbf2f79e3d4cc016307c12c0b1a0e10505645e1d05f94bcd311f452f70a0e8de7b3b9003271a57dc774fc7095147a7a50eed342f0f66c4b922dbb645cc0e40158e977e4321ca3e9597bce625f33cb5ed98d41cb9afd708cfa5f07fb83a011416b6d9ce5f707d5c301d400a0121598b984bfd432e42b2fc561"], Args::default());
+    assert!(x.contains("\"hashcat\": 44100,"));
+}
+
+#[test]
+fn test_hashcat_44200() {
+    let x = api_return_hashes_as_json(["$sollet$100000*1bdaf6076a6cff7638bafcf50de39df3*d6ea195008ba3f4b5b11643351a30fc68d291e9df1bbdb62*e7987ba8546dd7e41b5b62f95429d33b"], Args::default());
+    assert!(x.contains("\"hashcat\": 44200,"));
+}
+
+#[test]
+fn test_hashcat_44300() {
+    let x = api_return_hashes_as_json(
+        ["6PYWpAH8W1hiFNRSPh7zWc1oD6LbAhk2JqdQMBfn57JDCABLnnsghkwzL8"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 44300,"));
+}
+
+#[test]
+fn test_hashcat_44500() {
+    let x = api_return_hashes_as_json(["$tezos$1*2048*legal winner thank year wave sausage worth useful legal winner thank year wave sausage worth useful legal winner thank*hashcat.research@example.com*tz1fSt5Pn9KpiBk9KBagBhHETDXNgtU5Y2wT*a19fd946bf736f513f29013aa183775634dcf3002285"], Args::default());
+    assert!(x.contains("\"hashcat\": 44500,"));
+}
+
+#[test]
+fn test_hashcat_45500() {
+    let x = api_return_hashes_as_json(["$monero$0*982cc13dd90ed2e2970294b2a67480826acaf8eeedec74acccc5929c33d6b7cf01609f0ddb72817579c4375bd1d8f4d47c36c67d83bd3a817d1242211c6824720e430757c24238189875fbb7fe5e643b4273ac3912c7f4f6998ed1086634cebcce035a4af0122c2a6e601ff160bcfa0cfce06d8b3dd38915aa4f6067a732f954da2029ccca5664bbf5df2b2ce046918eec9b71224ec75418686eb437678ebfba50ed3e07ce0bba39f45610775b9958f44b3a53bf3294d7c55f2c455e2ada17f4426969fbc57cc659793892e558b163dd4826889c865b685ea49c54744ecbfcce9d9d39d16e8874a35ec767ab5b69e498f0989f7dd22becb2d50797e7c2867536bc6a1e9b0ecc0d864204c5114fef9ed86d962fced5cac90dbb33a72d16753075bf"], Args::default());
+    assert!(x.contains("\"hashcat\": 45500,"));
+}
+
+#[test]
+fn test_hashcat_45600() {
+    let x = api_return_hashes_as_json(["$subwallet$131072,8,1$jyLMQ5+FCfziqZEecYltDckmEuop4wdNrHEerHHR5DI=$TRHbWLheBcbuKWumAE+kH6s3wbqi1yOs$sM0NRnurOEjqqzkopqYOiw==$mSz/xDAIsYBduR8CMkrGAkiWLxvcI68aVoc2+rE74vUZ76RlLqhZxgQOYBTqmzoPDrPx8uIQBWKpUJqCBj/Alhjr+XBRH7UDMeslFTisoiTQN3LXfta/MV+K+R9H69C7eYOXtzEuJfTNSSQmmTKzNoobm0t4"], Args::default());
+    assert!(x.contains("\"hashcat\": 45600,"));
+}
+
+#[test]
+fn test_hashcat_45700() {
+    let x = api_return_hashes_as_json(["$jaxx$RO5HkXu2IErJqz1A$EJWUYIGocRBO94iC$3rPAO6UiOqneokSBy/FDtg4vL7q4ZlXvll9fiA9OwVYw/2W5q/z/UzGO7prxA1J5"], Args::default());
+    assert!(x.contains("\"hashcat\": 45700,"));
+}
+
+#[test]
+fn test_hashcat_45800() {
+    let x = api_return_hashes_as_json(["$brave$*310000*101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f*a0a1a2a3a4a5a6a7a8a9aaab*0f8b91de5a7f678b135ccaaa6741ebe88a01ef2917661e3c2226fe206e54f1406aa1a95b40a49485f40efe062876dfd375a42f3cbc450ad8e4d2ac34cc112df809d0c5960fb4dfefb2107c5768096da195742875fd024a3df25cbb"], Args::default());
+    assert!(x.contains("\"hashcat\": 45800,"));
+}
+
+#[test]
+fn test_hashcat_45900() {
+    let x = api_return_hashes_as_json(["$sparrow$1$000102030405060708090a0b0c0d0e0f$6dd10019cd94e71b$6927a10c68444e53ea27012e81376ad9980139af764f9e6156273ed98b153346ecef740804dd6acdbb4367549f615ac276057863204043484521a8901dba2b09"], Args::default());
+    assert!(x.contains("\"hashcat\": 45900,"));
+}
+
+#[test]
+fn test_hashcat_46000() {
+    let x = api_return_hashes_as_json(["$phantom$s*4096*8*1*obLD1OX2BxgpOktcbX6PkA==*AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcY*ETbq2mlmAglcsIWoGP0Eq8jVgZh7+6bAXSTBepuwX0lfZrRrOh5ZjUFhdbwmnW6e"], Args::default());
+    assert!(x.contains("\"hashcat\": 46000,"));
+}
+
+#[test]
+fn test_hashcat_46001() {
+    let x = api_return_hashes_as_json(["$phantom$p*10000*Dx4tPEtaaXiHlqW0w9Lh8A==*+Pf29fTz8vHw7+7t7Ovq6ejn5uXk4+Lh*KOgDlXq//jOK4n5cQ2P3+jU2h3IGxnAZY3StYXHN+cZ+4ixroBn0qP6EujCV4FJe"], Args::default());
+    assert!(x.contains("\"hashcat\": 46001,"));
+}
+
+#[test]
+fn test_hashcat_46002() {
+    let x = api_return_hashes_as_json(["$sbv1$534256310011223344556677889900aabbccddee1100223344556677889900aabbccddeecafebabedeadbeef01020304f9c0e959b951b852bd88cba6e0f947a788fe1382e5847680c22d30f29c1dcbe25188f05fecb37077f06e2eab0c546440"], Args::default());
+    assert!(x.contains("\"hashcat\": 46002,"));
+}
+
+#[test]
+fn test_hashcat_46003() {
+    let x = api_return_hashes_as_json(["$emip3$19162$decafbaddecafbaddecafbaddecafbaddecafbaddecafbaddecafbaddecafbad0102030405060708090a0b0ce2557667591699504ab20f550ecec86001f078574c2beefeebeff381cd389c55f2ecebc205c359ffc946805819edf8f5"], Args::default());
+    assert!(x.contains("\"hashcat\": 46003,"));
+}
+
+#[test]
+fn test_hashcat_47000() {
+    let x = api_return_hashes_as_json(
+        ["$osdp$a1b2c3d4e5f60718*2938475665748392*aaded62fb4904de06dbed43707000006"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 47000,"));
+}
+
+#[test]
+fn test_hashcat_47001() {
+    let x = api_return_hashes_as_json(["$osdp-mk$8a7b6c5d4e3f2011*a1b2c3d4e5f60718*2938475665748392*acd2932505f588e1d6bbbd3eda20100b"], Args::default());
+    assert!(x.contains("\"hashcat\": 47001,"));
+}
+
+#[test]
+fn test_hashcat_47100() {
+    let x = api_return_hashes_as_json(["$sqlanywhere17$*TraceUser*0196e9495fcc9febb411ce9de8df8c8a3de8bf06de039c87ae9665d2888de2d6d4f7bd7ec3"], Args::default());
+    assert!(x.contains("\"hashcat\": 47100,"));
+}
+
+#[test]
+fn test_hashcat_47200() {
+    let x = api_return_hashes_as_json(["$wdsec$1000$5700440043002e00$57447631bb75e938160cd20e7418e5bc497360fa7215ece5839a130358a54b2ba95d5be1f40af26fa1f66bfd7c801d10776957d79f3706e1f8c8c5a24ff710cdd378d353e247c8d340c6f04b8d42ff152911e16ea730ae438d9c63b3574476312b1a0168120080ec0e655485e14ece934c4d5ef1ac0bd758e04578425778569d4ac548abc50a3a42b1635e662b037944ec36227936b0cc885c0a97511ee6ab855ad74895d816ab3978f3bc6894327e76be533e7c0bcbd3a4068b0b7f4ee6e4d4aa02830ff773924f090356cc9da1a8c230b7023a763ab050de48dc07ab6ea978b5d38716ea1a76d3ee1791bd7ca8960e5a83f21fd760d9af5451951b2c20d04cab3f822d664caf0bd2eaff02b0fee17d4868031255d1af5fee38490b804126c354435c7f50782292bbace765b7036b1f0a06e0c67e35434d9e2d4df5a4fec2c060b4d403ca730a6f50e3846ed16dbb68f24820d11516128299e89e1bfed12a7b211f310f105026489c6cd6b322675f39bd158728ebcb9cb05fc3dc451c46f5ab2348c63ba16fbdfc1e9308b82f04af94da6b321b06aaee9f2aef0f12b9940004d72c668ca2057fe6bc2e8c3fd76573325ad7b6594225d73d08e058f4ef8104815a82dae1056a1abaccdbe384759ad0f28052df70f0f4709dd6ecb8d54abffed3f99d9e6032b7f4f8d4441d2f424902238246d031f568f95bbb94aa3fff475833"], Args::default());
+    assert!(x.contains("\"hashcat\": 47200,"));
+}
+
+#[test]
+fn test_hashcat_47300() {
+    let x = api_return_hashes_as_json(["$restic$scrypt*32768*8*1*3b42d9d6740cdc4cbafe99a56e5bd1ae3a9092daf3abcfcaedfefec8887bebab0d68a8c138b668ffadd2def22f227307c01444c53ed86ea0d0f2dbb88b0cf41e*28214ba622d31ce7c93aaf451ea505e24f5dacf550cae0b187731a1c7ce3377a5e705cc698de2f0bd51100e4fe21ee3c37b241ba035d5a03f54636af23a3e08c8812913172b4f484f6fa1bdeeafe07b34b33d5d91f4c17b8a50c35f67c6b7bcf9a62246f6fda0ebe706ed534a57ad670ed6a3895a81bf9cf4f327b811217f4a242bedb929c145e76953cb91dbe60260a07a9e867f7cdd81bffa6b30138a1aef6"], Args::default());
+    assert!(x.contains("\"hashcat\": 47300,"));
+}
+
+#[test]
+fn test_hashcat_47400() {
+    let x = api_return_hashes_as_json(["$borg$*100000*e1018984d37b043be9390398db987a5194bb0b4ecd8b34b9fc8ebc92d4767ab7*3e63300e26761b22fa2567d493fcc6049978107139f1fba0a09b0da53d6e97c6*2d5cf843d8be1e419f93982a11916175a98c789661b3f4d61c25f9134570b0b8d3bab3f6a78fd8a30e70f2d6417f7aca754236748d63e0a6559207f2186df16d213802faa0a8f14fc9216a2d603d01c70266e43f2d6e8b99baddb326af7a2776806af93ee301a484a3a0909f590ca70ebb031cc587d2dc4ef397a4b9c71bfd976c990b292c1da75a3577d3381b7b0aefeb3a390d0e8dace5c0986e4bf904b3e31729d03271a9018fad3eb4ff96da666fdf3154b9f87698e1deef0afa41a6720cf8d0d2a07a499f66caf6d52c9642e037c297c8c84baa868d6179e21bd542"], Args::default());
+    assert!(x.contains("\"hashcat\": 47400,"));
+}
+
+#[test]
+fn test_hashcat_47500() {
+    let x = api_return_hashes_as_json(["$rclone$0$kWs0bHvffzNtVqIvhC2G3mRaTbFQq7iEVgYMC+7LFwz+0uvECxLhwVGGQof0M1pbmhZLSItBmnFaUjP5ibPjOpv1S4T2mWkzDK0Aql4="], Args::default());
+    assert!(x.contains("\"hashcat\": 47500,"));
+}
+
+#[test]
+fn test_hashcat_47600() {
+    let x = api_return_hashes_as_json(["$cryptomator$*32768*8*fe4cfeea7c5f0716*ac36e9d2e43125012e0369afbb48e47e03f36bd7e6bae610b90ccabc5913b3c839e7f3a7da7c3cdc*42730a0a158a5c16a88b51c99f468c0c57e7dc07e8d969af01b3663cc785f023a9551620b731aa95"], Args::default());
+    assert!(x.contains("\"hashcat\": 47600,"));
+}
+
+#[test]
+fn test_hashcat_47700() {
+    let x = api_return_hashes_as_json(["$mremoteng$1000$QLa5rHLK7CSIfcKiXHWiEHwN34gImlreTIJYXo3yYUCyaswLnfGKC0RpbCYRVFNrCwAbSQ9ZgCNsgV5pdFLj"], Args::default());
+    assert!(x.contains("\"hashcat\": 47700,"));
+}
+
+#[test]
+fn test_hashcat_47800() {
+    let x = api_return_hashes_as_json(["$age$*18*1069e15e73fa291273ef5e65acd125c8*f9a23da4274adcb6132dfc00464c889f29d33d3794b66aa8a40d62a353a3de22"], Args::default());
+    assert!(x.contains("\"hashcat\": 47800,"));
+}
+
+#[test]
+fn test_hashcat_47900() {
+    let x = api_return_hashes_as_json(["$aegis$*32768*8*1*30d4152f32f83f99dd8b9545da8565e22ce569043d91c751daf8ef2443c60da3*43315fb2bfe6aa0e2d04f464*39596fae00b4f65d6b15ca025f5fb17962b9988c023a4bf539ca861476079f78*87a1454de0fcc28604fcfd90ecb4cfa2"], Args::default());
+    assert!(x.contains("\"hashcat\": 47900,"));
+}
+
+#[test]
+fn test_hashcat_48000() {
+    let x = api_return_hashes_as_json(["$2fas$*10000*6b1d44a8f9b2453655f5f8dc91f0d797bce2c23c1ece7841b3036cc773e7c6b78e7d6efa15b15d4788244be9cb534af1747cb2a5762e7c7cf8057d5d7a393421b42bfa5e938a90b8a6a77e1f380211879dcca0d5d456a0f5f56baa40bb4eceb0a71ce55172621da784d05c4688ade9ca16fcb1e41022e39ad73650c5f39d5912322bc755df90f4ade2d4c9702d98db0323c7b15830828af93ae5967f85f02f74d787c7c628793d0cfdeca02c5498998ed4e3bf8bced752d8b502f76fb2fa09849b8a43b62016f5a9fbba34f29d45f18a1faa911b708c45b6b2be96f58c976643f86f0249eeb7b9deec37a48c41396d0ee7fec31e503f423626e21b20ba1c065f*7241eecf6f5f7b1784018f18*65faf7e39d73c7b2de328d4918f558bf9332fa1065f32c2c7339c1b7b1c501a214e235efc7355187ad1acbce03652ded6e301a97bc7f0fb5d9313de6d0b1dd41e5ff02f39f2f065aa228b5b765cda5c367217e9ef62ce781f3794e8e91062e48f987ac849dc511f6777073bc630c0b5a034c931a863eb05d2aa2c4bd28fef3caa54c9840c7cdaf286c37ad01f081f90cf2f2fbc34fcaf5977e005ecbcd4a83279dd5795ba0da452712722a55b61136730ab02e30dee424da55a6be6f8e195efcd21300c3d1a9d378f3b7eb3eae246e875d6f0432499ece27bcaef6deec0c9281c87c5ad100d0045c44aad286a07ecc40ee4030dfa4deffdfcd1dd0ae022c374e*21b2af024ca79c8e2b98c0d931fe63fa"], Args::default());
+    assert!(x.contains("\"hashcat\": 48000,"));
+}
+
+#[test]
+fn test_hashcat_48100() {
+    let x = api_return_hashes_as_json(["$kopia$*65536*8*1*b29f6993e8055f2aab5ad8690d12720777e99df8762b3476b5b33b5e33e07029*7e203bdf5cb34982d753996c*cd90c382a1ab9353e7f297156f30bab1f334ae7f8f879b32c4a5cc69bdb85e8ae85c8044faa22a0ac96c6e226a37efa13f1ea742a145760d2279e149894507e5d8e847313c6807f358850b0a276a836158c5f309fd359099a82f506c531bd53a051611e87ba5077c5164cd1f7fc2ecd007fd5fb21cc47be78edba4df68692484acadc64cf0fce8a717bc281da966e8b5de1a1e59ad99dd042c59787d844e61ed317ad419c31328fc1f22dfefa676012f7bf07830e61dc47fab2f57390adb59cff4ff93b71b09e3630853*576c6c4f209ce4bc55294a90551c4b94"], Args::default());
+    assert!(x.contains("\"hashcat\": 48100,"));
+}
+
+#[test]
+fn test_hashcat_48200() {
+    let x = api_return_hashes_as_json(["$matrix-ssss$*500000*564441387674615861434d494b4d54586e3254796b6366686a71767779595332*c63e0d3739f9063e7d0c0ecbd3a23d20*3d656fb30266680db5227f7f9f1fad92f8622b7be15dd3b63eb679862f28f7f0"], Args::default());
+    assert!(x.contains("\"hashcat\": 48200,"));
+}
+
+#[test]
+fn test_hashcat_48300() {
+    let x = api_return_hashes_as_json(["$filezilla$*100000*8d88ff8245f4541270cbb379b5328777bef95b3ccf149779721f7dca0b7c73f1*4a5266a60d5f4733b6a212fda2b6f6b5d3db163a67666c59dfe4f3c0b3824032"], Args::default());
+    assert!(x.contains("\"hashcat\": 48300,"));
+}
+
+#[test]
+fn test_hashcat_48400() {
+    let x = api_return_hashes_as_json(["$winscp$*86e40d3ee1daca79f53d0f75305ef3ed*e136d9e09e8fb3ef500f3106ffcef55c*aab3e59580ea974f7f42"], Args::default());
+    assert!(x.contains("\"hashcat\": 48400,"));
+}
+
+#[test]
+fn test_hashcat_48500() {
+    let x = api_return_hashes_as_json(["$andotp$*150000*71239ea6239a59a92f54bad6*41434c188ef214488d80889b*217ca6760aa449c1cbd1a5c12ac372d85f760e22663fca03e426eb3287fe15044ec1377e620d7faf43493e32ec0e62349c410e8d87524aa8b2113c08b4a7da39b9d455f29ecf390e361bb0e267af7a1187ef58c071a73a55537d22bec3f6d37f46b2479990cbe1f389c3bc61de411c13327005b5cd304d138022daa0aed9ac2139c870cbaca3839e10747cf40691b79e853ae9d986fefcfc8045f6c68eba041c32c8f0ce02000642f14ca2051fbf8ab3d8b4f7a06d74c400e88ad8433542bdc622e4691db177e4488ade26428bedc99a50be16ec53edc54e6a72277456d0fa078d9bce4be34a040e8cab*c124543f701a817764b46997e374be5e"], Args::default());
+    assert!(x.contains("\"hashcat\": 48500,"));
+}
+
+#[test]
+fn test_hashcat_48600() {
+    let x = api_return_hashes_as_json(["$megolm$*500000*f11cc275f99b897597c27902a9428c9b*863cec203b4f5c0855b169349afc7611*5273eb32c970e012295feb39544e824ef7c2f6eead3c5289c775f2839f47fb5ee50ee869d1002a0791fe2de16c21729592003fce439ca880e4e6ce2b434c19e86209c52954df76a1f486143e468d52b2410ff3905c59f1697124d53256d43a2388f03c82fb4cd7cef52bc0d8777930502e52a6b45a1dc7d84bab1ed54aaf8f9bdefbd7bc3b7d188d2ed182f1fffa899d69147646bfbbe8b6216adc1f6c27afdc03f83a7cc08b2d7d66ec453681152cab46047802ca093fd6be05820094827981fa46121667624e286632100b64b556c50afb24301608b6293a3b1c00aff5fee95aa41930bef92949fb4ba252d906028ac5bf45d8ef7e9ba4e40329c0760c1cba3b57a7ffbabb8daa9a7808636339e6a502dc14e830a1dfb45df6548c0b5f9e30e9f9d9d093cffab3e85c856b57e8fe9243b3b030f7dfa2b31de3b794c20f56059fd21d3668f0a216790d025c8b758af1ea80e48456341075622f4288ed7c10ad2eaea9bc11aebadb81715c050bc6db41c3594a4efa31389fcda4265a48d296d2a0dd3c83729ad25a0d538c0fa8f8f5d1ab6e34222c988452694918bd342ba3896a2491a948d89e92756caa4ab0f4976ad409e6e9457d422c5c2b06e1b24d7d07c673d628ab968b966cb9ab1016289a25fe983876d1b5d624bbe95246fdc9ddfdbf616a29f490cc0b5b0332aa8fe36b4794ba69d4a3ab861542ac21e230cdefef0a172d455e68a7009e72b4a0c664b1c0448e0a2e568d23e4542297026ff84e8293c0af0379c97f395b9250cd62b02966b72fd87ac04c70489e01ecb8d4d5d61b*4f538d0b0bac3f69ad65a779027b5e1ddd6e107d494e3a275963a495e0871073"], Args::default());
+    assert!(x.contains("\"hashcat\": 48600,"));
+}
+
+#[test]
+fn test_hashcat_48700() {
+    let x = api_return_hashes_as_json(["$joplin$*8*220000*a6d8456287b7dedb3d294949496bc5ebfa6b89776fff636f82eb5385d1ae74f1*d7573c58d50ebce0196d2151*f3e213538bfb7fe9cb2ac28459d5b240d48db48db7c13cb2e972e2dd6a011996543af11b68d7feb795996d4ed96605309ca307527a65e28fea6ba53e056fb99b6b69856152686b40a392923d0b71976e8043f01e25f3b2ed0afa864b23af7b218c45adcced78dc12a4036fbf078bca9e95abc9204c5469e40cb72450e39abece6541ec4fe43cc8374477f14781515d3e54f9469e828b096cac48774c1cead3f73c6dd212b1ae3c8538e10d4338e0fe947b6c94a729805dd6c0f487983b6d198872df4f18bd648fe65ff2c047fd5e299335d44cf5bade9543bc431ba18ba47169800288f4b429a5695bd50723020d89755500aaff164d8f163dda513da4cf9445*e46b88967b3ef61fbb142f57bfcb8143"], Args::default());
+    assert!(x.contains("\"hashcat\": 48700,"));
+}
+
+#[test]
+fn test_hashcat_48800() {
+    let x = api_return_hashes_as_json(["$innosetup$*220000*1567817c7283944996de9ccabd1d04dc*675ac6eed5b679bb6654eeac6e2921902c129e53814f1d38*6460d0c0"], Args::default());
+    assert!(x.contains("\"hashcat\": 48800,"));
+}
+
+#[test]
+fn test_hashcat_48900() {
+    let x = api_return_hashes_as_json(["$evernote$*0*50000*638c0c2b8d11c19ce980d8f07ee1ba7f*def0ba76ec8a7207d0f9ad8203e2047b*89fb0a635c8117fa710f35126cac9c72*0746c507fabae444ec6d1dbfbfb832f887c9aa2abbf12e913e45f10f15e1efb6*29bc2fbd94ad949397e62df684a5804eb00e283c66617d78e48d413ba0418cc8"], Args::default());
+    assert!(x.contains("\"hashcat\": 48900,"));
+}
+
+#[test]
+fn test_hashcat_49000() {
+    let x = api_return_hashes_as_json(["$threema$*100000*ff086f312307c908*bea2d7285ad0d47d28a4ca1f131dfcf3bf82f6fec25dab49358690c2d5713f95085f4483c49a453d3f11"], Args::default());
+    assert!(x.contains("\"hashcat\": 49000,"));
+}
+
+#[test]
+fn test_hashcat_49100() {
+    let x = api_return_hashes_as_json(["$standardnotes$*004*5*65536*1*c790ac5e6fbe257eafce5d6c6a72cd6b*3c2bcb3a51decb079885ba103378241b4f53f5f117b7037e*eyJrcCI6eyJpZGVudGlmaWVyIjoiOTk4NDcyODRAZXhhbXBsZS5vcmciLCJwd19ub25jZSI6ImZmNjRmMWIyYjUzYjkwNWUyOGIxNTY1YTYxZTg0ZDhmNDA2ZWQ1MWJiMDliYmY1NjQ5YjEyMzVmZmMyNjY4NTMiLCJ2ZXJzaW9uIjoiMDA0Iiwib3JpZ2luYXRpb24iOiJyZWdpc3RyYXRpb24iLCJjcmVhdGVkIjoiMTc2NTQzMjEwOTg3NiJ9LCJ1IjoiZjM0YzE2ZWEtNTRkMS00YjRjLWE4ZmYtMmQyMDhjZmNjZDkxIiwidiI6IjAwNCJ9*042b8ccd774e070f3750eff71cd6005f40f7e5777e7deefefbee1b5cdfaa8351d1664781b87fd3ac57ad37b9778f118d4ba7b11583a6403130e9581fde8829f3*8fc303d76740b056de4af5ea5885b1b1"], Args::default());
+    assert!(x.contains("\"hashcat\": 49100,"));
+}
+
+#[test]
+fn test_hashcat_49200() {
+    let x = api_return_hashes_as_json(["$threemasafe$*65536*8*1*YK5OICNM*b24bd912db6470eb11523c8733694dac586c06664de1729f1b24d9a5f0bb9ef7"], Args::default());
+    assert!(x.contains("\"hashcat\": 49200,"));
+}
+
+#[test]
+fn test_hashcat_49300() {
+    let x = api_return_hashes_as_json(["$wire$*4*4*33554432*8f5fb806981ed0a58f1fb5f72c8ac077*dc5213c041c83a0c03894ac6254a635a01067335d8d7ba6c61df25fdf8b51e99*dc36a852eeeb0a3d1cfbd1d1414c29c30b8180d73d87056c*28851ac3e5443f25d855fd03eadf6d77ade3e48f20bc18bb697ed8fa64a5c446848301ff658061f8931f8223c3f3a3d62cce090b4f7c902e9cc53e8829975a7586ebec707959790a771b9e4fd3c339fa2136c8adc6edfd4cd9ac195dd8c8b344dc6063f2acc9335e3e8bba247a77f0998df542f0dcee01d731cb5a32e9c6c36ee0e950409bfff3a140eaae9f0dfcfbef20947663fba7349c0039976a33ba2d3cef0c51"], Args::default());
+    assert!(x.contains("\"hashcat\": 49300,"));
+}
+
+#[test]
+fn test_hashcat_49400() {
+    let x = api_return_hashes_as_json(["$signalbackup$*1*250000*75bb7867d2a462be7043c75dc16c0a60ea9dd97f50d9006386545df8ddad07c9*2f230c7fd4cdebffed*856a0e560c25383d4f46"], Args::default());
+    assert!(x.contains("\"hashcat\": 49400,"));
+}
+
+#[test]
+fn test_hashcat_70000() {
+    let x = api_return_hashes_as_json(["$argon2id$v=19$m=65536,t=3,p=1$FBMjI4RJBhIykCgol1KEJA$2ky5GAdhT1kH4kIgPN/oERE3Taiy43vNN70a3HpiKQU"], Args::default());
+    assert!(x.contains("\"hashcat\": 70000,"));
+}
+
+#[test]
+fn test_hashcat_70100() {
+    let x = api_return_hashes_as_json(
+        ["SCRYPT:16384:8:1:OTEyNzU0ODg=:Cc8SPjRH1hFQhuIPCdF51uNGtJ2aOY/isuoMlMUsJ8c="],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 70100,"));
+}
+
+#[test]
+fn test_hashcat_70200() {
+    let x = api_return_hashes_as_json(
+        ["SCRYPT:16384:8:1:OTEyNzU0ODg=:Cc8SPjRH1hFQhuIPCdF51uNGtJ2aOY/isuoMlMUsJ8c="],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 70200,"));
+}
+
+#[test]
+fn test_hashcat_73000() {
+    let x = api_return_hashes_as_json(
+        ["33522b0fd9812aa68586f66dba7c17a8ce64344137f9c7d8b11f32a6921c22de*9348746780603343"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 73000,"));
+}
+
+#[test]
+fn test_hashcat_74000() {
+    let x = api_return_hashes_as_json(
+        ["33522b0fd9812aa68586f66dba7c17a8ce64344137f9c7d8b11f32a6921c22de*9348746780603343"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 74000,"));
+}
+
+#[test]
+fn test_hashcat_75000() {
+    let x = api_return_hashes_as_json(
+        ["$2a$05$MBCzKhG1KhezLh.0LRa0Kuw12nLJtpHy6DIaU.JAnqJUDYspHC.Ou"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 75000,"));
+}
+
+#[test]
+fn test_hashcat_79000() {
+    let x = api_return_hashes_as_json(
+        ["$2a$05$MBCzKhG1KhezLh.0LRa0Kuw12nLJtpHy6DIaU.JAnqJUDYspHC.Ou"],
+        Args::default(),
+    );
+    assert!(x.contains("\"hashcat\": 79000,"));
+}
+
+#[test]
+fn test_hashcat_99999() {
+    let x = api_return_hashes_as_json(["hashcat"], Args::default());
+    assert!(x.contains("\"hashcat\": 99999,"));
+}
