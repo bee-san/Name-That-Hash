@@ -200,6 +200,13 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     extended: false,
                     description: None,
                 },
+                HashInfo {
+                    name: "FNV-1A32",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
             ],
         ),
         p(
@@ -222,6 +229,13 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                 HashInfo {
                     name: "CRC-32",
                     hashcat: Some(Hashcat::Mode(11500)),
+                    john: Some("crc32"),
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "CRC-32C",
+                    hashcat: Some(Hashcat::Mode(27900)),
                     john: Some("crc32"),
                     extended: false,
                     description: None,
@@ -303,6 +317,13 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                 HashInfo {
                     name: "MurmurHash64A (zero seed)",
                     hashcat: Some(Hashcat::Mode(34201)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "HighwayHash",
+                    hashcat: None,
                     john: None,
                     extended: false,
                     description: None,
@@ -1495,6 +1516,34 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                 HashInfo {
                     name: "CryptoCurrency(Adress)",
                     hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Bitcoin WIF private key (P2SH(P2WPKH)), compressed",
+                    hashcat: Some(Hashcat::Mode(28505)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Bitcoin WIF private key (P2SH(P2WPKH)), uncompressed",
+                    hashcat: Some(Hashcat::Mode(28506)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Bitcoin raw private key (P2SH(P2WPKH)), compressed",
+                    hashcat: Some(Hashcat::Mode(30905)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Bitcoin raw private key (P2SH(P2WPKH)), uncompressed",
+                    hashcat: Some(Hashcat::Mode(30906)),
                     john: None,
                     extended: false,
                     description: None,
@@ -2878,6 +2927,55 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     extended: true,
                     description: None,
                 },
+                HashInfo {
+                    name: "BLAKE3",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "MD6-256",
+                    hashcat: Some(Hashcat::Mode(34600)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Shake-128 (256)",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Shake-256 (256)",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Shake-512 (256)",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Streebog-256",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "sm3",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
             ],
         ),
         p(
@@ -3431,6 +3529,62 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     hashcat: Some(Hashcat::Mode(1760)),
                     john: Some("hmac-sha512"),
                     extended: true,
+                    description: None,
+                },
+                HashInfo {
+                    name: "CubeCart",
+                    hashcat: Some(Hashcat::Mode(40069)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "MD6-512",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Shake-128 (512)",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Shake-256 (512)",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Shake-512 (512)",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Streebog-512",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "sha512(sha512($pass).sha512($pass))",
+                    hashcat: None,
+                    john: Some("dynamic_88"),
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "sha512(sha512($salt).sha512($pass))",
+                    hashcat: None,
+                    john: Some("dynamic_87"),
+                    extended: false,
                     description: None,
                 },
             ],
@@ -6088,6 +6242,13 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     extended: false,
                     description: None,
                 },
+                HashInfo {
+                    name: "Cisco-ISE Hashed Password (SHA256)",
+                    hashcat: Some(Hashcat::Mode(40012)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
             ],
         ),
         p(
@@ -6430,6 +6591,34 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     extended: false,
                     description: None,
                 },
+                HashInfo {
+                    name: "3DES (2 key)",
+                    hashcat: Some(Hashcat::Mode(14300)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "CRC64Jones",
+                    hashcat: Some(Hashcat::Mode(28000)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Jenkins lookup8",
+                    hashcat: Some(Hashcat::Mode(44400)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "xxHash64",
+                    hashcat: Some(Hashcat::Mode(39500)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
             ],
         ),
         p(
@@ -6465,6 +6654,13 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                 HashInfo {
                     name: "Skip32 (PT = $salt, key = $pass)",
                     hashcat: Some(Hashcat::Mode(14900)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "xxHash32",
+                    hashcat: Some(Hashcat::Mode(39600)),
                     john: None,
                     extended: false,
                     description: None,
@@ -7064,6 +7260,153 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                 HashInfo {
                     name: "VeraCrypt BLAKE2s-256 + XTS 1536 bit",
                     hashcat: Some(Hashcat::Mode(29493)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt RIPEMD160 + XTS 1024 bit",
+                    hashcat: Some(Hashcat::Mode(29412)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt RIPEMD160 + XTS 1024 bit + boot-mode",
+                    hashcat: Some(Hashcat::Mode(29442)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt RIPEMD160 + XTS 1536 bit",
+                    hashcat: Some(Hashcat::Mode(29413)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt RIPEMD160 + XTS 512 bit",
+                    hashcat: Some(Hashcat::Mode(29411)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt RIPEMD160 + XTS 512 bit + boot-mode",
+                    hashcat: Some(Hashcat::Mode(29441)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA256 + XTS 1024 bit",
+                    hashcat: Some(Hashcat::Mode(29452)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA256 + XTS 1024 bit + boot-mode",
+                    hashcat: Some(Hashcat::Mode(29462)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA256 + XTS 1536 bit",
+                    hashcat: Some(Hashcat::Mode(29453)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA256 + XTS 1536 bit + boot-mode",
+                    hashcat: Some(Hashcat::Mode(29463)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA256 + XTS 512 bit + boot-mode",
+                    hashcat: Some(Hashcat::Mode(29461)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA512 + XTS 1024 bit",
+                    hashcat: Some(Hashcat::Mode(29422)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA512 + XTS 512 bit",
+                    hashcat: Some(Hashcat::Mode(29421)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Streebog-512 + XTS 1024 bit",
+                    hashcat: Some(Hashcat::Mode(29472)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Streebog-512 + XTS 1024 bit + boot-mode",
+                    hashcat: Some(Hashcat::Mode(29482)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Streebog-512 + XTS 1536 bit",
+                    hashcat: Some(Hashcat::Mode(29473)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Streebog-512 + XTS 1536 bit + boot-mode",
+                    hashcat: Some(Hashcat::Mode(29483)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Streebog-512 + XTS 512 bit",
+                    hashcat: Some(Hashcat::Mode(29471)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Streebog-512 + XTS 512 bit + boot-mode",
+                    hashcat: Some(Hashcat::Mode(29481)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Whirlpool + XTS 1024 bit",
+                    hashcat: Some(Hashcat::Mode(29432)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Whirlpool + XTS 1536 bit",
+                    hashcat: Some(Hashcat::Mode(29433)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Whirlpool + XTS 512 bit",
+                    hashcat: Some(Hashcat::Mode(29431)),
                     john: None,
                     extended: false,
                     description: None,
@@ -11647,6 +11990,13 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     extended: false,
                     description: None,
                 },
+                HashInfo {
+                    name: "Umbraco HMAC-SHA1",
+                    hashcat: Some(Hashcat::Mode(24800)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
             ],
         ),
         p(
@@ -11839,6 +12189,3212 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                 },
             ],
         ),
+        p(
+            "^[a-f0-9]{32}:.+$",
+            true,
+            vec![
+                HashInfo {
+                    name: "AES-128-ECB NOKDF (PT = $salt, key = $pass)",
+                    hashcat: Some(Hashcat::Mode(26401)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "AES-192-ECB NOKDF (PT = $salt, key = $pass)",
+                    hashcat: Some(Hashcat::Mode(26402)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "AES-256-ECB NOKDF (PT = $salt, key = $pass)",
+                    hashcat: Some(Hashcat::Mode(26403)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$as400\$des\$\*.{0,8}\*[a-f0-9]{2,16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "AS/400 DES",
+                    hashcat: Some(Hashcat::Mode(8501)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$as400\$ssha1\$\*.{0,10}\*[a-f0-9]{40}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "AS/400 SSHA1",
+                    hashcat: Some(Hashcat::Mode(35200)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$sspr\$3\$1000\$[a-f0-9]{16}\$[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Adobe AEM (SSPR, SHA-256 with Salt)",
+                    hashcat: Some(Hashcat::Mode(40061)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$sspr\$4\$1000\$[a-f0-9]{16}\$[a-f0-9]{128}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Adobe AEM (SSPR, SHA-512 with Salt)",
+                    hashcat: Some(Hashcat::Mode(40063)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$AWS-Sig-v4\$0\$[^$]{16}\$[^$]{1,16}\$[^$]{1,16}\$[a-f0-9]{64}\$[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Amazon AWS4-HMAC-SHA256",
+                    hashcat: Some(Hashcat::Mode(28700)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^sha256:[a-f0-9]{64}:[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Anope IRC Services (enc_sha256)",
+                    hashcat: Some(Hashcat::Mode(30700)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$ansible\$[0-9]\*[0-9]\*[a-f0-9]{64}\*(?:[a-f0-9]{2}){16,16384}\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Ansible Vault",
+                    hashcat: Some(Hashcat::Mode(16900)),
+                    john: Some("ansible"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$shiro1\$SHA-512\$\d+\$[a-z0-9=+\/]{0,345}\$[a-z0-9=+\/]{88}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Apache Shiro 1 SHA-512",
+                    hashcat: Some(Hashcat::Mode(40035)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$iwork\$\d\$\d\$\d\$\d{4,6}\$[a-f0-9]{16,32}\$[a-f0-9]{32}\$[a-f0-9]{128}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Apple iWork",
+                    hashcat: Some(Hashcat::Mode(23300)),
+                    john: Some("iwork"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$keychain\$\*[a-f0-9]{40}\*[a-f0-9]{16}\*[a-f0-9]{96}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Apple macOS Keychain",
+                    hashcat: Some(Hashcat::Mode(23100)),
+                    john: Some("keychain"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$axcrypt\$\*1\*\d{1,7}\*[a-f0-9]{32}\*[a-f0-9]{48}(?:\*[a-z0-9]+)?$",
+            true,
+            vec![
+                HashInfo {
+                    name: "AxCrypt 1",
+                    hashcat: None,
+                    john: Some("axcrypt"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$axcrypt\$\*2\*\d{1,7}\*[a-f0-9]{128}\*[a-f0-9]{288}\*\d{1,7}\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "AxCrypt 2",
+                    hashcat: Some(Hashcat::Mode(23500)),
+                    john: Some("axcrypt"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^v1;PPH1_MD4,[a-f0-9]{20},\d{1,6},[a-f0-9]{64};?$",
+            true,
+            vec![
+                HashInfo {
+                    name: "AzureAD (MS-AzureSync) PBKDF2-HMAC-SHA256",
+                    hashcat: Some(Hashcat::Mode(40037)),
+                    john: Some("azuread"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$BLAKE2\$[a-f0-9]{128}(?::.+)$",
+            true,
+            vec![
+                HashInfo {
+                    name: "BLAKE2-512($pass.$salt)",
+                    hashcat: Some(Hashcat::Mode(610)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "BLAKE2-512($salt.$pass)",
+                    hashcat: Some(Hashcat::Mode(620)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-z0-9]{8}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Besder Authentication MD5",
+                    hashcat: Some(Hashcat::Mode(24901)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$bcve\$4\$[a-f0-9]{2}\$[a-f0-9]{48}\$[a-f0-9]{192}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "BestCrypt v4 Volume Encryption",
+                    hashcat: Some(Hashcat::Mode(24000)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$bisq\$\d\*\d{1,10}\*\d{1,2}\*\d\*[a-f0-9]{16}\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Bisq .wallet (scrypt)",
+                    hashcat: Some(Hashcat::Mode(29800)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-z0-9]{26,34}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Bitcoin WIF private key (P2PKH), compressed",
+                    hashcat: Some(Hashcat::Mode(28501)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Bitcoin WIF private key (P2PKH), uncompressed",
+                    hashcat: Some(Hashcat::Mode(28502)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Bitcoin raw private key (P2PKH), compressed",
+                    hashcat: Some(Hashcat::Mode(30901)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Bitcoin raw private key (P2PKH), uncompressed",
+                    hashcat: Some(Hashcat::Mode(30902)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^bc1[a-z0-9]{39}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Bitcoin WIF private key (P2WPKH, Bech32), compressed",
+                    hashcat: Some(Hashcat::Mode(28503)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Bitcoin WIF private key (P2WPKH, Bech32), uncompressed",
+                    hashcat: Some(Hashcat::Mode(28504)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Bitcoin raw private key (P2WPKH, Bech32), compressed",
+                    hashcat: Some(Hashcat::Mode(30903)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Bitcoin raw private key (P2WPKH, Bech32), uncompressed",
+                    hashcat: Some(Hashcat::Mode(30904)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$bitwarden\$\d\*\d{1,7}\*(?:(?:.+\*[a-f0-9]{32}\*[a-f0-9]{160})|(?:(?:[a-z0-9+\/]{4})*(?:|(?:[a-z0-9+\/]{3}=)|(?:[a-z0-9+\/]{2}==)|(?:[a-z0-9+\/]{1}===))\*(?:[a-z0-9+\/]{4})*(?:|(?:[a-z0-9+\/]{3}=)|(?:[a-z0-9+\/]{2}==)|(?:[a-z0-9+\/]{1}===))))$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Bitwarden",
+                    hashcat: Some(Hashcat::Mode(23400)),
+                    john: Some("bitwarden"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$blockchain\$\d{1,6}\$[a-f0-9]{144,65536}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Blockchain, My Wallet",
+                    hashcat: Some(Hashcat::Mode(12700)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Blockchain, My Wallet, Legacy Wallets",
+                    hashcat: Some(Hashcat::Mode(34700)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^[a-z0-9=+\/]{80}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Blockchain, My Wallet, Second Password (SHA256)",
+                    hashcat: Some(Hashcat::Mode(40040)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$blockchain\$v2\$\d{1,6}\$\d{1,6}\$[a-f0-9]{144,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Blockchain, My Wallet, V2",
+                    hashcat: Some(Hashcat::Mode(15200)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$14\$[a-z0-9\/.=]{1,6}\$[a-z0-9\/.=]{14}\$[a-z0-9\/.=]{43}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Cisco-IOS $14$ (MD5 (Type 5) + scrypt, Convoluted)",
+                    hashcat: Some(Hashcat::Mode(38200)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]{56}(?::.+)?$",
+            true,
+            vec![
+                HashInfo {
+                    name: "DANE RFC7929/RFC8162 SHA2-256",
+                    hashcat: Some(Hashcat::Mode(30420)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$DPAPImk\$1\*[12]\*[S\-0-9]{10,60}\*[^*]{4,6}\*[^*]{4,6}\*\d{1,6}\*[a-f0-9]{32}\*\d{1,6}\*[a-f0-9]{0,1024}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "DPAPI masterkey file v1 (context 1 and 2)",
+                    hashcat: Some(Hashcat::Mode(15300)),
+                    john: Some("DPAPImk"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$DPAPImk\$1\*3\*[S\-0-9]{10,60}\*[^*]{4,6}\*[^*]{4,6}\*\d{1,6}\*[a-f0-9]{32}\*\d{1,6}\*[a-f0-9]{0,1024}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "DPAPI masterkey file v1 (context 3)",
+                    hashcat: Some(Hashcat::Mode(15310)),
+                    john: Some("DPAPImk"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$DPAPImk\$2\*[12]\*[S\-0-9]{10,60}\*[^*]{4,6}\*[^*]{4,6}\*\d{1,6}\*[a-f0-9]{32}\*\d{1,6}\*[a-f0-9]{0,1024}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "DPAPI masterkey file v2 (context 1 and 2)",
+                    hashcat: Some(Hashcat::Mode(15900)),
+                    john: Some("DPAPImk"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$DPAPImk\$2\*3\*[S\-0-9]{10,60}\*[^*]{4,6}\*[^*]{4,6}\*\d{1,6}\*[a-f0-9]{32}\*\d{1,6}\*[a-f0-9]{0,1024}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "DPAPI masterkey file v2 (context 3)",
+                    hashcat: Some(Hashcat::Mode(15910)),
+                    john: Some("DPAPImk"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$dashlane\$\d\*[a-f0-9]{64}\*\d{1,4}\*[a-f0-9]{32,1024}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Dashlane (legacy, local master password)",
+                    hashcat: Some(Hashcat::Mode(34900)),
+                    john: Some("dashlane"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$dogechain\$0\*\d{1,10}\*[a-z0-9=+\/]{320}\*[a-z0-9=+\/]{24}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Dogechain.info Wallet",
+                    hashcat: Some(Hashcat::Mode(32500)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r#"^(([^\\:*?"<>|\n]+:)|(M\$.+#))?[a-f0-9]{32}(:[^\\\/:*?"<>|\n]+)?$"#,
+            true,
+            vec![
+                HashInfo {
+                    name: "Domain Cached Credentials (DCC), MS Cache (NT)",
+                    hashcat: Some(Hashcat::Mode(31500)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r#"^([^\\:*?"<>|\n]+:)?(\$DCC2\$(\d+#)?[^\\:*?"<>|\n]*#)?[a-f0-9]{32}$"#,
+            true,
+            vec![
+                HashInfo {
+                    name: "Domain Cached Credentials 2 (DCC2), MS Cache 2, (NT)",
+                    hashcat: Some(Hashcat::Mode(31600)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$encdv\$\d\$\d\$[a-f0-9]{16}\$[a-f0-9]{16}\$[a-f0-9]{256}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "ENCsecurity Datavault (MD5/keychain)",
+                    hashcat: Some(Hashcat::Mode(29940)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$encdv\$\d\$\d\$[a-f0-9]{16}\$[a-f0-9]{16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "ENCsecurity Datavault (MD5/no keychain)",
+                    hashcat: Some(Hashcat::Mode(29930)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$encdv-pbkdf2\$\d\$\d\$[a-f0-9]{16}\$[a-f0-9]{16}\$\d{2}\$[a-f0-9]{64}\$\d{1,10}\$[a-f0-9]{256}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "ENCsecurity Datavault (PBKDF2/keychain)",
+                    hashcat: Some(Hashcat::Mode(29920)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$encdv-pbkdf2\$\d\$\d\$[a-f0-9]{16}\$[a-f0-9]{16}\$\d{2}\$[a-f0-9]{64}\$\d{1,10}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "ENCsecurity Datavault (PBKDF2/no keychain)",
+                    hashcat: Some(Hashcat::Mode(29910)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]{32}:[^:]+:[^:]+$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Empire CMS (Admin password)",
+                    hashcat: Some(Hashcat::Mode(32300)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$encfs\$\d{3}\*\d{1,10}\*\d\*\d{1,2}\*[a-f0-9]{2,80}\*\d{2}\*[a-f0-9]{72,104}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "EncFS (AES)",
+                    hashcat: Some(Hashcat::Mode(2200)),
+                    john: Some("encfs"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$ethereum\$s\*\d{1,6}\*\d{1,6}\*\d{1,6}\*[a-z0-9]{64}\*[a-z0-9]{64}\*[a-z0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Ethereum Wallet (SCRYPT)",
+                    hashcat: Some(Hashcat::Mode(15700)),
+                    john: Some("ethereum"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^EXODUS:[0-9]{1,}:[0-9]{1,}:[0-9]{1,}:[A-Za-z0-9+/=]{44}:[A-Za-z0-9+/=]{16}:[A-Za-z0-9+/=]{44}:[A-Za-z0-9+/=]{1,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Exodus Desktop Wallet (scrypt)",
+                    hashcat: Some(Hashcat::Mode(28200)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$fvde\$\d{1,10}\$\d{1,6}\$[a-f0-9]{32}\$\d{1,6}\$[a-f0-9]{48}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "FileVault 2",
+                    hashcat: Some(Hashcat::Mode(16700)),
+                    john: Some("fvde"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^[a-z0-9\-_]+\.[a-z0-9\-_]{1,6}\.[a-z0-9\-_]{20,27}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Flask Session Cookie ($salt.$salt.$pass)",
+                    hashcat: Some(Hashcat::Mode(40056)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[A-Za-z0-9+/=]{63}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "FortiGate256 (FortiOS256)",
+                    hashcat: Some(Hashcat::Mode(40054)),
+                    john: Some("fortigate256"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$gpg\$\*1\*\d{3,4}\*\d{3,4}\*[a-f0-9]{256,3072}\*3\*254\*2\*(?:7|9)\*16\*[a-f0-9]{32}\*\d{1,8}\*[a-f0-9]{16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "GPG (AES-128/AES-256 (SHA-1($pass)))",
+                    hashcat: Some(Hashcat::Mode(17010)),
+                    john: Some("gpg"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$gpg\$\*1\*\d{3,4}\*\d{3,4}\*[a-f0-9]{256,3072}\*3\*254\*8\*(?:7|9)\*16\*[a-f0-9]{32}\*\d{1,8}\*[a-f0-9]{16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "GPG (AES-128/AES-256 (SHA-256($pass)))",
+                    hashcat: Some(Hashcat::Mode(17030)),
+                    john: Some("gpg"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$gpg\$\*1\*\d{3,4}\*\d{3,4}\*[a-f0-9]{256,3072}\*3\*254\*10\*(?:7|9)\*16\*[a-f0-9]{32}\*\d{1,8}\*[a-f0-9]{16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "GPG (AES-128/AES-256 (SHA-512($pass)))",
+                    hashcat: Some(Hashcat::Mode(17020)),
+                    john: Some("gpg"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$gpg\$\*0\*\d{2,4}\*[a-f0-9]{80,3072}\*\d\*\d{2}\*\d\*\d\*\d{1,8}\*[a-f0-9]{16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "GPG (AES-256 (SHA-1($pass)), Symmetric, MDC)",
+                    hashcat: Some(Hashcat::Mode(17060)),
+                    john: Some("gpg"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$gpg\$\*0\*\d{2,4}\*[a-f0-9]{80,3072}\*3\*18\*8\*9\*\d{1,8}\*[a-f0-9]{16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "GPG (AES-256 (SHA-256($pass)), Symmetric, MDC)",
+                    hashcat: Some(Hashcat::Mode(17070)),
+                    john: Some("gpg"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$gpg\$\*0\*\d{2,4}\*[a-f0-9]{80,3072}\*3\*18\*10\*9\*\d{1,8}\*[a-f0-9]{16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "GPG (AES-256 (SHA-512($pass)), Symmetric, MDC)",
+                    hashcat: Some(Hashcat::Mode(17080)),
+                    john: Some("gpg"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$gpg\$\*1\*\d{2,4}\*\d{2,4}\*[a-f0-9]{50,3072}\*1\*254\*2\*7\*12\*[a-f0-9]{24}\*\d{1,9}\*[a-f0-9]{16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "GPG (AES-OCB-128 (SHA-1($pass)))",
+                    hashcat: Some(Hashcat::Mode(17050)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$gpg\$\*1\*\d{3,4}\*\d{3,4}\*[a-f0-9]{256,3072}\*(?:1|3)\*254\*2\*3\*(?:8|16)\*[a-f0-9]{16,32}\*\d{1,8}\*[a-f0-9]{16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "GPG (CAST5 (SHA-1($pass)))",
+                    hashcat: Some(Hashcat::Mode(17040)),
+                    john: Some("gpg"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$response\$[a-f0-9]{32}\$.+\$.+\$.+\$.+\$.+(?:\$\d{8}\$[a-f0-9]{4,16}\$.+)?$",
+            true,
+            vec![
+                HashInfo {
+                    name: "HTTP Digest access authentication",
+                    hashcat: None,
+                    john: Some("hdaa"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$h\$6\$[^$]{1,256}\$[a-z0-9\/+=]{88}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Huawei / H3C / HPE Comware $h$6$",
+                    hashcat: Some(Hashcat::Mode(40002)),
+                    john: Some("h3c"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]{128}:[a-f0-9]{128}:[0-9]{1,}:[a-f0-9]{16}:[a-f0-9]{104}:[a-f0-9]{16}:[a-f0-9]{64}:[a-f0-9]{32}:[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "IKE-PSK SHA256",
+                    hashcat: Some(Hashcat::Mode(38100)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]{32}(:[a-f0-9]{116,148})?$",
+            true,
+            vec![
+                HashInfo {
+                    name: "IPMI 2.0 RAKP HMAC-MD5",
+                    hashcat: Some(Hashcat::Mode(7350)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$BestCrypt\$\d\$\d\$\d\$\d{1,5}\$\d{1,3}\$\d+\$\d{1,3}\$\d{1,2}\$[a-f0-9]{64,128}\$\d\$[a-f0-9]{512}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Jetico BestCrypt Container Encryption (.jbc)",
+                    hashcat: None,
+                    john: Some("bestcrypt"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$bcve\$\d\$[a-f0-9]{2}\$[a-f0-9]{16}\$[a-f0-9]{192}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Jetico BestCrypt v3 Volume Encryption",
+                    hashcat: Some(Hashcat::Mode(23900)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$knx-ip-secure-device-authentication-code\$\*[a-f0-9]{4}\*[a-f0-9]{64}\*[a-f0-9]{32}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "KNX IP Secure - Device Authentication Code",
+                    hashcat: Some(Hashcat::Mode(25900)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$keepass\$\*1\*\d{1,10}\*\d{1,3}\*[a-f0-9]{32}\*[a-f0-9]{64}\*[a-f0-9]{32}\*[a-f0-9]{64}\*\d\*\d{1,8}\*[a-f0-9]{2,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "KeePass 1 Twofish / without keyfile",
+                    hashcat: None,
+                    john: Some("keepass"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$keepass\$\*2\*\d+\*0\*[a-f0-9]{64}\*[a-f0-9]{64}\*[a-f0-9]{32}\*[a-f0-9]{64}\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "KeePass 2 (KDBX 3) / AES 256 enc. / AES-KDF / without keyfile",
+                    hashcat: None,
+                    john: Some("keepass"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$keepass\$\*2\*\d+\*2\*[a-f0-9]{64}\*[a-f0-9]{64}\*[a-f0-9]{24}\*[a-f0-9]{64}\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "KeePass 2 (KDBX 3) / ChaCha20 256 enc. / AES-KDF / without keyfile",
+                    hashcat: None,
+                    john: Some("keepass"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$keepass\$\*2\*\d+\*1\*[a-f0-9]{64}\*[a-f0-9]{64}\*[a-f0-9]{32}\*[a-f0-9]{64}\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "KeePass 2 (KDBX 3) / Twofish 256 enc. / AES-KDF / without keyfile",
+                    hashcat: None,
+                    john: Some("keepass"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$keepass\$\*4\*\d+\*c9d9f39a\*0\*0\*0\*[a-f0-9]{64}\*[a-f0-9]{64}\*[a-f0-9]+\*[a-f0-9]{64}\*\d\*\d{2}\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "KeePass 2 (KDBX 4) / AES-Twofish-ChaCha20 256 enc. / AES-KDF / with keyfile",
+                    hashcat: Some(Hashcat::Mode(34301)),
+                    john: Some("keepass"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$keepass\$\*4\*\d+\*c9d9f39a\*0\*0\*0\*[a-f0-9]{64}\*[a-f0-9]{64}\*[a-f0-9]+\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "KeePass 2 (KDBX 4) / AES-Twofish-ChaCha20 256 enc. / AES-KDF / without keyfile",
+                    hashcat: Some(Hashcat::Mode(34301)),
+                    john: Some("keepass"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$keepass\$\*4\*\d{1,5}\*ef636ddf\*\d{3,12}\*\d{1,3}\*\d{1,3}\*[a-f0-9]{64}\*[a-f0-9]{64}\*[a-f0-9]+\*[a-f0-9]{64}\*\d\*\d{2}\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "KeePass 2 (KDBX 4) / AES-Twofish-ChaCha20 256 enc. / Argon2d KDF / with keyfile",
+                    hashcat: Some(Hashcat::Mode(34300)),
+                    john: Some("keepass"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$keepass\$\*4\*\d{1,5}\*ef636ddf\*\d{3,12}\*\d{1,3}\*\d{1,3}\*[a-f0-9]{64}\*[a-f0-9]{64}\*[a-f0-9]+\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "KeePass 2 (KDBX 4) / AES-Twofish-ChaCha20 256 enc. / Argon2d KDF / without keyfile",
+                    hashcat: Some(Hashcat::Mode(34300)),
+                    john: Some("keepass"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$keepass\$\*4\*\d{1,5}\*9e298b19\*\d{3,12}\*\d{1,3}\*\d{1,3}\*[a-f0-9]{64}\*[a-f0-9]{64}\*[a-f0-9]+\*[a-f0-9]{64}\*\d\*\d{2}\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "KeePass 2 (KDBX 4) / AES-Twofish-ChaCha20 256 enc. / Argon2id KDF / with keyfile",
+                    hashcat: Some(Hashcat::Mode(34300)),
+                    john: Some("keepass"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$keepass\$\*4\*\d{1,5}\*9e298b19\*\d{3,12}\*\d{1,3}\*\d{1,3}\*[a-f0-9]{64}\*[a-f0-9]{64}\*[a-f0-9]+\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "KeePass 2 (KDBX 4) / AES-Twofish-ChaCha20 256 enc. / Argon2id KDF / without keyfile",
+                    hashcat: Some(Hashcat::Mode(34300)),
+                    john: Some("keepass"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$(?:af|k4)\$[^$]+\$[a-f0-9]{32}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Kerberos 4 TGT",
+                    hashcat: None,
+                    john: Some("krb4"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$krb5asrep\$17\$[^$]+\$[a-f0-9]{542}\$[a-f0-9]{24}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Kerberos 5 AS-REP etype 17",
+                    hashcat: None,
+                    john: Some("krb5asrep"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$krb5asrep\$18\$[^$]+\$[a-f0-9]{542}\$[a-f0-9]{24}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Kerberos 5 AS-REP etype 18",
+                    hashcat: None,
+                    john: Some("krb5asrep"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$krb5pa\$3\$(?:[^$]{1,511}\$[^$]{1,511}\$[a-f0-9]{32}\$[a-f0-9]{32}(?:[a-f0-9]{16}){0,12}|[^$]{1,511}\$[^$]{1,511}\$[a-f0-9]{64}(?:[a-f0-9]{16}){0,12})$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Kerberos 5 AS-REQ Pre-Auth etype 3",
+                    hashcat: Some(Hashcat::Mode(39000)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$krb5db\$17\$[^$]{1,512}\$[^$]{1,512}(?:\$[^$]*)?\$[a-f0-9]{32}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Kerberos 5 DB etype 17",
+                    hashcat: Some(Hashcat::Mode(28800)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$krb5db\$18\$[^$]{1,512}\$[^$]{1,512}(?:\$[^$]{1,512})?\$[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Kerberos 5 DB etype 18",
+                    hashcat: Some(Hashcat::Mode(28900)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$krb3\$[^$]{1,512}\$[a-f0-9]{16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Kerberos 5 DB etype 3",
+                    hashcat: None,
+                    john: Some("krb5-3"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$krb5\$[^$]+\$[^$]+\$[a-f0-9]{456}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Kerberos 5 TGT",
+                    hashcat: None,
+                    john: Some("krb5"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$kgb\$[a-f0-9]{16}\$[a-f0-9]{40}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Kremlin Encrypt 3.0 w/NewDES",
+                    hashcat: Some(Hashcat::Mode(32700)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$luks\$1\$(?:(?:sha1|sha256|sha512)\$(?:aes|serpent|twofish|blowfish)|ripemd160\$(?:aes|serpent|twofish))\$[a-z0-9:-]{9,16}\$(?:128|256|512)\$\d{1,10}\$[a-f0-9]{64}\$(?:[a-f0-9]{1000}){128,512}\$[a-f0-9]{1024}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "LUKS v1 (RIPEMD-160 + AES)",
+                    hashcat: Some(Hashcat::Mode(29541)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (RIPEMD-160 + Serpent)",
+                    hashcat: Some(Hashcat::Mode(29542)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (RIPEMD-160 + Twofish)",
+                    hashcat: Some(Hashcat::Mode(29543)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (SHA-1 + AES)",
+                    hashcat: Some(Hashcat::Mode(29511)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (SHA-1 + Blowfish)",
+                    hashcat: Some(Hashcat::Mode(29514)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (SHA-1 + Serpent)",
+                    hashcat: Some(Hashcat::Mode(29512)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (SHA-1 + Twofish)",
+                    hashcat: Some(Hashcat::Mode(29513)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (SHA-256 + AES)",
+                    hashcat: Some(Hashcat::Mode(29521)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (SHA-256 + Blowfish)",
+                    hashcat: Some(Hashcat::Mode(29524)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (SHA-256 + Serpent)",
+                    hashcat: Some(Hashcat::Mode(29522)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (SHA-256 + Twofish)",
+                    hashcat: Some(Hashcat::Mode(29523)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (SHA-512 + AES)",
+                    hashcat: Some(Hashcat::Mode(29531)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (SHA-512 + Blowfish)",
+                    hashcat: Some(Hashcat::Mode(29534)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (SHA-512 + Serpent)",
+                    hashcat: Some(Hashcat::Mode(29532)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "LUKS v1 (SHA-512 + Twofish)",
+                    hashcat: Some(Hashcat::Mode(29533)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$luks\$1\$\d+\$[a-f0-9]+\$\d+\$[a-z0-9+/]+={0,2}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "LUKS v1 legacy (PBKDF2 + SHA1)",
+                    hashcat: Some(Hashcat::Mode(14600)),
+                    john: Some("luks"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$luks\$2\$argon2i\$sha256\$aes\$[a-z0-9-]{9,16}\$(?:128|256|512)\$m=\d{3,12},t=\d{1,3},p=\d{1,3}\$[a-f0-9]{64}\$(?:[a-f0-9]{1000}){128,512}\$[a-f0-9]{1024}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "LUKS v2 (argon2i + SHA-256 + AES)",
+                    hashcat: Some(Hashcat::Mode(34100)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$luks\$2\$argon2id\$sha256\$aes\$[a-z0-9-]{9,16}\$(?:128|256|512)\$m=\d{3,12},t=\d{1,3},p=\d{1,3}\$[a-f0-9]{64}\$(?:[a-f0-9]{1000}){128,512}\$[a-f0-9]{1024}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "LUKS v2 (argon2id + SHA-256 + AES)",
+                    hashcat: Some(Hashcat::Mode(34100)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$lpcli\$\d\$[a-z0-9_.+\-@]+\$\d{1,4}\$[a-f0-9]{32}\$[a-f0-9]{32}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "LastPass CLI",
+                    hashcat: None,
+                    john: Some("lpcli"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]{32}(?::.+)?$",
+            true,
+            vec![
+                HashInfo {
+                    name: "MD6-128",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "md5(md5(md5($pass).$salt1).$salt2)",
+                    hashcat: Some(Hashcat::Mode(31700)),
+                    john: Some("dynamic_16"),
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "md5(md5(md5($pass.$salt1)).$salt2)",
+                    hashcat: Some(Hashcat::Mode(21900)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:\d+:)?\$sntp-ms\$[a-f0-9]{32}\$[a-f0-9]{96}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "MS SNTP (TimeRoast)",
+                    hashcat: Some(Hashcat::Mode(31300)),
+                    john: Some("timeroast"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$metamaskMobile\$(?:rounds=\d+\$)?[a-z0-9+/=]{0,60}\$[a-f0-9]{32}\$[a-z0-9+/=]{44}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "MetaMask Mobile Wallet",
+                    hashcat: Some(Hashcat::Mode(31900)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$metamask\$[A-Za-z0-9+/=]{44}\$[A-Za-z0-9+/=]{24}\$[A-Za-z0-9+/=]{1,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "MetaMask Wallet",
+                    hashcat: Some(Hashcat::Mode(26600)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$MSONLINEACCOUNT\$0\$\d{1,5}\$[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Microsoft Online Account (PBKDF2-HMAC-SHA256 + AES256)",
+                    hashcat: Some(Hashcat::Mode(33700)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$mongodb\$(?:(?:0\$.+\$[a-f0-9]{32})|(?:1\$.+\$[a-f0-9]{16}\$[a-f0-9]{32}))$",
+            true,
+            vec![
+                HashInfo {
+                    name: "MongoDB (system / network)",
+                    hashcat: None,
+                    john: Some("mongodb"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$scram\$.+\$\d{1,5}\$(?:[a-z0-9+\/]{4})*(?:|(?:[a-z0-9+\/]{3}=)|(?:[a-z0-9+\/]{2}==)|(?:[a-z0-9+\/]{1}===))\$(?:[a-z0-9+\/]{4})*(?:|(?:[a-z0-9+\/]{3}=)|(?:[a-z0-9+\/]{2}==)|(?:[a-z0-9+\/]{1}===))$",
+            true,
+            vec![
+                HashInfo {
+                    name: "MongoDB SCRAM PBKDF2-SHA1",
+                    hashcat: None,
+                    john: Some("scram"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$mongodb\-scram\$\*[0-9]{1,}\*[A-Za-z0-9+/=]{8}\*[0-9]{1,}\*[A-Za-z0-9+/=]{24}\*[A-Za-z0-9+/=]{1,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "MongoDB ServerKey SCRAM-SHA-1",
+                    hashcat: Some(Hashcat::Mode(24100)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$mongodb\-scram\$\*[0-9]{1,}\*[A-Za-z0-9+/=]{8}\*[0-9]{1,}\*[A-Za-z0-9+/=]{40}\*[A-Za-z0-9+/=]{1,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "MongoDB ServerKey SCRAM-SHA-256",
+                    hashcat: Some(Hashcat::Mode(40053)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$mozilla\$\*(?:(?:3DES\*[a-f0-9]{40}\*[a-f0-9]{40}\*[a-f0-9]{32})|(?:\d\*\d{2}\*\d\*[a-f0-9]{40}\*\d{2}\*[a-f0-9]{22}\*\d{2}\*[a-f0-9]{32}\*\d{2}\*[a-f0-9]{40}))$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Mozilla key3.db",
+                    hashcat: Some(Hashcat::Mode(26000)),
+                    john: Some("mozilla"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$mozilla\$\*AES\*[a-f0-9]{40}\*[a-f0-9]{64}\*\d{1,6}\*[a-f0-9]{32}\*[a-f0-9]{32}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Mozilla key4.db",
+                    hashcat: Some(Hashcat::Mode(26100)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$multibit\$\d\*[a-f0-9]{16}\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "MultiBit Classic =< 0.5.18 .wallet",
+                    hashcat: None,
+                    john: Some("multibit"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$multibit\$\d\*\d{5}\*\d\*\d\*[a-f0-9]{16}\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "MultiBit Classic >= 0.5.19 .wallet",
+                    hashcat: Some(Hashcat::Mode(27700)),
+                    john: Some("multibit"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$multibit\$\d\*[a-f0-9]{32}\*[a-f0-9]{32}\*[a-f0-9]{32}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "MultiBit HD wallet >= 0.5.0",
+                    hashcat: None,
+                    john: Some("multibit"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-z0-9]{8}(?::[a-z0-9]{8})?$",
+            true,
+            vec![
+                HashInfo {
+                    name: "MurmurHash",
+                    hashcat: Some(Hashcat::Mode(25700)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "MurmurHash3",
+                    hashcat: Some(Hashcat::Mode(27800)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$sspr\$(?:0\$100000\$NONE\$[a-f0-9]{32}|1\$100000\$NONE\$[a-f0-9]{40})$",
+            true,
+            vec![
+                HashInfo {
+                    name: "NetIQ SSPR (MD5)",
+                    hashcat: Some(Hashcat::Mode(40057)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "NetIQ SSPR (SHA1)",
+                    hashcat: Some(Hashcat::Mode(40058)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$pbkdf2-hmac-sha1\$100000\$[a-f0-9]{64}\$[a-f0-9]{40}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "NetIQ SSPR (PBKDF2WithHmacSHA1)",
+                    hashcat: Some(Hashcat::Mode(40064)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$pbkdf2-sha256\$\d{1,6}\$[a-z0-9\/.=]+\$[a-z0-9\/.=]{43}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "NetIQ SSPR (PBKDF2WithHmacSHA256)",
+                    hashcat: Some(Hashcat::Mode(40065)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "Python passlib (PBKDF2-HMAC-SHA256)",
+                    hashcat: Some(Hashcat::Mode(40043)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$pbkdf2-hmac-sha512\$\d{1,6}\.[a-f0-9]+\.[a-f0-9]+$",
+            true,
+            vec![
+                HashInfo {
+                    name: "NetIQ SSPR (PBKDF2WithHmacSHA512)",
+                    hashcat: Some(Hashcat::Mode(40066)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$sspr\$2\$100000\$[a-z0-9./=]{32}\$[a-f0-9]{40}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "NetIQ SSPR (SHA-1 with Salt)",
+                    hashcat: Some(Hashcat::Mode(40059)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$sspr\$3\$100000\$[a-z0-9./=]{32}\$[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "NetIQ SSPR (SHA-256 with Salt)",
+                    hashcat: Some(Hashcat::Mode(40060)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$sspr\$4\$100000\$[a-z0-9./=]{32}\$[a-f0-9]{128}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "NetIQ SSPR (SHA-512 with Salt)",
+                    hashcat: Some(Hashcat::Mode(40062)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r#"^[^\/:*?"<>|]{0,60}::[^\/:*?"<>|]{0,45}:[a-f0-9]{0,48}:[a-f0-9]{48}:[a-f0-9]{16}$"#,
+            true,
+            vec![
+                HashInfo {
+                    name: "NetNTLMv1 / NetNTLMv1+ESS (NT)",
+                    hashcat: Some(Hashcat::Mode(27000)),
+                    john: Some("netntlm / netntlm-naive"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\{SSHA\}[a-z0-9\/+]{26,}(?:[=]{1,2})?$",
+            true,
+            vec![
+                HashInfo {
+                    name: "OPENLDAPS (openssha)",
+                    hashcat: None,
+                    john: Some("salted-sha1"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$odf\$\*0\*0\*\d{4,6}\*\d{2}\*[a-f0-9]{40}\*\d\*[a-f0-9]{16}\*\d{2}\*[a-f0-9]{32}\*\d\*[a-f0-9]{2048}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Open Document Format (ODF) 1.1 (SHA-1, Blowfish)",
+                    hashcat: Some(Hashcat::Mode(18600)),
+                    john: Some("odf"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$sxc\$\*0\*0\*\d{4,6}\*\d{2}\*[a-f0-9]{40}\*\d\*[a-f0-9]{16}\*\d{2}\*[a-f0-9]{32}\*\d{1,4}\*\d{1,4}\*[a-f0-9]+$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Open Document Format (ODF) 1.1 (SHA-1, Blowfish) (buggy StarOffice)",
+                    hashcat: None,
+                    john: Some("odf"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-z]{16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "OpenEdge Progress 4GL Encode",
+                    hashcat: Some(Hashcat::Mode(26200)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$sshng\$3\$\d{2}\$[a-f0-9]{32}\$\d{1,8}\$[a-f0-9]{64,65536}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "OpenSSH private key (EC + AES-128)",
+                    hashcat: Some(Hashcat::Mode(22931)),
+                    john: Some("ssh"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$sshng\$0\$\d\$[a-f0-9]{16}\$\d{1,8}\$[a-f0-9]{64,65536}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "OpenSSH private key (RSA/DSA + 3DES)",
+                    hashcat: Some(Hashcat::Mode(22911)),
+                    john: Some("ssh"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$sshng\$1\$\d{2}\$[a-f0-9]{32}\$\d{1,8}\$[a-f0-9]{64,65536}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "OpenSSH private key (RSA/DSA + AES-128)",
+                    hashcat: Some(Hashcat::Mode(22931)),
+                    john: Some("ssh"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$sshng\$5\$\d{2}\$[a-f0-9]{32}\$\d{1,8}\$[a-f0-9]{64,65536}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "OpenSSH private key (RSA/DSA + AES-256)",
+                    hashcat: Some(Hashcat::Mode(22951)),
+                    john: Some("ssh"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$sshng\$2\$\d{2}\$[a-f0-9]{32}\$\d{1,8}\$[a-f0-9]{64,65536}\$\d{1,8}\$\d{1,8}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "OpenSSH private key (RSA/DSA/EC + Bcrypt PBKDF + AES-256-CBC)",
+                    hashcat: Some(Hashcat::Mode(36800)),
+                    john: Some("ssh"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$sshng\$6\$\d{2}\$[a-f0-9]{32}\$\d{1,8}\$[a-f0-9]{64,65536}\$\d{1,8}\$\d{1,8}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "OpenSSH private key (RSA/DSA/EC + Bcrypt PBKDF + AES-256-CTR)",
+                    hashcat: Some(Hashcat::Mode(36800)),
+                    john: Some("ssh"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:.+:)?\$sshng\$6\$\d\$[a-f0-9]{16}\$\d{1,8}\$[a-f0-9]{64,65536}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "OpenSSH private key (RSA/DSA/EC + DES)",
+                    hashcat: Some(Hashcat::Mode(22921)),
+                    john: Some("ssh"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$openssl\$\d\$\d\$\d{1,2}\$[a-f0-9]{16}\$[a-f0-9]{32,64}\$(?:0\$\d{2,3}\$[a-f0-9]{32,512}|1)\$\d(?:\$[^\r\n]{1,255})?$",
+            true,
+            vec![
+                HashInfo {
+                    name: "OpenSSL enc (AES-CBC, EVP_BytesToKey)",
+                    hashcat: Some(Hashcat::Mode(2300)),
+                    john: Some("openssl-enc"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$pbkdf2-hmac-md4\$\d{1,6}\$[a-f0-9]+\$[a-f0-9]+$",
+            true,
+            vec![
+                HashInfo {
+                    name: "PBKDF2-HMAC-MD4",
+                    hashcat: None,
+                    john: Some("pbkdf2-hmac-md4"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^md5:[0-9]{1,}:[A-Za-z0-9+/=]{8}:[A-Za-z0-9+/=]{1,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "PBKDF2-HMAC-MD5",
+                    hashcat: Some(Hashcat::Mode(40031)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^sha1:[0-9]{1,}:[A-Za-z0-9+/=]{20}:[A-Za-z0-9+/=]{1,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "PBKDF2-HMAC-SHA1",
+                    hashcat: Some(Hashcat::Mode(40032)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^sha512:[0-9]{1,}:[A-Za-z0-9+/=]{16}:[A-Za-z0-9+/=]{1,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "PBKDF2-HMAC-SHA512",
+                    hashcat: Some(Hashcat::Mode(40034)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$pdf\$\d\*\d\*\d{2}\*[-0-9]{1,11}\*\d\*\d{2}\*[a-f0-9]{32,64}\*\d{2}\*[a-f0-9]{64}\*\d{2}\*[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "PDF 1.3 - 1.6 (Acrobat 4 - 8) w/ RC4-40",
+                    hashcat: Some(Hashcat::Mode(10510)),
+                    john: Some("pdf"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$pdf\$[24]\*[34]\*128\*[0-9\-]{1,6}\*1\*(16|32)\*[a-f0-9]{32,64}\*32\*[a-f0-9]{64}\*(8|16|32)\*[a-f0-9]{16,64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "PDF 1.4 - 1.6 (Acrobat 5 - 8) - edit password",
+                    hashcat: Some(Hashcat::Mode(25400)),
+                    john: Some("pdf"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$pfxng\$\d+\$\d+\$\d+\$\d+\$[a-f0-9]+\$[a-f0-9]+\$[a-f0-9]+$",
+            true,
+            vec![
+                HashInfo {
+                    name: "PFX (PKCS#12 PBE) (SHA1/SHA2)",
+                    hashcat: None,
+                    john: Some("pfx"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$PEM\$1\$\d\$[a-f0-9]{16}\$\d{1,8}\$[a-f0-9]{16,32}\$\d{1,8}\$[a-f0-9]{64,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "PKCS#8 Private Keys (PBKDF2-HMAC-SHA1 + 3DES/AES)",
+                    hashcat: Some(Hashcat::Mode(24410)),
+                    john: Some("pem"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$PEM\$2\$\d\$[a-f0-9]{16}\$\d{1,8}\$[a-f0-9]{16,32}\$\d{1,8}\$[a-f0-9]{64,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "PKCS#8 Private Keys (PBKDF2-HMAC-SHA256 + 3DES/AES)",
+                    hashcat: Some(Hashcat::Mode(24420)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[^=]{1,128}=[a-z0-9+/_-]{1368}--[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Perl Mojolicious session cookie (HMAC-SHA256, >= v9.19)",
+                    hashcat: Some(Hashcat::Mode(16501)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^SCRAM\-SHA\-[0-9]{1,}\$[0-9]{1,}:[A-Za-z0-9+/=]{24}\$[A-Za-z0-9+/=]{44}:[A-Za-z0-9+/=]{1,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "PostgreSQL SCRAM-SHA-256",
+                    hashcat: Some(Hashcat::Mode(40055)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^pbkdf2:md5:\d+\$.{0,256}\$[a-f0-9]{32}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Python Werkzeug PBKDF2-HMAC-MD5 (key = $salt)",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^pbkdf2:sha1:\d+\$.{0,256}\$[a-f0-9]{40}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Python Werkzeug PBKDF2-HMAC-SHA1 (key = $salt)",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^pbkdf2:sha224:\d+\$.{0,256}\$[a-f0-9]{56}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Python Werkzeug PBKDF2-HMAC-SHA224 (key = $salt)",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^pbkdf2:sha256:\d+\$.{0,256}\$[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Python Werkzeug PBKDF2-HMAC-SHA256 (key = $salt)",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^pbkdf2:sha384:\d+\$.{0,256}\$[a-f0-9]{96}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Python Werkzeug PBKDF2-HMAC-SHA384 (key = $salt)",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^pbkdf2:sha512:\d+\$.{0,256}\$[a-f0-9]{128}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Python Werkzeug PBKDF2-HMAC-SHA512 (key = $salt)",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^sha224\$.{0,256}\$[a-f0-9]{56}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Python Werkzeug SHA224 (HMAC-SHA224 (key = $salt))",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^sha384\$.{0,256}\$[a-f0-9]{96}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Python Werkzeug SHA384 (HMAC-SHA384 (key = $salt))",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^scrypt:\d+:\d+:\d+\$.{0,256}\$[a-f0-9]{128}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Python Werkzeug scrypt (scrypt (key = $salt))",
+                    hashcat: None,
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$pbkdf2\$\d{1,6}\$[a-z0-9\/.=]+\$[a-z0-9\/.=]{27}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Python passlib (PBKDF2-HMAC-SHA1)",
+                    hashcat: Some(Hashcat::Mode(40044)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$pbkdf2-sha512\$\d+\$[a-z0-9\/.=]+\$[a-z0-9\/.=]{86}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Python passlib (PBKDF2-HMAC-SHA512)",
+                    hashcat: Some(Hashcat::Mode(40042)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^@S(?:,\d+)?@[a-z0-9+/=]{64,100}@[a-z0-9+/=]{16,60}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "QNX 7 /etc/shadow (SHA512)",
+                    hashcat: Some(Hashcat::Mode(40041)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$racf-kdfaes\$\*[^*]{0,8}\*[a-f0-9]{32}\*[a-f0-9]{32}\*[a-f0-9]{32}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "RACF KDFAES",
+                    hashcat: Some(Hashcat::Mode(14200)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$rc4\$104\$\d{1,3}\$[a-f0-9]{2,128}\$\d+\$[a-f0-9]{2,16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "RC4 104-bit DropN",
+                    hashcat: Some(Hashcat::Mode(33502)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$rc4\$40\$\d{1,3}\$[a-f0-9]{2,128}\$\d+\$[a-f0-9]{2,16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "RC4 40-bit DropN",
+                    hashcat: Some(Hashcat::Mode(33500)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$rc4\$72\$\d{1,3}\$[a-f0-9]{2,128}\$\d+\$[a-f0-9]{2,16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "RC4 72-bit DropN",
+                    hashcat: Some(Hashcat::Mode(33501)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]{64}:[a-z0-9+/=]*$",
+            true,
+            vec![
+                HashInfo {
+                    name: "RSA Security Analytics / NetWitness (sha256)",
+                    hashcat: Some(Hashcat::Mode(20712)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$radmin3\$[^*]{0,511}\*[a-f0-9]{64}\*[a-f0-9]{512}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Radmin3",
+                    hashcat: Some(Hashcat::Mode(29200)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\{PBKDF2_SHA256\}[a-z0-9/+]+$",
+            true,
+            vec![
+                HashInfo {
+                    name: "RedHat 389-DS LDAP (PBKDF2-HMAC-SHA256)",
+                    hashcat: Some(Hashcat::Mode(40025)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]{40}(:[^:]+)?$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Ruby on Rails Restful Auth (one round, no sitekey)",
+                    hashcat: Some(Hashcat::Mode(27200)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "net-sha1",
+                    hashcat: None,
+                    john: Some("dynamic_40"),
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "sha1(lowercase($username).$pass)",
+                    hashcat: None,
+                    john: Some("dynamic_37"),
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "sha1(uppercase($username).:.$pass)",
+                    hashcat: None,
+                    john: Some("dynamic_35"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^.{1,40}\$[a-f0-9]{16}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SAP CODVN B (BCODE) from RFC_READ_TABLE",
+                    hashcat: Some(Hashcat::Mode(7701)),
+                    john: Some("sapb"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^.{1,40}\$[a-f0-9]{40}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SAP CODVN F/G (PASSCODE) from RFC_READ_TABLE",
+                    hashcat: Some(Hashcat::Mode(7801)),
+                    john: Some("sapg"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\{x-isSHA256,\s\d{1,6}\}[a-z0-9\/+=]+$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SAP CODVN H (PWDSALTEDHASH) iSSHA-256",
+                    hashcat: Some(Hashcat::Mode(40081)),
+                    john: Some("saph"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\{x-isSHA384,\s\d{1,6}\}[a-z0-9\/+=]+$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SAP CODVN H (PWDSALTEDHASH) iSSHA-384",
+                    hashcat: Some(Hashcat::Mode(40082)),
+                    john: Some("saph"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\{x-isSHA512,\s\d{1,6}\}[a-z0-9\/+=]+$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SAP CODVN H (PWDSALTEDHASH) iSSHA-512",
+                    hashcat: Some(Hashcat::Mode(40078)),
+                    john: Some("saph"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$sip\$\*[^*]{0,512}\*[^*]{0,512}\*[^*]{0,116}\*[^*]{0,116}\*[^*]{0,246}\*[^*]{0,245}\*[^*]{0,246}\*[^*]{0,245}\*[^*]{1,1024}\*[^*]{0,1024}\*[^*]{0,1024}\*[^*]{0,1024}\*[^*]{3}\*[a-f0-9]{32}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SIP digest authentication (MD5)",
+                    hashcat: Some(Hashcat::Mode(11400)),
+                    john: Some("sip"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$SNMPv3\$1\$\d{1,8}\$[a-f0-9]{2,}\$[a-f0-9]{26,}\$[a-f0-9]{2,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SNMPv3 HMAC-MD5-96",
+                    hashcat: Some(Hashcat::Mode(25100)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$SNMPv3\$0\$\d{1,8}\$[a-f0-9]{2,}\$[a-f0-9]{26,}\$[a-f0-9]{2,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SNMPv3 HMAC-MD5-96/HMAC-SHA1-96",
+                    hashcat: Some(Hashcat::Mode(25000)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$SNMPv3\$2\$\d{1,8}\$[a-f0-9]{2,}\$[a-f0-9]{26,}\$[a-f0-9]{2,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SNMPv3 HMAC-SHA1-96",
+                    hashcat: Some(Hashcat::Mode(25200)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$SNMPv3\$3\$\d{1,8}\$[a-f0-9]{2,}\$[a-f0-9]{26,}\$[a-f0-9]{2,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SNMPv3 HMAC-SHA224-128",
+                    hashcat: Some(Hashcat::Mode(26700)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$SNMPv3\$4\$\d{1,8}\$[a-f0-9]{2,}\$[a-f0-9]{26,}\$[a-f0-9]{2,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SNMPv3 HMAC-SHA256-192",
+                    hashcat: Some(Hashcat::Mode(26800)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$SNMPv3\$5\$\d{1,8}\$[a-f0-9]{2,}\$[a-f0-9]{26,}\$[a-f0-9]{2,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SNMPv3 HMAC-SHA384-256",
+                    hashcat: Some(Hashcat::Mode(26900)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$SNMPv3\$6\$\d{1,8}\$[a-f0-9]{2,}\$[a-f0-9]{26,}\$[a-f0-9]{2,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SNMPv3 HMAC-SHA512-384",
+                    hashcat: Some(Hashcat::Mode(27300)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^SQLCIPHER\*\d\*\d{1,6}\*[a-f0-9]{32}\*[a-f0-9]{32}\*[a-f0-9]{32}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SQLCipher",
+                    hashcat: Some(Hashcat::Mode(24610)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\{ssha256\}[a-z0-9\/+]{43,}(?:[=]{1,2})?$",
+            true,
+            vec![
+                HashInfo {
+                    name: "SSHA-256 (Base64)",
+                    hashcat: Some(Hashcat::Mode(1411)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$ScryptKDF\.pm\$\d{1,5}\*\d\*\d\*[a-z0-9:\/+=]+\*[a-z0-9:\/+=]+$",
+            true,
+            vec![
+                HashInfo {
+                    name: "ScryptKDF",
+                    hashcat: None,
+                    john: Some("scrypt"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r#"^S:"Config Passphrase"=02:[a-f0-9]{96,224}$"#,
+            true,
+            vec![
+                HashInfo {
+                    name: "SecureCRT MasterPassphrase v2",
+                    hashcat: Some(Hashcat::Mode(31400)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]{32}:[a-f0-9]{1,64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Simpla CMS - md5($salt.$pass.md5($pass))",
+                    hashcat: Some(Hashcat::Mode(40051)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$stellar\$[a-z0-9+/=]{24}\$[a-z0-9+/=]{16}\$[a-z0-9+/=]{96}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Stargazer Stellar Wallet XLM",
+                    hashcat: Some(Hashcat::Mode(25500)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]{10}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Stuffit5",
+                    hashcat: Some(Hashcat::Mode(24700)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$teamspeak\$[0-9]{1,}\$[A-Za-z0-9+/=]{28}\$[A-Za-z0-9+/=]{1,}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Teamspeak 3 (channel hash)",
+                    hashcat: Some(Hashcat::Mode(28300)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[A-Za-z0-9+/=]{172}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Terra Station Wallet (AES256-CBC(PBKDF2($pass)))",
+                    hashcat: Some(Hashcat::Mode(29600)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$truecrypt\$[a-f0-9]{128}\$[a-f0-9]{896}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 1024 bit",
+                    hashcat: Some(Hashcat::Mode(29312)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 1024 bit + boot-mode",
+                    hashcat: Some(Hashcat::Mode(29342)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 1536 bit",
+                    hashcat: Some(Hashcat::Mode(29313)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 1536 bit + boot-mode",
+                    hashcat: Some(Hashcat::Mode(29343)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 512 bit",
+                    hashcat: Some(Hashcat::Mode(29311)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 512 bit + boot-mode",
+                    hashcat: Some(Hashcat::Mode(29341)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt SHA512 + XTS 1024 bit",
+                    hashcat: Some(Hashcat::Mode(29322)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt SHA512 + XTS 1536 bit",
+                    hashcat: Some(Hashcat::Mode(29323)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt SHA512 + XTS 512 bit",
+                    hashcat: Some(Hashcat::Mode(29321)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt Whirlpool + XTS 1024 bit",
+                    hashcat: Some(Hashcat::Mode(29332)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt Whirlpool + XTS 1536 bit",
+                    hashcat: Some(Hashcat::Mode(29333)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt Whirlpool + XTS 512 bit",
+                    hashcat: Some(Hashcat::Mode(29331)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]{1024}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 1024 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(6212)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 1024 bit + boot-mode (legacy)",
+                    hashcat: Some(Hashcat::Mode(6242)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 1536 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(6213)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 1536 bit + boot-mode (legacy)",
+                    hashcat: Some(Hashcat::Mode(6243)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 512 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(6211)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 512 bit + boot-mode (legacy)",
+                    hashcat: Some(Hashcat::Mode(6241)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt SHA512 + XTS 1024 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(6222)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt SHA512 + XTS 1536 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(6223)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt SHA512 + XTS 512 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(6221)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt Whirlpool + XTS 1024 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(6232)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt Whirlpool + XTS 1536 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(6233)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "TrueCrypt Whirlpool + XTS 512 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(6231)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt RIPEMD160 + XTS 1024 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13712)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt RIPEMD160 + XTS 1024 bit + boot-mode (legacy)",
+                    hashcat: Some(Hashcat::Mode(13742)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt RIPEMD160 + XTS 1536 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13713)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt RIPEMD160 + XTS 1536 bit + boot-mode (legacy)",
+                    hashcat: Some(Hashcat::Mode(13743)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt RIPEMD160 + XTS 512 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13711)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt RIPEMD160 + XTS 512 bit + boot-mode (legacy)",
+                    hashcat: Some(Hashcat::Mode(13741)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA256 + XTS 1024 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13752)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA256 + XTS 1024 bit + boot-mode (legacy)",
+                    hashcat: Some(Hashcat::Mode(13762)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA256 + XTS 1536 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13753)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA256 + XTS 1536 bit + boot-mode (legacy)",
+                    hashcat: Some(Hashcat::Mode(13763)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA256 + XTS 512 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13751)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA256 + XTS 512 bit + boot-mode (legacy)",
+                    hashcat: Some(Hashcat::Mode(13761)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA512 + XTS 1024 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13722)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA512 + XTS 1536 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13723)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt SHA512 + XTS 512 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13721)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Streebog-512 + XTS 1024 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13772)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Streebog-512 + XTS 1024 bit + boot-mode (legacy)",
+                    hashcat: Some(Hashcat::Mode(13782)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Streebog-512 + XTS 1536 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13773)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Streebog-512 + XTS 1536 bit + boot-mode (legacy)",
+                    hashcat: Some(Hashcat::Mode(13783)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Streebog-512 + XTS 512 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13771)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Streebog-512 + XTS 512 bit + boot-mode (legacy)",
+                    hashcat: Some(Hashcat::Mode(13781)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Whirlpool + XTS 1024 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13732)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Whirlpool + XTS 1536 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13733)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "VeraCrypt Whirlpool + XTS 512 bit (legacy)",
+                    hashcat: Some(Hashcat::Mode(13731)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^truecrypt_RIPEMD_160\$[a-f0-9]{1024}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 256 bit",
+                    hashcat: None,
+                    john: Some("tc_ripemd160"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^truecrypt_RIPEMD_160_BOOT\$[a-f0-9]{1024}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "TrueCrypt RIPEMD160 + XTS 256 bit + boot-mode",
+                    hashcat: None,
+                    john: Some("tc_ripemd160boot"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^truecrypt_SHA_512\$[a-f0-9]{1024}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "TrueCrypt SHA512 + XTS 256 bit",
+                    hashcat: None,
+                    john: Some("tc_sha512"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^truecrypt_WHIRLPOOL\$[a-f0-9]{1024}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "TrueCrypt Whirlpool + XTS 256 bit",
+                    hashcat: None,
+                    john: Some("tc_sha512"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$vmx\$0\$\d{1,9}\$[a-f0-9]{32}\$[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "VMware VMX (PBKDF2-HMAC-SHA1 + AES-256-CBC)",
+                    hashcat: Some(Hashcat::Mode(27400)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$vbk\$\*[a-f0-9]{128}\*\d{1,10}\*[a-f0-9]{32}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Veeam VBK",
+                    hashcat: Some(Hashcat::Mode(31200)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$vbox\$0\$\d{1,9}\$[a-f0-9]{64}\$\d{1,2}\$[a-f0-9]{64}\$\d{1,9}\$[a-f0-9]{64}\$[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "VirtualBox (PBKDF2-HMAC-SHA256 & AES-128-XTS)",
+                    hashcat: Some(Hashcat::Mode(27500)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$vbox\$0\$\d{1,9}\$[a-f0-9]{64}\$\d{1,2}\$[a-f0-9]{128}\$\d{1,9}\$[a-f0-9]{64}\$[a-f0-9]{64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "VirtualBox (PBKDF2-HMAC-SHA256 & AES-256-XTS)",
+                    hashcat: Some(Hashcat::Mode(27600)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]+$",
+            true,
+            vec![
+                HashInfo {
+                    name: "WPA-EAPOL-PBKDF2",
+                    hashcat: Some(Hashcat::Mode(2500)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "WPA-EAPOL-PMK",
+                    hashcat: Some(Hashcat::Mode(2501)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(?:[a-f0-9]{32}\*[a-f0-9]{12}\*[a-f0-9]{12}\*[a-f0-9]{0,64})|(?:WPA\*[a-f0-9]{2}\*[a-f0-9]{32}\*[a-f0-9]{12}\*[a-f0-9]{12}\*[a-f0-9]{0,64}\*[a-f0-9]{0,64}\*[a-f0-9]{0,512}\*[a-f0-9]{0,2})$",
+            true,
+            vec![
+                HashInfo {
+                    name: "WPA-PMK-PMKID+EAPOL",
+                    hashcat: Some(Hashcat::Mode(22001)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]{32}[*:][a-f0-9]{12}[*:][a-f0-9]{12}[*:][a-f0-9]{0,64}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "WPA-PMKID-PBKDF2",
+                    hashcat: Some(Hashcat::Mode(16800)),
+                    john: Some("wpapsk-pmk"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]{32}[*:][a-f0-9]{12}[*:][a-f0-9]{12}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "WPA-PMKID-PMK",
+                    hashcat: Some(Hashcat::Mode(16801)),
+                    john: Some("wpapsk-pmk"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^pbkdf2\(\d{1,8},20,sha512\)\$.{0,256}\$[a-f0-9]{40}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Web2py (PBKDF2-HMAC-SHA512)",
+                    hashcat: Some(Hashcat::Mode(40050)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$WINHELLO\$\*SHA512\*10000\*[a-f0-9]{8}\*[a-f0-9]{128}\*[a-f0-9]{128}\*[a-f0-9]{64}\*[a-f0-9]{1384}\*[a-f0-9]{34}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Windows Hello PIN/Password",
+                    hashcat: Some(Hashcat::Mode(28100)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$wp\$2[abxy]\$\d{2}\$[a-z0-9\/.=]{53}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "Wordpress bcrypt(hmac-sha384($pass))",
+                    hashcat: Some(Hashcat::Mode(35500)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$xmpp-scram\$\d\$\d{1,8}\$\d{1,8}\$[a-f0-9]{0,512}\$[a-f0-9]{40}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "XMPP SCRAM PBKDF2-SHA1",
+                    hashcat: Some(Hashcat::Mode(40052)),
+                    john: Some("xmpp-scram"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$bfe\$\d\$\d\$[a-f0-9]{32}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "bcrypt file encryption (.bfe)",
+                    hashcat: Some(Hashcat::Mode(44800)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$bcrypt-sha256\$v=2,t=2b,r=\d{1,2}\$[a-z0-9/.]{22}\$[a-z0-9/.]{31}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "bcrypt(HMAC-SHA256($pass)) / bcryptsha256 v2",
+                    hashcat: Some(Hashcat::Mode(30601)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^(\$2[abxy]|\$2)\$\d{2}\$[a-z0-9\/.=]{53}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "bcrypt(md5($pass)) / bcryptmd5",
+                    hashcat: Some(Hashcat::Mode(25600)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "bcrypt(sha1($pass)) / bcryptsha1",
+                    hashcat: Some(Hashcat::Mode(25800)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+                HashInfo {
+                    name: "bcrypt(sha512($pass)) / bcryptsha512",
+                    hashcat: Some(Hashcat::Mode(28400)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$gocryptfs\$\d\*\d\*\d{1,7}\*\d{1,3}\*\d{1,3}\*[a-f0-9]{64}\*[a-f0-9]{120,128}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "gocryptfs",
+                    hashcat: Some(Hashcat::Mode(37200)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$gy\$[.\/a-z0-9]+\$[.\/a-z0-9]{0,86}\$[.\/a-z0-9]{43}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "gost-yescrypt",
+                    hashcat: Some(Hashcat::Mode(36200)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$gost12512hash\$(?:rounds=\d+\$)?[a-z0-9\/.=]{0,16}\$[a-z0-9\/.=]{86}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "gost12512crypt [$gost12512hash$] (Unix)",
+                    hashcat: Some(Hashcat::Mode(35600)),
+                    john: Some("streebog512crypt"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$uido\$[a-f0-9]{32}\$[a-f0-9]{40}\$\d{1,7}\$[a-f0-9]{80}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "iPhone passcode (UID key + System Keybag)",
+                    hashcat: Some(Hashcat::Mode(26500)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$ml\$\d{1,6}\$[a-f0-9]{64}\$[a-f0-9]{128,256}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "macOS v10.8+ (PBKDF2-HMAC-SHA512)",
+                    hashcat: Some(Hashcat::Mode(40018)),
+                    john: Some("pbkdf2-hmac-sha512"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^(?:P![a-z0-9_-]{118}|P![a-z0-9_-]{139})$",
+            true,
+            vec![
+                HashInfo {
+                    name: "mega.nz password-protected link (PBKDF2-HMAC-SHA512)",
+                    hashcat: Some(Hashcat::Mode(33400)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$monero\$(0)\*[a-f0-9]{32,4096}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "monero Wallet",
+                    hashcat: None,
+                    john: Some("monero"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$7\$[.\/\\a-z0-9]{11,97}\$[.\/a-z0-9]{43}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "scrypt Crypt",
+                    hashcat: Some(Hashcat::Mode(36300)),
+                    john: Some("scrypt"),
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            "^[a-f0-9]{40}:[a-f0-9]+:[a-f0-9]+$",
+            true,
+            vec![
+                HashInfo {
+                    name: "sha1($salt.sha1(utf16le($username).':'.utf16le($pass)))",
+                    hashcat: Some(Hashcat::Mode(29000)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
+        p(
+            r"^\$sm3\$.{0,20}\$[a-z0-9/.]{43}$",
+            true,
+            vec![
+                HashInfo {
+                    name: "sm3crypt, SM3 (Unix)",
+                    hashcat: Some(Hashcat::Mode(35100)),
+                    john: None,
+                    extended: false,
+                    description: None,
+                },
+            ],
+        ),
 
     ]
 });
@@ -11861,11 +15417,12 @@ mod tests {
     #[test]
     fn same_size_as_python() {
         // 213 prototypes and 388 hash types of name_that_hash/hashes.py, plus the 324
-        // prototypes and 831 hash types of hashcat and John the Ripper that it lacked
-        assert_eq!(PROTOTYPES.len(), 537);
+        // prototypes and 831 hash types of hashcat and John the Ripper that it lacked, plus
+        // the 203 prototypes and 334 hash types of the other identifier that it lacked
+        assert_eq!(PROTOTYPES.len(), 740);
         assert_eq!(
             PROTOTYPES.iter().map(|p| p.modes.len()).sum::<usize>(),
-            1219
+            1553
         );
         assert_eq!(PROTOTYPES.iter().filter(|p| !p.ignore_case).count(), 4);
     }
@@ -11881,8 +15438,28 @@ mod tests {
         );
         // re.match anchors only at the start; findall (--extreme) searches anywhere
         let x = format!("x{md5}");
-        assert_eq!(names(&x, false), ["BigCrypt"]);
-        assert_eq!(names(&x, true), ["Haval-128", "RIPEMD-128", "BigCrypt"]);
+        assert_eq!(
+            names(&x, false),
+            [
+                "BigCrypt",
+                "Bitcoin WIF private key (P2PKH), compressed",
+                "Bitcoin WIF private key (P2PKH), uncompressed",
+                "Bitcoin raw private key (P2PKH), compressed",
+                "Bitcoin raw private key (P2PKH), uncompressed",
+            ]
+        );
+        assert_eq!(
+            names(&x, true),
+            [
+                "Haval-128",
+                "RIPEMD-128",
+                "BigCrypt",
+                "Bitcoin WIF private key (P2PKH), compressed",
+                "Bitcoin WIF private key (P2PKH), uncompressed",
+                "Bitcoin raw private key (P2PKH), compressed",
+                "Bitcoin raw private key (P2PKH), uncompressed",
+            ]
+        );
         // literal braces, escaped for `regex`
         assert_eq!(
             names("{SHA}W6ph5Mm5Pz8GgiULbPgzG37mj9g=", false),

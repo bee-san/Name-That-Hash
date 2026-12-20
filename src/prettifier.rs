@@ -136,8 +136,8 @@ mod tests {
     fn empty_json() {
         assert_eq!(greppable_output(&[], false), "{}");
         let nth = NameThatHash::default();
-        let objs = [HashType::new("abc", &nth, false)];
-        assert_eq!(greppable_output(&objs, false), "{\n  \"abc\": []\n}");
+        let objs = [HashType::new("not a hash", &nth, false)];
+        assert_eq!(greppable_output(&objs, false), "{\n  \"not a hash\": []\n}");
     }
 
     #[test]
