@@ -179,6 +179,7 @@ dependencies = [
  "indexmap",
  "log",
  "regex",
+ "regex-syntax",
  "wasm-bindgen",
 ]
 
