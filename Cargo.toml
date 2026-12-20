@@ -27,7 +27,7 @@ documentation = "https://docs.rs/name-that-hash"
 readme = "README.md"
 keywords = ["hash", "identify", "hashcat", "john", "ctf"]
 categories = ["command-line-utilities", "cryptography"]
-include = ["/src", "/LICENSE", "/README.md"]
+include = ["/src", "/LICENSE", "/NOTICE", "/README.md"]
 
 [lib]
 name = "name_that_hash"

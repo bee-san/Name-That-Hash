@@ -1,0 +1,4 @@
+# hashcat v8.1.0 (b09d6f32499d820a69fbf52c762e3f941dc19d2b)
+# mode	name	reason
+4000	Hash Recipe, see --hash-recipe	computed from --hash-recipe
+14600	LUKS v1 (legacy)	ST_HASH is NULL (file-based)

@@ -751,3 +751,11 @@ Full commit links, Name-That-Hash:
   https://github.com/bee-san/Name-That-Hash/commit/6f9909ec604f5defe88ded96e47497b12de5d2ef
 
 This notice does not change the terms of this License for anyone else.
+
+--------------------------------------------------------------------------
+
+THIRD-PARTY DATA
+
+tests/fixtures/hashcat_st_hashes.tsv and tests/fixtures/hashcat_identify.tsv
+hold self-test hashes and `hashcat --identify` output from hashcat v8.1.0,
+Copyright (c) 2015-2026 Jens Steube, MIT License. See NOTICE.
