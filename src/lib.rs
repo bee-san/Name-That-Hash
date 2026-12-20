@@ -11,6 +11,8 @@ pub mod hash_type_obj;
 pub mod hashes;
 pub mod prettifier;
 pub mod runner;
+#[cfg(feature = "wasm")]
+pub mod wasm;
 
 pub use runner::{api_return_hashes_as_dict, api_return_hashes_as_json, Args};
 

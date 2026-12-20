@@ -7,6 +7,12 @@ identification and the `nth` and `name-that-hash` commands, with the same option
 behaviour as 1.11.0. The Python package is a layer over the crate with 1.x's API, and no
 dependencies. docs/releasing.md says how Name-That-Hash is released.
 
+### In the browser
+
+- The feature `wasm` builds the crate for WebAssembly (`identify` and `version`), and
+  web/index.html runs it in the browser, on GitHub Pages:
+  https://bee-san.github.io/Name-That-Hash/ (workflow pages.yml).
+
 ### The Rust crate
 
 - The crate `name-that-hash` holds the hash database of `name_that_hash/hashes.py` (213
