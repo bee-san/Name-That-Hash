@@ -692,4 +692,62 @@ terminated.
 No license to bee-san's contributions to Name-That-Hash, under these or
 any other terms, will be granted to Alexandre ZANNI or to haiti.
 
+EVIDENCE OF COPYING
+
+haiti was first published on 16 October 2019. Name-That-Hash was first
+published on 13 January 2021. Between April and June 2021, haiti added
+19 regular expressions to data/prototypes.json that already existed in
+Name-That-Hash, identical apart from added ^ and $ anchors, and that do
+not appear in hashID (haiti's original source). None of the haiti commits below
+mention Name-That-Hash, and haiti's docs/legal.md does not credit it.
+
+haiti commit                       Regexes              First in Name-That-Hash
+---------------------------------  -------------------  -----------------------
+15cd5b9  2021-04-26                Kerberos: krb5pa 17  bad8ca4  2021-03-16
+                                   and 18, krb5asrep    e291843  2021-03-19
+                                   23, krb5tgs 17, 18   8178003  2021-03-11
+                                   and 23
+d974afd  2021-04-26                Bitcoin, Ethereum    018cffe  2021-03-19
+d974afd  2021-04-26                iTunes backup,       a1248b8  2021-04-09
+                                   WinZip, Android
+                                   Backup
+0e78b18  2021-06-09                $BLAKE2$, Office     bd8d360  2021-04-27
+                                   2016                 3b99a8f  2021-04-29
+a20aa14  2021-06-09                PDF 1.7              001d0ff  2021-05-19
+dae4a96  2021-06-10                SecureZIP AES-128,   001d0ff  2021-05-19
+                                   AES-192, AES-256
+771d2e5  2021-06-21                CRC32                6f9909e  2021-06-13
+6041c02  2021-06-21                Hashcat mode 3100    6f9909e  2021-06-13
+
+Signs of copying rather than independent work:
+
+  - Arbitrary length limits are identical: [a-f0-9]{0,16384} (WinZip),
+    {250,350} (Bitcoin) and {64,40960} (Kerberos).
+  - Name-That-Hash's PDF regex contains a bug: the malformed character
+    class [5|6], which also matches a literal "|". haiti's PDF regex
+    contains the same bug.
+  - In haiti commit d974afd, the Ethereum entry has its "john" and
+    "name" values swapped ("john": "Ethereum Wallet",
+    "name": "ethereum-opencl").
+
+Full commit links, haiti:
+  https://github.com/noraj/haiti/commit/15cd5b9b248e91e5217cab066a34057611ddcbec
+  https://github.com/noraj/haiti/commit/d974afd45880fb2160dc1e7dfcc311b9fe167545
+  https://github.com/noraj/haiti/commit/0e78b1874678a316ca6055c6e196d4c6403e77b5
+  https://github.com/noraj/haiti/commit/a20aa147804ceca3515c3f61f4efcc742a374ad1
+  https://github.com/noraj/haiti/commit/dae4a963957002d05ac5cac7bf7331f0eecab89c
+  https://github.com/noraj/haiti/commit/771d2e50d0ba8262a307c9673c76f052afdc007a
+  https://github.com/noraj/haiti/commit/6041c02cf56ed2034142918fa2bf5e56dc655d26
+
+Full commit links, Name-That-Hash:
+  https://github.com/bee-san/Name-That-Hash/commit/81780037df2f9cce1fa0d4f9837be69c9dd3b1cb
+  https://github.com/bee-san/Name-That-Hash/commit/bad8ca4c7698d60379a8a142c5722d16f14e1a60
+  https://github.com/bee-san/Name-That-Hash/commit/e291843d3d7f441281abeb0d787e3d1d3723d498
+  https://github.com/bee-san/Name-That-Hash/commit/018cffe63224f845cce928463367e2ba21764cd4
+  https://github.com/bee-san/Name-That-Hash/commit/a1248b88adc901589cf4247ee0042b850be14a90
+  https://github.com/bee-san/Name-That-Hash/commit/bd8d360fa050f556504174adada2fcfe7df6254a
+  https://github.com/bee-san/Name-That-Hash/commit/3b99a8fc34494730979daa6aa530aa75b043a436
+  https://github.com/bee-san/Name-That-Hash/commit/001d0fffee2bd9449191ddb1737a963c7f1378d5
+  https://github.com/bee-san/Name-That-Hash/commit/6f9909ec604f5defe88ded96e47497b12de5d2ef
+
 This notice does not change the terms of this License for anyone else.
