@@ -127,3 +127,6 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# The Rust extension module, which pip install -e . builds (Windows)
+*.pyd
