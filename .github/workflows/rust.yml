@@ -90,5 +90,5 @@ jobs:
       - run: "python -m pip install --only-binary :all: pytest==${{ matrix.pytest }}"
       # Editable: pytest imports name_that_hash from the checkout, which comes first on
       # sys.path, and maturin puts the extension into name_that_hash/
-      - run: "python -m pip install --only-binary :all: -e ."
+      - run: "python -m pip install --only-binary :all: -e ."  # NOSONAR: the local package, not a dependency
       - run: pytest
