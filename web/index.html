@@ -1,0 +1,118 @@
+<!doctype html>
+<!--
+  Name That Hash in the browser, on the WebAssembly build of the name-that-hash crate.
+  Build it with:
+
+    cargo rustc --lib --release --target wasm32-unknown-unknown --features wasm \
+        --crate-type cdylib
+    wasm-bindgen --target web --out-dir web/pkg \
+        target/wasm32-unknown-unknown/release/name_that_hash.wasm
+
+  and serve this directory (python -m http.server -d web). Everything runs in the browser.
+  With ?selftest in the URL, the page names the hashes below and writes "SELFTEST OK" or
+  "SELFTEST FAILED" into #status.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Name That Hash</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+  textarea { width: 100%; height: 6rem; font: 14px monospace; }
+  h2 { font-family: monospace; word-break: break-all; font-size: 1rem; margin-top: 1.5rem; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #ccc; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  .least td { color: #666; }
+</style>
+</head>
+<body>
+<h1>Name That Hash</h1>
+<p>Don't know what type of hash it is? Paste it (one hash per line) and Name That Hash names it,
+with its <a href="https://hashcat.net/">Hashcat</a> mode and
+<a href="https://www.openwall.com/john/">John the Ripper</a> format.</p>
+<label for="text">Hashes</label>
+<textarea id="text" spellcheck="false">5f4dcc3b5aa765d61d8327deb882cf99</textarea>
+<p>
+  <label><input type="checkbox" id="extreme"> Find hashes inside longer text (--extreme)</label>
+  <label><input type="checkbox" id="base64"> Decode Base64 first (--base64)</label>
+  <label><input type="checkbox" id="popular"> Popular hashes only</label>
+</p>
+<p id="status">Loading…</p>
+<div id="results"></div>
+<footer>
+  <p><a href="https://github.com/bee-san/Name-That-Hash">Name That Hash</a> is under the
+  GPL-3.0 licence. Nothing you paste leaves your browser.</p>
+</footer>
+<script type="module">
+import init, { identify, version } from "./pkg/name_that_hash.js";
+
+// Hashes and the name `nth` gives first
+const SELFTEST = [
+  ["5f4dcc3b5aa765d61d8327deb882cf99", [false, false], "MD5"],
+  ["da39a3ee5e6b4b0d3255bfef95601890afd80709", [false, false], "SHA-1"],
+  ["$2y$12$Dwt1BZj6pcyc3Dy1FWZ5ieeUznr71EeNkJkUlypTsgbX1H68wsRom", [false, false], "bcrypt"],
+  ["NWY0ZGNjM2I1YWE3NjVkNjFkODMyN2RlYjg4MmNmOTk=", [false, true], "MD5"],
+  ["abc", [false, false], null],
+];
+
+const first = (json) => Object.values(JSON.parse(json))[0]?.[0]?.name ?? null;
+
+function cell(row, text) {
+  row.insertCell().textContent = text ?? "";
+}
+
+function show() {
+  const text = document.getElementById("text").value;
+  const result = JSON.parse(identify(text,
+    document.getElementById("extreme").checked,
+    document.getElementById("base64").checked,
+    document.getElementById("popular").checked));
+  const out = document.getElementById("results");
+  out.replaceChildren();
+  const hashes = Object.entries(result);
+  document.getElementById("status").textContent =
+    hashes.length ? `name-that-hash ${version()}` : "Paste a hash.";
+  for (const [hash, types] of hashes) {
+    const h = document.createElement("h2");
+    h.textContent = hash;
+    out.append(h);
+    if (!types.length) {
+      out.append("No hashes found.");
+      continue;
+    }
+    const table = document.createElement("table");
+    table.createTHead().innerHTML =
+      "<tr><th>Name</th><th>Hashcat</th><th>John the Ripper</th><th>Summary</th></tr>";
+    types.forEach((t, i) => {
+      const row = table.insertRow();
+      // nth prints the first 4 as Most Likely and the rest as Least Likely
+      if (i >= 4) row.className = "least";
+      cell(row, t.name);
+      cell(row, t.hashcat);
+      cell(row, t.john);
+      cell(row, (t.description || "").replace(/\[link[^\]]*\]|\[\/link\]/g, ""));
+    });
+    out.append(table);
+  }
+}
+
+await init();
+if (new URLSearchParams(location.search).has("selftest")) {
+  const failures = [];
+  for (const [hash, [extreme, base64], expected] of SELFTEST) {
+    const found = first(identify(hash, extreme, base64, false));
+    if (found !== expected) failures.push(`${hash}: ${found}`);
+  }
+  document.getElementById("status").textContent = failures.length
+    ? "SELFTEST FAILED " + failures.join("; ")
+    : `SELFTEST OK ${SELFTEST.length} hashes, name-that-hash ${version()}`;
+} else {
+  for (const id of ["text", "extreme", "base64", "popular"]) {
+    document.getElementById(id).addEventListener("input", show);
+  }
+  show();
+}
+</script>
+</body>
+</html>

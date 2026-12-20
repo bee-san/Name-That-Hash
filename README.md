@@ -6,6 +6,8 @@
 <code>pip3 install name-that-hash && nth</code>
   <br>
   <a href="https://nth.skerritt.blog">Web App with no install needed</a>
+  ·
+  <a href="https://bee-san.github.io/Name-That-Hash/">In your browser (WebAssembly)</a>
 </p>
 
 <p align="center">

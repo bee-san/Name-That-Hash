@@ -130,3 +130,4 @@ dmypy.json
 
 # The Rust extension module, which pip install -e . builds (Windows)
 *.pyd
+web/pkg/
