@@ -26,7 +26,6 @@ Name-that-hash will name that hash type!
 * ✍ **Hash Summaries** - no more wondering whether it's MD5 or NTLM. Name-that-hash will summarise the main usage of each hash, allowing you to make an informed & decisive choice ⚡
 * 🌈 **Colour Output** - Don't worry, the colours were hand-selected with a designer to be 100% accessible and gnarly 😎
 * 🤖 **JSON output && API** - Want to use Name-That-Hash in your project? We are API first, CLI second. Use JSON output or import us as a Python module! 💾
-* 👵 **Updated!** - HashID was last updated in 2015. Hash-Identifier in 2011! Name-That-Hash is a 2021 project 🦧
 * ♿ **Accessible** - We are 100% committed to making this an [accessible hacking tool](https://skerritt.blog/a11y/) 🙏
 * 🎫 **Extensible** - Add new hashes as quickly as you can edit this README. No, seriously -- it's that easy! 🎱
 
@@ -34,7 +33,7 @@ Name-that-hash will name that hash type!
 
 | **Features** | Name-That-Hash | HashID | Hash-Identifier |
 | ---- | ---- | ---- | ---- |
-| **Last updated** | 2021, check commits. | 17/03/2015 | 30/09/2011 |
+| **Last updated** | 2027 | 17/03/2015 | 30/09/2011 |
 
 Honestly, do you need any more convincing? 😂
 
