@@ -1,5 +1,6 @@
 // Service worker: the site downloads once, then loads from the cache, including offline.
-// __VERSION__ is replaced with the crate version and git commit by .github/workflows/pages.yml.
+// The cache name is filled in with the crate version and git commit by
+// .github/workflows/pages.yml.
 const CACHE = "nth-__VERSION__";
 const PRECACHE = [
   "./",
