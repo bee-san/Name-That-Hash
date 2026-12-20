@@ -11,6 +11,8 @@ COPY --from=build /wheels /wheels
 # The extension needs libgcc_s, which the wheels on PyPI carry, but this one doesn't
 RUN apk add --no-cache libgcc \
     && pip install --no-cache-dir --only-binary :all: /wheels/*.whl \
-    && rm -rf /wheels
+    && rm -rf /wheels \
+    && adduser -D -u 10001 nth
 WORKDIR /workdir
+USER nth
 ENTRYPOINT [ "nth" ]
