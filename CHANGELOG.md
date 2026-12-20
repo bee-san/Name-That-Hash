@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (unreleased)
+## 2.0.0-alpha.1 (2026-12-20)
 
 Name-That-Hash 2 is written in Rust: the crate `name-that-hash` is the hash database, the
 identification and the `nth` and `name-that-hash` commands, with the same options, output and
