@@ -189,18 +189,20 @@ only the order of the results can. The same holds for 40-hex (SHA-1 and friends)
 
 ## Performance
 
-Release build, `compute_hashes_for_api`, best of 5-10 runs on the same machine (load average
-about 2.5):
+Release build, `compute_hashes_for_api`, best of 2-5 runs on the same machine (load average
+about 1.5). "Before" is 215d311, the harness commit; "main" is cc349a9, which merged the web
+app's lazy regexes and prefilter (#169); "after" is this branch on top of main.
 
-| | before | after |
-| - | ------ | ----- |
-| 32-hex MD5 example, first call (compiles the 740 regexes) | 2.44 s | 2.37 s |
-| 32-hex MD5 example, warm call | 80 us | 77 us |
-| 767 fixture hashes under 100 KB | 407 ms | 426 ms |
-| all 784 fixture hashes (17 LUKS headers, 129-513 KB each) | 5.93 s | 5.68 s |
+| | before | main | after |
+| - | ------ | ---- | ----- |
+| 32-hex MD5 example, first call | 2.44 s | 56 ms | 52 ms |
+| 32-hex MD5 example, warm call | 80 us | 91 us | 89 us |
+| 767 fixture hashes under 100 KB | 407 ms | 499 ms | 475 ms |
+| all 784 fixture hashes (17 LUKS headers, 129-513 KB each) | 5.93 s | 7.15 s | 7.02 s |
 
-The validators cost about 5% on the small hashes and nothing measurable on the LUKS
-headers, where the regex dominates. The first call is regex compilation.
+The validators add nothing measurable: the difference between main and after is inside the
+run-to-run noise. The first call dropped from 2.44 s to about 50 ms with #169, not here.
+The 17 LUKS headers dominate the full fixture in every column.
 
 ## Reproduce
 
