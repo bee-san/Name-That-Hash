@@ -6,6 +6,7 @@
 pub mod check_hashes;
 pub mod checks;
 pub mod cli;
+pub mod format_checks;
 pub mod hash_info;
 pub mod hash_namer;
 pub mod hash_type_obj;
