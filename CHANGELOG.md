@@ -24,6 +24,16 @@
   the hash type is used for or where you meet it; hash types whose name already says that
   (a salted `sha1($p.$s)`, a VeraCrypt or LUKS variant) have none. Two old descriptions were wrong and are
   fixed: raw MD5 is not what Linux shadow files hold, and Bitcoin uses SHA-256, not SHA-512.
+- Checks hashcat does not make, from each format's specification or reference implementation
+  (`src/format_checks.rs`): unsalted digests have no salt field, HAVAL-128 and RIPEMD-128 are
+  32 hex digits, BigCrypt and Crypt16 are whole DES blocks with clear padding bits, Cisco type
+  7 starts with a two-digit offset, bcrypt's salt and hash end in characters with clear
+  padding bits, Argon2's parameters are within the reference implementation's limits, a JWT
+  header has `alg`, and crypto addresses and keys pass their Base58Check or Bech32 checksum.
+  On 8,662 test vectors (hashcat's, John the Ripper's and the test suite's) they remove 3,643
+  wrong candidates and no right one; on hashcat's self-test hashes the right mode ranks first
+  for 350 vectors (was 341).
+- A pwdump line (`user:RID:LM:NT:::`) is identified as NTLM, then LM. It returned nothing.
 
 ### Credit
 
