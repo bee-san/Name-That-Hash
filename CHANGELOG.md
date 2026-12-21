@@ -1,5 +1,42 @@
 # Changelog
 
+## 2.0.0-alpha.4 (2026-12-21)
+
+### The hash database
+
+- 689 of the 1,553 hash types now check the shape of the string their regex matched: the
+  fields, the separator before each, their lengths and character sets, fixed signatures and
+  the length a base64 field decodes to (`src/validator.rs`). They are ports of hashcat's
+  tokenizer tables (`scripts/extract_hashcat_tokenizers.py`,
+  `scripts/add_hashcat_validators.py`). 53 of them (48 hashcat modes) also check a cost,
+  version, checksum or length field (`src/checks.rs`).
+- On hashcat's 784 self-test hashes, the hashcat modes Name-That-Hash returns that
+  `hashcat --identify` rejects drop from 4,265 to 1,592, and the candidates returned from
+  17,384 to 14,711. The right mode ranks first for 341 vectors (was 308), and no example
+  hash that was found before is lost. `docs/hashcat-validation.md` has the numbers and
+  `examples/hashcat_validation.rs` reproduces them.
+- The popular hash list (`src/hash_info.rs`) is 40 hash types (was 15): raw MD5, MD4, NTLM,
+  SHA-1, SHA-2, SHA3-256 and Keccak-256; the Unix crypt hashes, Argon2, scrypt and yescrypt;
+  PBKDF2; Django, WordPress, phpBB and Drupal; NetNTLM, Kerberos, DCC and DCC2; WPA; MySQL,
+  MSSQL and PostgreSQL; HMAC-SHA1. The old list named SHA-338, which no hash type has.
+- 1,548 of the 1,553 hash types have a one-line description (was 33): the `Summary` line in
+  the CLI and the web app, and the `description` field of the JSON. Five are left empty
+  because what they are used for is not clear. Two old descriptions were wrong and are
+  fixed: raw MD5 is not what Linux shadow files hold, and Bitcoin uses SHA-256, not SHA-512.
+
+### Credit
+
+- The validators, the checks, the self-test hashes and the descriptions are taken from
+  hashcat (MIT), John the Ripper and the vendors' documentation. `NOTICE` and `LICENSE` say
+  which files.
+
+### Tests
+
+- `tests/hashcat_validation.rs` pins the hashcat vectors Name-That-Hash still misses,
+  `tests/semantic_checks.rs` checks each semantic check accepts its example and rejects a
+  near miss, `tests/popular.rs` checks the popular list and `tests/descriptions.rs` checks
+  the descriptions in the CLI, JSON and wasm output.
+
 ## 2.0.0-alpha.3 (2026-12-20)
 
 ### The hash database
