@@ -4,6 +4,7 @@
 //! this crate, through the extension module `name_that_hash._nth` (py/).
 
 pub mod check_hashes;
+pub mod checks;
 pub mod cli;
 pub mod hash_info;
 pub mod hash_namer;

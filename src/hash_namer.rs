@@ -90,27 +90,12 @@ mod tests {
         // identify_all finds no more in this one than identify
         assert_eq!(nth.identify(&format!("#{md5}#")), []);
         assert_eq!(nth.identify_all(&format!("#{md5}#")), []);
-        assert_eq!(
-            names(nth.identify(&format!("x{md5}"))),
-            [
-                "BigCrypt",
-                "Bitcoin WIF private key (P2PKH), compressed",
-                "Bitcoin WIF private key (P2PKH), uncompressed",
-                "Bitcoin raw private key (P2PKH), compressed",
-                "Bitcoin raw private key (P2PKH), uncompressed",
-            ]
-        );
+        // The Bitcoin WIF types need a Base58Check address (25 bytes, version 0, checksum),
+        // so the 33-character `x{md5}` is no longer one of them.
+        assert_eq!(names(nth.identify(&format!("x{md5}"))), ["BigCrypt"]);
         assert_eq!(
             names(nth.identify_all(&format!("x{md5}"))),
-            [
-                "Haval-128",
-                "RIPEMD-128",
-                "BigCrypt",
-                "Bitcoin WIF private key (P2PKH), compressed",
-                "Bitcoin WIF private key (P2PKH), uncompressed",
-                "Bitcoin raw private key (P2PKH), compressed",
-                "Bitcoin raw private key (P2PKH), uncompressed",
-            ]
+            ["Haval-128", "RIPEMD-128", "BigCrypt"]
         );
     }
 }

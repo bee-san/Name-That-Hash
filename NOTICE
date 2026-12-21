@@ -12,6 +12,9 @@ Name-That-Hash includes test data and validation logic from hashcat
       in src/modules/module_*.c) and its character-set checks (src/parser.c,
       src/convert.c), read out of the same checkout by
       scripts/extract_hashcat_tokenizers.py.
+  src/checks.rs, the `check` field of the validators in src/hashes.rs
+      The semantic checks are ports of hashcat's module_hash_decode after the
+      tokenizer (src/modules/module_*.c).
 
 hashcat is Copyright (c) 2015-2026 Jens Steube and licensed under the MIT
 License:

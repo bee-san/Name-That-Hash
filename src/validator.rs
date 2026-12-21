@@ -193,18 +193,42 @@ impl Field {
 }
 
 /// The structural check of a hash: its fields, in order.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy)]
 pub struct Validator {
     pub fields: &'static [Field],
+    /// A check the fields cannot express, ported from a hashcat module's `module_hash_decode`
+    /// after its tokenizer (a cost range, a checksum, fields that must agree). See
+    /// `src/checks.rs`. `None` when the fields say everything.
+    pub check: Option<fn(&str) -> bool>,
 }
+
+impl PartialEq for Validator {
+    fn eq(&self, other: &Self) -> bool {
+        self.fields == other.fields
+            && match (self.check, other.check) {
+                (Some(a), Some(b)) => std::ptr::fn_addr_eq(a, b),
+                (None, None) => true,
+                _ => false,
+            }
+    }
+}
+
+impl Eq for Validator {}
 
 impl Validator {
     pub const fn new(fields: &'static [Field]) -> Validator {
-        Validator { fields }
+        Validator {
+            fields,
+            check: None,
+        }
     }
 
-    /// Whether `hash` has the shape the validator describes.
+    /// Whether `hash` has the shape the validator describes and passes its check.
     pub fn matches(&self, hash: &str) -> bool {
+        self.fields_match(hash) && self.check.is_none_or(|check| check(hash))
+    }
+
+    fn fields_match(&self, hash: &str) -> bool {
         let mut rest = hash.as_bytes();
         for (i, field) in self.fields.iter().enumerate() {
             if i > 0 {
@@ -287,6 +311,15 @@ mod tests {
         Field::base64(None, 44, 44).decodes_to(32),
     ]);
 
+    fn even_length(hash: &str) -> bool {
+        hash.len().is_multiple_of(2)
+    }
+
+    static CHECKED: Validator = Validator {
+        fields: &[Field::hex(None, 32, 32)],
+        check: Some(even_length),
+    };
+
     #[test]
     fn fields_and_separator() {
         assert!(MD5_SALT.matches("3d83c8e717ff0e7ecfe187f088d69954:343141"));
@@ -316,5 +349,11 @@ mod tests {
     fn base64_decoded_length() {
         assert!(FORTIGATE.matches("AK1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="));
         assert!(!FORTIGATE.matches("AK1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"));
+    }
+
+    #[test]
+    fn check_runs_after_the_fields() {
+        assert!(CHECKED.matches("3d83c8e717ff0e7ecfe187f088d69954"));
+        assert!(!CHECKED.matches("3d83c8e717ff0e7ecfe187f088d6995"));
     }
 }

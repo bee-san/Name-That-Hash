@@ -758,5 +758,6 @@ THIRD-PARTY DATA
 
 tests/fixtures/hashcat_st_hashes.tsv and tests/fixtures/hashcat_identify.tsv
 hold self-test hashes and `hashcat --identify` output from hashcat v8.1.0, and
-the validators in src/validator.rs and src/hashes.rs are ports of hashcat's
-tokenizer tables, Copyright (c) 2015-2026 Jens Steube, MIT License. See NOTICE.
+the validators in src/validator.rs and src/hashes.rs and the checks in
+src/checks.rs are ports of hashcat's tokenizer tables and module_hash_decode,
+Copyright (c) 2015-2026 Jens Steube, MIT License. See NOTICE.

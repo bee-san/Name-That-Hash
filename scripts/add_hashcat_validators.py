@@ -55,10 +55,73 @@ SKIP = {6800, 10700, 22911, 22921, 22931, 22941, 22951, 23400, 29544, 36800}
 # already matches.
 EXTRA = {
     # hccapx: 393 bytes, signature 0x58504348 ("HCPX") and version 4, hex-encoded.
-    2500: "Validator { fields: &[Field::hex(None, 8, 8).sig(&[\"48435058\"]), Field::hex(None, 8, 8).sig(&[\"04000000\"]), Field::hex(None, 770, 770)] }",
-    2501: "Validator { fields: &[Field::hex(None, 8, 8).sig(&[\"48435058\"]), Field::hex(None, 8, 8).sig(&[\"04000000\"]), Field::hex(None, 770, 770)] }",
+    2500: "Validator { fields: &[Field::hex(None, 8, 8).sig(&[\"48435058\"]), Field::hex(None, 8, 8).sig(&[\"04000000\"]), Field::hex(None, 770, 770)], check: None }",
+    2501: "Validator { fields: &[Field::hex(None, 8, 8).sig(&[\"48435058\"]), Field::hex(None, 8, 8).sig(&[\"04000000\"]), Field::hex(None, 770, 770)], check: None }",
     # sha1(sha1(sha1($pass)))
-    4600: "Validator { fields: &[Field::hex(None, 40, 40)] }",
+    4600: "Validator { fields: &[Field::hex(None, 40, 40)], check: None }",
+    # PDF 1.4-1.6 user and owner password: the tokenizer table has two layouts, so the
+    # extractor cannot split it; the fields follow module_25400.c's second table.
+    25400: "Validator { fields: &[Field::any(None, 5, 5).sig(&[\"$pdf$\"]), Field::digits(None, 1, 1), Field::digits(Some(b'*'), 1, 1), Field::digits(Some(b'*'), 3, 3), Field::any(Some(b'*'), 1, 6), Field::digits(Some(b'*'), 1, 1), Field::digits(Some(b'*'), 2, 2), Field::hex(Some(b'*'), 32, 64), Field::digits(Some(b'*'), 2, 2), Field::hex(Some(b'*'), 64, 64), Field::digits(Some(b'*'), 2, 2), Field::hex(Some(b'*'), 16, 64)], check: Some(checks::pdf_25400) }",
+    # PDF 1.1-1.6 w/ RC4-40, user and owner password: no module in 8.1.0; the fields follow
+    # module_10510.c and the check follows module_10510.c and module_25400.c.
+    25410: "Validator { fields: &[Field::any(None, 5, 5).sig(&[\"$pdf$\"]), Field::digits(None, 1, 0), Field::digits(Some(b'*'), 1, 0), Field::digits(Some(b'*'), 1, 0), Field::any(Some(b'*'), 2, 0), Field::digits(Some(b'*'), 1, 0), Field::digits(Some(b'*'), 1, 0), Field::hex(Some(b'*'), 32, 32), Field::digits(Some(b'*'), 1, 0), Field::hex(Some(b'*'), 64, 64), Field::digits(Some(b'*'), 1, 0), Field::hex(Some(b'*'), 64, 64)], check: Some(checks::pdf_25410) }",
+    # OpenBSD softraid FDE (PBKDF2-HMAC-SHA1): the token table is conditional on the field
+    # count, so the extractor cannot split it; the fields follow module_38800.c.
+    38800: "Validator { fields: &[Field::any(None, 18, 18).sig(&[\"$openbsd-softraid$\"]), Field::digits(None, 1, 10), Field::hex(Some(b'$'), 256, 256), Field::hex(Some(b'$'), 4096, 4096), Field::hex(Some(b'$'), 40, 40), Field::base16(Some(b'$'), 1, 0)], check: Some(checks::openbsd_pbkdf2) }",
+}
+
+# The checks in src/checks.rs (hashcat's module_hash_decode after the tokenizer), by mode.
+CHECKS = {
+    3200: "bcrypt_cost",
+    75000: "bcrypt_cost_fpga",
+    79000: "bcrypt_cost",
+    28501: "bitcoin_p2pkh",
+    28502: "bitcoin_p2pkh",
+    30901: "bitcoin_p2pkh",
+    30902: "bitcoin_p2pkh",
+    28505: "bitcoin_p2sh_p2wpkh",
+    28506: "bitcoin_p2sh_p2wpkh",
+    30905: "bitcoin_p2sh_p2wpkh",
+    30906: "bitcoin_p2sh_p2wpkh",
+    10400: "pdf_v1",
+    10410: "pdf_v1",
+    10420: "pdf_v1",
+    10500: "pdf_v2",
+    10510: "pdf_rc4_40",
+    7701: "sap_user_bytes",
+    7800: "sap_user_chars",
+    7801: "sap_user_chars",
+    14700: "itunes_14700",
+    14800: "itunes_14800",
+    37900: "bestcrypt_cbc_sha256",
+    37901: "bestcrypt_xts_sha256",
+    37902: "bestcrypt_sha512",
+    37903: "bestcrypt_whirlpool",
+    38810: "openbsd_bcrypt",
+    16500: "jwt",
+    500: "md5crypt_rounds",
+    1800: "sha512crypt_rounds",
+    7400: "sha256crypt_rounds",
+    40040: "blockchain_second_password",
+    40041: "qnx_iter",
+    40050: "web2py_iter",
+    40035: "shiro_iter",
+}
+
+# Modes whose tokenizer table the extractor cannot read (their module is absent or the table
+# is conditional) but whose regex is the structural check; they get the hook only.
+CHECKS_ONLY = {
+    10900: "pbkdf2_iter",
+    20200: "passlib_iter",
+    20300: "passlib_iter",
+    20400: "passlib_iter",
+    10000: "django_iter",
+    7100: "macos_iter",
+    7200: "grub_iter",
+    40018: "macos_iter",
+    15100: "sha1crypt_iter",
+    7900: "drupal7_cost",
+    40179: "shiro_iter",
 }
 
 
@@ -110,9 +173,10 @@ def field_expr(index, tokens):
     return expr
 
 
-def validator_expr(tokens):
+def validator_expr(tokens, check=None):
     fields = ", ".join(field_expr(i, tokens) for i in range(len(tokens)))
-    return f"Validator {{ fields: &[{fields}] }}"
+    check_expr = f"Some(checks::{check})" if check else "None"
+    return f"Validator {{ fields: &[{fields}], check: {check_expr} }}"
 
 
 def usable(tokens):
@@ -148,11 +212,13 @@ def main():
         if not usable(tokens):
             skipped.append(mode)
             continue
-        validators[mode] = validator_expr(tokens)
+        validators[mode] = validator_expr(tokens, CHECKS.get(mode))
     for mode in SKIP:
         validators.pop(mode, None)
     for mode, expr in EXTRA.items():
         validators[mode] = expr
+    for mode, check in CHECKS_ONLY.items():
+        validators[mode] = f"Validator {{ fields: &[], check: Some(checks::{check}) }}"
 
     src = open(args.hashes).read()
     pat = re.compile(
