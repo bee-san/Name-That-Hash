@@ -97,7 +97,7 @@ From Name-That-Hash 2, Name-That-Hash is written in Rust, and the `name-that-has
 cargo install name-that-hash
 ```
 
-Name-That-Hash 2 is in alpha: try it with `cargo install name-that-hash --version 2.0.0-alpha.1`. `pip install --pre name-that-hash` will get it once it is on PyPI too.
+Name-That-Hash 2 is out: `cargo install name-that-hash` installs 2.0.0, and `pip install -U name-that-hash` will once it is on PyPI. Or use it in your browser, with nothing to install: https://bee-san.github.io/Name-That-Hash/
 
 [![Packaging status](https://repology.org/badge/vertical-allrepos/name-that-hash.svg)](https://repology.org/project/name-that-hash/versions)
 
@@ -129,7 +129,7 @@ Our documentation is for you!
 
 # 🦀 Rust
 
-From Name-That-Hash 2 (in alpha), Name-That-Hash is written in Rust: the crate at the root of this repository. `pip install name-that-hash` installs a wheel built from it, with the Python API as a thin layer over the crate, and no other dependencies; `cargo install name-that-hash` installs the commands on their own. Both are the same code, so they find exactly the same hashes, and both commands are the same CLI.
+From Name-That-Hash 2, Name-That-Hash is written in Rust: the crate at the root of this repository. `pip install name-that-hash` installs a wheel built from it, with the Python API as a thin layer over the crate, and no other dependencies; `cargo install name-that-hash` installs the commands on their own. Both are the same code, so they find exactly the same hashes, and both commands are the same CLI.
 
 To use it from Rust:
 

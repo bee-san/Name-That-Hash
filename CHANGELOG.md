@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.0.0 (2026-12-21)
+
+Name-That-Hash 2: the Rust rewrite, released. It is everything in the alphas below, plus the
+web app work since 2.0.0-alpha.4. Compared with 1.11.0:
+
+- Written in Rust. The Python package is a thin layer over the crate with the same API, and
+  `nth` takes the same options. On a 4-core Linux machine, one hash takes 0.06 s (1.11.0:
+  0.3 s) and 1,000 hashes from a file 1.1 s (1.11.0: 57 s).
+- 1,553 hash types (1.11.0: 388), and 689 of them check the structure hashcat's tokenizer
+  checks, plus checks hashcat does not make (`docs/hashcat-validation.md`).
+- 541 one-line summaries of what a hash type is used for (1.11.0: 33), and 40 popular hash
+  types listed first (1.11.0: 15).
+
+### The web app
+
+- https://bee-san.github.io/Name-That-Hash/ compiles each hash type's regex the first time it
+  is needed, so the first answer takes 66 ms instead of 5.9 s, and it names hashes in a Web
+  Worker, so the page never freezes.
+- A service worker caches the site after the first visit: later visits load from the cache and
+  it works with no network. The cache is named after the version and commit, so a new deploy
+  replaces it.
+- A social card for links to the site, a shorter intro, a GitHub link under the title, and a
+  small box asking for a GitHub star after a hash you typed is named. Nothing is stored in the
+  browser (no cookies, no localStorage).
+
 ## 2.0.0-alpha.4 (2026-12-21)
 
 ### The hash database
