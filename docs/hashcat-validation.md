@@ -292,11 +292,11 @@ cargo test --test semantic_checks
 
 ## Summaries
 
-1,548 of the 1,553 hash types have a one-line `description`: the `Summary` line in the CLI and
-the web app, and the `description` field of the JSON. They are written from hashcat's
-`HASH_NAME`, `HASH_RECIPE` and `HASH_CATEGORY`, John's format names and source comments, and
-the vendors' documentation. Five are left empty because what they are used for is not clear:
-GHash-32-3, GHash-32-5, ZipMonster, STRIP and Sybase-PROP. Two old descriptions were wrong
+541 of the 1,553 hash types have a one-line `description`: the `Summary` line in the CLI and
+the web app, and the `description` field of the JSON. A description says what the hash type is
+used for or where you meet it, written from hashcat's `HASH_CATEGORY`, John's source comments
+and the vendors' documentation. Hash types whose name already says that (`sha1($p.$s)`, the
+VeraCrypt and LUKS variants) have none. Two old descriptions were wrong
 and are fixed: raw MD5 is not what Linux shadow files hold, and Bitcoin does not use SHA-512.
 
 `tests/hashcat_validation.rs` pins the misses: a new miss fails the test, and so does a fix,
