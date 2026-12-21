@@ -32,10 +32,15 @@ Where the right hashcat mode ranks when it is found (719 vectors):
 | rank | before | after |
 | ---- | ------ | ----- |
 | 1 | 308 | 341 |
-| 2-3 | 88 | 75 |
+| 2-3 | 88 | 77 |
 | 4-10 | 81 | 79 |
-| >10 | 242 | 224 |
+| >10 | 242 | 222 |
 | not found | 65 | 65 |
+
+The "after" column is the branch tip, which includes the refreshed popular hash list
+(`src/hash_info.rs`). That moved two vectors into the top 3: mode 300 (MySQL4.1/MySQL5.x,
+rank 23 -> 2) and mode 17400 (SHA3-256, rank 12 -> 2). Keccak-256 (mode 17800) went from rank
+2 to 3. No vector lost rank 1.
 
 Candidates returned: 17,384 before, 14,711 after (mean 22.2 -> 18.8, median 4 -> 3, max 106
 -> 92). 12 vectors return nothing before, 16 after.
