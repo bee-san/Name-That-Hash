@@ -91,11 +91,11 @@ mod tests {
         assert_eq!(nth.identify(&format!("#{md5}#")), []);
         assert_eq!(nth.identify_all(&format!("#{md5}#")), []);
         // The Bitcoin WIF types need a Base58Check address (25 bytes, version 0, checksum),
-        // so the 33-character `x{md5}` is no longer one of them.
-        assert_eq!(names(nth.identify(&format!("x{md5}"))), ["BigCrypt"]);
+        // and BigCrypt is 2 + 11n characters, so the 33-character `x{md5}` is neither.
+        assert_eq!(names(nth.identify(&format!("x{md5}"))), Vec::<&str>::new());
         assert_eq!(
             names(nth.identify_all(&format!("x{md5}"))),
-            ["Haval-128", "RIPEMD-128", "BigCrypt"]
+            ["Haval-128", "RIPEMD-128"]
         );
     }
 }

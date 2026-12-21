@@ -263,6 +263,110 @@ The checks add nothing measurable. Measured back to back with 21d5b5d on the sam
 about 50 ms with #169, not here. The 17 LUKS headers dominate the full fixture in every
 column.
 
+## Beyond hashcat
+
+The validators and semantic checks above do what hashcat does. `src/format_checks.rs` adds
+checks hashcat does not make, each taken from the format's specification or from what the
+reference implementation always outputs. A check only rejects strings the format can never
+produce; none of them guesses.
+
+### How they were checked
+
+A second harness covers more than hashcat's examples: `examples/candidates.rs` prints the
+candidates for each vector and `scripts/compare_candidates.py` compares two runs. The vectors
+are 8,662 hashes: the 784 hashcat self-test hashes, the 780 hashes of `tests/hashcat.rs`, the
+1,140 of `tests/added_hashes.rs`, and the 5,958 test vectors of John the Ripper
+1.9.0-jumbo-1+bleeding-0ec9c550f2 (`john --list=format-tests`). A removed candidate whose
+hashcat mode, John format or name matches the vector's label is a lost hash.
+
+Before and after: 3,983 vectors are identified as their label both times, and 0 candidates
+that match their vector's label are removed. The candidates returned drop from 72,779 to
+69,136.
+
+```bash
+john --list=format-tests > john-tests.tsv
+python3 scripts/compare_candidates.py vectors --john john-tests.tsv > vectors.tsv
+cargo run --release --example candidates < vectors.tsv > before.tsv
+# ... change the database ...
+cargo run --release --example candidates < vectors.tsv > after.tsv
+python3 scripts/compare_candidates.py compare before.tsv after.tsv
+```
+
+### The checks
+
+"Removed" is the number of wrong candidates the check takes off the 8,662 vectors; the
+hashcat column is the share of that on the 1,564 hashcat vectors (`hc:` labels).
+
+| check | hash types | where the rule comes from | removed | of which hashcat |
+| ----- | ---------- | ------------------------- | ------- | ---------------- |
+| An unsalted digest is exactly its digest length, with no `:salt` field | 35 types in the `^[a-f0-9]{N}(:.+)?$` prototypes: RIPEMD-256, HAVAL-160/256, Tiger-160, HAS-160, LinkedIn, BLAKE2/BLAKE3, Skein, Shake, Streebog, SM3, PANAMA, GOST, Salsa10/20, MD6-128/512, `sha512(sha512($pass).sha512($pass))` | the digest size in each algorithm's specification; the prototype's regex makes the salt optional for its salted members | 1,568 | 1,268 |
+| HAVAL-128 and RIPEMD-128 are 32 hex digits (after an optional `$haval$` or `$ripemd$`) | 2 | 128-bit digests (HAVAL paper, 1992; RIPEMD-160 paper, 1996, section 6); the regexes took 32-64 and 32-40 hex digits | 492 | 180 |
+| DES crypt blocks: a 2-character salt then 11 characters per DES block, and the last character of each block has its two padding bits clear (`.26AEIMQUYcgkosw`) | BigCrypt, Crypt16 | crypt(3)'s DES encoding of a 64-bit block in 11 six-bit characters (FreeSec `crypt-des.c`); descrypt's regex already had the padding rule | 1,032 | 434 |
+| Cisco type 7: two decimal digits (the key offset), then whole bytes of hex | Cisco Type 7 | the type 7 layout: `%02d` offset into the XOR key, one hex pair per byte | 550 | 221 |
+| Base58Check: 25 bytes for an address, 37 for an uncompressed WIF key, with the double-SHA-256 checksum | CryptoCurrency(Adress), CryptoCurrency(PrivateKey) | Bitcoin wiki, "Base58Check encoding" and "Wallet import format" | 1 | 0 |
+| BIP38: Base58Check of 43 bytes starting `01 42`, flag byte `c0` or `e0` | 44300 | BIP-0038, "Encryption when EC multiply flag is not used" | 0 | 0 |
+| Bech32 checksum, `bc` prefix, witness version 0, 20-byte program | 28503, 28504, 30903, 30904 | BIP-0173 | 0 | 0 |
+| bcrypt padding bits: the salt's 22nd character is one of `.Oeu`, the hash's 31st one of `.CGKOSWaeimquy26` | 3200, Blowfish(OpenBSD), Woltlab, Django bcrypt and bcrypt-SHA256, passlib bcrypt-sha256, 25600, 25800, 28400, 30601, 35500 | OpenBSD `lib/libc/crypt/bcrypt.c` (`encode_base64`) and crypt_blowfish (`BF_encode`) write the unused bits as zero and re-encode the salt from its 16 decoded bytes | 0 | 0 |
+| Argon2 PHC string: `v` is 16 or 19, `t` >= 1, `p` in 1..2^24-1, `m` >= 8 * `p`, salt >= 8 bytes, hash >= 4 bytes | Argon2i, Argon2d, Argon2id | phc-winner-argon2 `include/argon2.h` (`ARGON2_MIN_*`, `ARGON2_MAX_LANES`), RFC 9106 section 3.1 | 0 | 0 |
+| JWT: the JOSE header has an `alg` member | 16500 | RFC 7515 section 4.1.1 ("MUST be present") | 0 | 0 |
+
+The last five remove nothing on the example set because every example of those types is a
+real hash. They reject near misses: a mistyped address or key, a bcrypt string with a
+changed last character, an Argon2 string with impossible parameters, a JWT-shaped string
+whose header is not a JOSE header. `tests/format_checks.rs` has a valid hash and a rejected
+near miss for every check.
+
+On hashcat's 784 self-test hashes (the harness above):
+
+| | before | after |
+| - | ------ | ----- |
+| identified | 719 | 719 |
+| rank 1 | 341 | 350 |
+| rank 2-3 | 77 | 86 |
+| rank 4-10 | 79 | 87 |
+| rank > 10 | 222 | 196 |
+| candidates | 14,711 | 13,603 |
+| false positives (`--identify` rejects) | 1,592 | 1,563 |
+
+The false positives move less than the candidates because most of the types these checks
+narrow (BigCrypt, Cisco type 7, HAVAL, Skein, BLAKE2...) have no hashcat mode, so the
+hashcat metric never counted them. 29 of the 1,592 go: LinkedIn (190) on salted 40-hex
+vectors, 42 -> 13.
+
+### A pwdump line
+
+`user:RID:LM:NT:::` (pwdump, secretsdump, the SAM dump layout John reads) returned nothing
+before. It now has its own prototype and returns NTLM (1000, `nt`) then LM (3000, `lm`). The
+layout says which field is which, so the order is certain. A bare `LM:NT` pair
+(`32hex:32hex`) keeps its order: `md5($pass.$salt)` with a 32-hex salt has the same shape.
+
+### Performance
+
+`nth -f` on 1,000 hashes (250 each of 32, 40, 64 and 128 hex digits), release build, 10
+alternating runs on the same machine (load average about 3.5-4): main 1.07 s median, this
+branch 1.03 s. The output is smaller (on that file the branch drops BigCrypt from all 1,000
+hashes, Cisco type 7 from 608, HAVAL-128 from 500 and RIPEMD-128 from 250), which is where
+the small gain comes from. The checks run only after a prototype's regex has matched.
+
+WebAssembly, in Node 20 (`initSync`, then the first `identify` of an MD5 hash), 15
+alternating runs: main 241 ms median (min 181 ms), this branch 247 ms (min 170 ms). The
+difference is inside the run-to-run noise. `scripts/wasm_smoke.mjs` passes 6/6 against the
+native build.
+
+### What is still ambiguous
+
+Hashes made only of hex characters are ambiguous by nature. A bare 32-hex string can be MD5,
+NTLM, MD4, RIPEMD-128, HAVAL-128, Tiger-128, MD2 and about 90 other types, and nothing in
+the string tells them apart; the same holds for 40, 64 and 128 hex digits. The John dynamic
+formats written as `hash$salt` (`haval256_3($s.$p)`, `ripemd128($p.$s)` and the rest) share
+one shape per digest length in the same way. These checks remove the candidates whose
+length or field layout is wrong; they do not, and cannot, pick between same-shape types.
+Most of the remaining wrong candidates on the example set are of this kind.
+
+Not done: DER header checks for PKCS#12 and keystore blobs (no wrong candidates on the
+example set to remove), EIP-55 (the database has no Ethereum address type), and Cisco type 4,
+whose padding bits depend on a bit order not confirmed from a primary source.
+
 ## Reproduce
 
 ```bash
@@ -288,6 +392,9 @@ cargo test --test hashcat_validation
 
 # the semantic checks: example passes, near miss rejected
 cargo test --test semantic_checks
+
+# the checks beyond hashcat: valid hash passes, near miss rejected
+cargo test --test format_checks
 ```
 
 ## Summaries

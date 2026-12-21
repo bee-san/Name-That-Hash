@@ -14,6 +14,7 @@ use regex_syntax::ParserBuilder;
 pub use crate::validator::{Charset, Field, Validator};
 
 use crate::checks;
+use crate::format_checks;
 
 /// The `hashcat` field: a hashcat mode number, or (yescrypt) a note that hashcat has no
 /// mode for it, which the Python version also kept in this field.
@@ -625,7 +626,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::des_crypt_blocks) } }),
                 },
             ],
         ),
@@ -1253,7 +1254,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("haval-128-4"),
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::haval128) } }),
                 },
             ],
         ),
@@ -1267,7 +1268,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("ripemd-128"),
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::ripemd128) } }),
                 },
             ],
         ),
@@ -1546,6 +1547,28 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
             ],
         ),
         p(
+            "^[^:]+:[0-9]+:[a-f0-9]{32}:[a-f0-9]{32}:[^:]*:[^:]*:[^:]*$",
+            true,
+            vec![
+                HashInfo {
+                    name: "NTLM",
+                    hashcat: Some(Hashcat::Mode(1000)),
+                    john: Some("nt"),
+                    extended: false,
+                    description: Some("A pwdump/secretsdump line (user:RID:LM:NT:::); the fourth field is the NT hash"),
+                    validator: None,
+                },
+                HashInfo {
+                    name: "LM",
+                    hashcat: Some(Hashcat::Mode(3000)),
+                    john: Some("lm"),
+                    extended: false,
+                    description: Some("A pwdump/secretsdump line (user:RID:LM:NT:::); the third field is the LM hash"),
+                    validator: None,
+                },
+            ],
+        ),
+        p(
             r#"^([^\\\/:*?"<>|]{1,20}:)?[a-f0-9]{32}(:[^\\\/:*?"<>|]{1,20})?$"#,
             true,
             vec![
@@ -1803,7 +1826,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::base58check_address) } }),
                 },
                 HashInfo {
                     name: "Bitcoin WIF private key (P2SH(P2WPKH)), compressed",
@@ -1937,7 +1960,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 40, 40)], check: None } }),
                 },
                 HashInfo {
                     name: "Tiger-160",
@@ -1945,7 +1968,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 40, 40)], check: None } }),
                 },
                 HashInfo {
                     name: "HAS-160",
@@ -1953,7 +1976,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: Some("HAS-160 hash, used in Korean banking and TLS"),
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 40, 40)], check: None } }),
                 },
                 HashInfo {
                     name: "LinkedIn",
@@ -1961,7 +1984,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("raw-sha1-linkedin"),
                     extended: false,
                     description: Some("Hashcat mode is only supported in oclHashcat."),
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 40, 40)], check: None } }),
                 },
                 HashInfo {
                     name: "Skein-256(160)",
@@ -1969,7 +1992,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 40, 40)], check: None } }),
                 },
                 HashInfo {
                     name: "Skein-512(160)",
@@ -1977,7 +2000,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 40, 40)], check: None } }),
                 },
                 HashInfo {
                     name: "MangosWeb Enhanced CMS",
@@ -2587,7 +2610,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::base58check_wif) } }),
                 },
             ],
         ),
@@ -3057,7 +3080,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("bcrypt"),
                     extended: false,
                     description: Some("Can be used in Linux Shadow Files."),
-                    validator: Some(&const { Validator { fields: &[Field::any(None, 4, 4).sig(&["$2a$", "$2b$", "$2x$", "$2y$"]), Field::digits(None, 2, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(None, 31, 31)], check: Some(checks::bcrypt_cost) } }),
+                    validator: Some(&const { Validator { fields: &[Field::any(None, 4, 4).sig(&["$2a$", "$2b$", "$2x$", "$2y$"]), Field::digits(None, 2, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(None, 31, 31)], check: Some(format_checks::bcrypt) } }),
                 },
                 HashInfo {
                     name: "Woltlab Burning Board 4.x",
@@ -3065,7 +3088,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::bcrypt_suffix) } }),
                 },
                 HashInfo {
                     name: "bcrypt",
@@ -3073,7 +3096,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("bcrypt"),
                     extended: false,
                     description: Some("Unix password hash based on Blowfish, used in shadow files and web apps"),
-                    validator: Some(&const { Validator { fields: &[Field::any(None, 4, 4).sig(&["$2a$", "$2b$", "$2x$", "$2y$"]), Field::digits(None, 2, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(None, 31, 31)], check: Some(checks::bcrypt_cost) } }),
+                    validator: Some(&const { Validator { fields: &[Field::any(None, 4, 4).sig(&["$2a$", "$2b$", "$2x$", "$2y$"]), Field::digits(None, 2, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(None, 31, 31)], check: Some(format_checks::bcrypt) } }),
                 },
             ],
         ),
@@ -3129,7 +3152,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::bcrypt_sha256_passlib) } }),
                 },
             ],
         ),
@@ -3193,7 +3216,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("dynamic_140"),
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "Haval-256 (3 rounds)",
@@ -3201,7 +3224,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("dynamic_140"),
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "Haval-256 (4 rounds)",
@@ -3209,7 +3232,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("dynamic_290"),
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "Haval-256 (5 rounds)",
@@ -3217,7 +3240,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("dynamic_300"),
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "GOST R 34.11-94",
@@ -3233,7 +3256,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "Blake2b-256",
@@ -3241,7 +3264,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "SHA3-256",
@@ -3257,7 +3280,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("dynamic_320"),
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "BLAKE2-256",
@@ -3265,7 +3288,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "BLAKE2-384",
@@ -3273,7 +3296,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "Skein-256",
@@ -3281,7 +3304,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("skein-256"),
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "Skein-512(256)",
@@ -3289,7 +3312,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "Ventrilo",
@@ -3401,7 +3424,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: Some("BLAKE3 checksum, used for fast file integrity checks"),
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "MD6-256",
@@ -3417,7 +3440,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "Shake-256 (256)",
@@ -3425,7 +3448,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "Shake-512 (256)",
@@ -3433,7 +3456,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "Streebog-256",
@@ -3441,7 +3464,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
                 HashInfo {
                     name: "sm3",
@@ -3449,7 +3472,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: Some("Chinese SM3 hash, used in TLS and certificates in China"),
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 64, 64)], check: None } }),
                 },
             ],
         ),
@@ -3977,7 +4000,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: Some("Not considered a hash function.[link = https://bugs.php.net/bug.php?id=60783]See more[/link]"),
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 128, 128)], check: None } }),
                 },
                 HashInfo {
                     name: "Salsa20",
@@ -3985,7 +4008,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: Some("Not considered a hash function.[link = https://bugs.php.net/bug.php?id=60783]See more[/link]"),
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 128, 128)], check: None } }),
                 },
                 HashInfo {
                     name: "Blake2",
@@ -4009,7 +4032,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("skein-512"),
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 128, 128)], check: None } }),
                 },
                 HashInfo {
                     name: "Skein-1024(512)",
@@ -4017,7 +4040,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 128, 128)], check: None } }),
                 },
                 HashInfo {
                     name: "sha512($pass.$salt)",
@@ -4065,7 +4088,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 128, 128)], check: None } }),
                 },
                 HashInfo {
                     name: "HMAC-SHA512 (key = $salt)",
@@ -4089,7 +4112,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 128, 128)], check: None } }),
                 },
                 HashInfo {
                     name: "Shake-128 (512)",
@@ -4097,7 +4120,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 128, 128)], check: None } }),
                 },
                 HashInfo {
                     name: "Shake-256 (512)",
@@ -4105,7 +4128,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 128, 128)], check: None } }),
                 },
                 HashInfo {
                     name: "Shake-512 (512)",
@@ -4113,7 +4136,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 128, 128)], check: None } }),
                 },
                 HashInfo {
                     name: "Streebog-512",
@@ -4121,7 +4144,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 128, 128)], check: None } }),
                 },
                 HashInfo {
                     name: "sha512(sha512($pass).sha512($pass))",
@@ -4129,7 +4152,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("dynamic_88"),
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 128, 128)], check: None } }),
                 },
                 HashInfo {
                     name: "sha512(sha512($salt).sha512($pass))",
@@ -5479,7 +5502,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::bcrypt_suffix) } }),
                 },
             ],
         ),
@@ -5789,7 +5812,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: true,
                     description: Some("Cisco IOS type 7 password, weak reversible obfuscation"),
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::cisco_type7) } }),
                 },
             ],
         ),
@@ -5803,7 +5826,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("bcrypt"),
                     extended: true,
                     description: Some("BigCrypt password hash, extended DES crypt"),
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::des_crypt_blocks) } }),
                 },
             ],
         ),
@@ -5831,7 +5854,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::bcrypt_suffix) } }),
                 },
             ],
         ),
@@ -6457,7 +6480,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("argon2"),
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::argon2) } }),
                 },
             ],
         ),
@@ -6471,7 +6494,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: Some("Password storage in modern apps, OWASP's first choice"),
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::argon2) } }),
                 },
             ],
         ),
@@ -6485,7 +6508,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: Some("argon2"),
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[], check: Some(format_checks::argon2) } }),
                 },
             ],
         ),
@@ -6667,7 +6690,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: Some("JSON Web Token HMAC secret hash"),
-                    validator: Some(&const { Validator { fields: &[Field::base64_url(None, 1, 8190), Field::base64_url(Some(b'.'), 1, 8190), Field::base64_url(Some(b'.'), 43, 86)], check: Some(checks::jwt) } }),
+                    validator: Some(&const { Validator { fields: &[Field::base64_url(None, 1, 8190), Field::base64_url(Some(b'.'), 1, 8190), Field::base64_url(Some(b'.'), 43, 86)], check: Some(format_checks::jwt) } }),
                 },
             ],
         ),
@@ -9430,7 +9453,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: Some("Bitcoin BIP38 encrypted private key passphrase hash"),
-                    validator: Some(&const { Validator { fields: &[Field::base58(None, 58, 58)], check: None } }),
+                    validator: Some(&const { Validator { fields: &[Field::base58(None, 58, 58)], check: Some(format_checks::bip38) } }),
                 },
             ],
         ),
@@ -13896,7 +13919,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: Some(&const { Validator { fields: &[Field::any(None, 3, 3).sig(&["bc1"]), Field::bech32(None, 39, 39)], check: None } }),
+                    validator: Some(&const { Validator { fields: &[Field::any(None, 3, 3).sig(&["bc1"]), Field::bech32(None, 39, 39)], check: Some(format_checks::bech32_p2wpkh) } }),
                 },
                 HashInfo {
                     name: "Bitcoin WIF private key (P2WPKH, Bech32), uncompressed",
@@ -13904,7 +13927,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: Some(&const { Validator { fields: &[Field::any(None, 3, 3).sig(&["bc1"]), Field::bech32(None, 39, 39)], check: None } }),
+                    validator: Some(&const { Validator { fields: &[Field::any(None, 3, 3).sig(&["bc1"]), Field::bech32(None, 39, 39)], check: Some(format_checks::bech32_p2wpkh) } }),
                 },
                 HashInfo {
                     name: "Bitcoin raw private key (P2WPKH, Bech32), compressed",
@@ -13912,7 +13935,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: Some(&const { Validator { fields: &[Field::any(None, 3, 3).sig(&["bc1"]), Field::bech32(None, 39, 39)], check: None } }),
+                    validator: Some(&const { Validator { fields: &[Field::any(None, 3, 3).sig(&["bc1"]), Field::bech32(None, 39, 39)], check: Some(format_checks::bech32_p2wpkh) } }),
                 },
                 HashInfo {
                     name: "Bitcoin raw private key (P2WPKH, Bech32), uncompressed",
@@ -13920,7 +13943,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: Some(&const { Validator { fields: &[Field::any(None, 3, 3).sig(&["bc1"]), Field::bech32(None, 39, 39)], check: None } }),
+                    validator: Some(&const { Validator { fields: &[Field::any(None, 3, 3).sig(&["bc1"]), Field::bech32(None, 39, 39)], check: Some(format_checks::bech32_p2wpkh) } }),
                 },
             ],
         ),
@@ -14950,7 +14973,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: None,
+                    validator: Some(&const { Validator { fields: &[Field::hex(None, 32, 32)], check: None } }),
                 },
                 HashInfo {
                     name: "md5(md5(md5($pass).$salt1).$salt2)",
@@ -16846,7 +16869,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: Some(&const { Validator { fields: &[Field::any(None, 7, 7).sig(&["$wp$2a$", "$wp$2b$", "$wp$2x$", "$wp$2y$"]), Field::digits(None, 2, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(None, 31, 31)], check: None } }),
+                    validator: Some(&const { Validator { fields: &[Field::any(None, 7, 7).sig(&["$wp$2a$", "$wp$2b$", "$wp$2x$", "$wp$2y$"]), Field::digits(None, 2, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(None, 31, 31)], check: Some(format_checks::bcrypt_suffix) } }),
                 },
             ],
         ),
@@ -16888,7 +16911,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: Some(&const { Validator { fields: &[Field::any(None, 26, 26).sig(&["$bcrypt-sha256$v=2,t=2b,r="]), Field::digits(None, 1, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(Some(b'$'), 31, 31)], check: None } }),
+                    validator: Some(&const { Validator { fields: &[Field::any(None, 26, 26).sig(&["$bcrypt-sha256$v=2,t=2b,r="]), Field::digits(None, 1, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(Some(b'$'), 31, 31)], check: Some(format_checks::bcrypt_sha256_passlib) } }),
                 },
             ],
         ),
@@ -16902,7 +16925,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: Some(&const { Validator { fields: &[Field::any(None, 4, 4).sig(&["$2a$", "$2b$", "$2x$", "$2y$"]), Field::digits(None, 2, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(None, 31, 31)], check: None } }),
+                    validator: Some(&const { Validator { fields: &[Field::any(None, 4, 4).sig(&["$2a$", "$2b$", "$2x$", "$2y$"]), Field::digits(None, 2, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(None, 31, 31)], check: Some(format_checks::bcrypt_suffix) } }),
                 },
                 HashInfo {
                     name: "bcrypt(sha1($pass)) / bcryptsha1",
@@ -16910,7 +16933,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: Some(&const { Validator { fields: &[Field::any(None, 4, 4).sig(&["$2a$", "$2b$", "$2x$", "$2y$"]), Field::digits(None, 2, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(None, 31, 31)], check: None } }),
+                    validator: Some(&const { Validator { fields: &[Field::any(None, 4, 4).sig(&["$2a$", "$2b$", "$2x$", "$2y$"]), Field::digits(None, 2, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(None, 31, 31)], check: Some(format_checks::bcrypt_suffix) } }),
                 },
                 HashInfo {
                     name: "bcrypt(sha512($pass)) / bcryptsha512",
@@ -16918,7 +16941,7 @@ pub static PROTOTYPES: LazyLock<Vec<Prototype>> = LazyLock::new(|| {
                     john: None,
                     extended: false,
                     description: None,
-                    validator: Some(&const { Validator { fields: &[Field::any(None, 4, 4).sig(&["$2a$", "$2b$", "$2x$", "$2y$"]), Field::digits(None, 2, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(None, 31, 31)], check: None } }),
+                    validator: Some(&const { Validator { fields: &[Field::any(None, 4, 4).sig(&["$2a$", "$2b$", "$2x$", "$2y$"]), Field::digits(None, 2, 2), Field::crypt_base64(Some(b'$'), 22, 22), Field::crypt_base64(None, 31, 31)], check: Some(format_checks::bcrypt_suffix) } }),
                 },
             ],
         ),
@@ -17085,11 +17108,12 @@ mod tests {
     fn same_size_as_python() {
         // 213 prototypes and 388 hash types of name_that_hash/hashes.py, plus the 324
         // prototypes and 831 hash types of hashcat and John the Ripper that it lacked, plus
-        // the 203 prototypes and 334 hash types of the other identifier that it lacked
-        assert_eq!(PROTOTYPES.len(), 740);
+        // the 203 prototypes and 334 hash types of the other identifier that it lacked, plus
+        // the pwdump line, whose prototype lists NTLM and LM a second time
+        assert_eq!(PROTOTYPES.len(), 741);
         assert_eq!(
             PROTOTYPES.iter().map(|p| p.modes.len()).sum::<usize>(),
-            1553
+            1555
         );
         assert_eq!(PROTOTYPES.iter().filter(|p| !p.ignore_case).count(), 4);
     }

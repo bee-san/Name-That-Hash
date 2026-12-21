@@ -424,7 +424,7 @@ pub fn shiro_iter(hash: &str) -> bool {
 }
 
 /// Base58 decode (Bitcoin alphabet).
-fn base58_decode(s: &str) -> Option<Vec<u8>> {
+pub(crate) fn base58_decode(s: &str) -> Option<Vec<u8>> {
     const ALPHABET: &[u8] = b"123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
     let mut bytes: Vec<u8> = Vec::new();
     for c in s.bytes() {
@@ -446,7 +446,7 @@ fn base58_decode(s: &str) -> Option<Vec<u8>> {
 }
 
 /// Base64url decode without padding, as JWT uses it.
-fn base64url_decode(s: &str) -> Option<Vec<u8>> {
+pub(crate) fn base64url_decode(s: &str) -> Option<Vec<u8>> {
     let mut padded = String::with_capacity(s.len() + 3);
     for c in s.chars() {
         padded.push(match c {
@@ -462,7 +462,7 @@ fn base64url_decode(s: &str) -> Option<Vec<u8>> {
 }
 
 /// SHA-256 (FIPS 180-4), for the Base58Check checksum.
-fn sha256(data: &[u8]) -> [u8; 32] {
+pub(crate) fn sha256(data: &[u8]) -> [u8; 32] {
     const K: [u32; 64] = [
         0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
         0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe,
@@ -543,20 +543,48 @@ fn sha256(data: &[u8]) -> [u8; 32] {
 
 /// A small JSON syntax check, for the JWT header and payload.
 fn json_valid(bytes: &[u8]) -> bool {
-    let mut parser = Json { bytes, pos: 0 };
+    let mut parser = Json::new(bytes);
+    parser.document()
+}
+
+/// The member names of a JSON object, when `bytes` is one (escapes in the names decoded);
+/// empty when it is not valid JSON or not an object.
+pub(crate) fn json_object_keys(bytes: &[u8]) -> Vec<String> {
+    let mut parser = Json::new(bytes);
     parser.skip_ws();
-    parser.value() && {
-        parser.skip_ws();
-        parser.pos == bytes.len()
+    if parser.bytes.get(parser.pos) != Some(&b'{') || !parser.document() {
+        return Vec::new();
     }
+    parser.keys
 }
 
 struct Json<'a> {
     bytes: &'a [u8],
     pos: usize,
+    /// Nesting depth of the object or array being parsed.
+    depth: usize,
+    /// The member names of the outermost object.
+    keys: Vec<String>,
 }
 
-impl Json<'_> {
+impl<'a> Json<'a> {
+    fn new(bytes: &'a [u8]) -> Self {
+        Json {
+            bytes,
+            pos: 0,
+            depth: 0,
+            keys: Vec::new(),
+        }
+    }
+
+    fn document(&mut self) -> bool {
+        self.skip_ws();
+        self.value() && {
+            self.skip_ws();
+            self.pos == self.bytes.len()
+        }
+    }
+
     fn skip_ws(&mut self) {
         while matches!(self.bytes.get(self.pos), Some(b' ' | b'\t' | b'\n' | b'\r')) {
             self.pos += 1;
@@ -596,6 +624,13 @@ impl Json<'_> {
     }
 
     fn object(&mut self) -> bool {
+        self.depth += 1;
+        let ok = self.members();
+        self.depth -= 1;
+        ok
+    }
+
+    fn members(&mut self) -> bool {
         self.pos += 1;
         self.skip_ws();
         if self.eat(b'}') {
@@ -603,8 +638,14 @@ impl Json<'_> {
         }
         loop {
             self.skip_ws();
+            let start = self.pos;
             if !self.string() {
                 return false;
+            }
+            if self.depth == 1 {
+                if let Some(key) = json_string_value(&self.bytes[start + 1..self.pos - 1]) {
+                    self.keys.push(key);
+                }
             }
             self.skip_ws();
             if !self.eat(b':') {
@@ -624,6 +665,13 @@ impl Json<'_> {
     }
 
     fn array(&mut self) -> bool {
+        self.depth += 1;
+        let ok = self.elements();
+        self.depth -= 1;
+        ok
+    }
+
+    fn elements(&mut self) -> bool {
         self.pos += 1;
         self.skip_ws();
         if self.eat(b']') {
@@ -713,6 +761,33 @@ impl Json<'_> {
     }
 }
 
+/// The text of a JSON string's contents (between the quotes, already checked by the
+/// parser), with its escapes decoded; `None` for an escaped surrogate pair.
+fn json_string_value(raw: &[u8]) -> Option<String> {
+    let mut out = String::new();
+    let text = std::str::from_utf8(raw).ok()?;
+    let mut chars = text.chars();
+    while let Some(c) = chars.next() {
+        if c != '\\' {
+            out.push(c);
+            continue;
+        }
+        match chars.next()? {
+            'b' => out.push('\u{8}'),
+            'f' => out.push('\u{c}'),
+            'n' => out.push('\n'),
+            'r' => out.push('\r'),
+            't' => out.push('\t'),
+            'u' => {
+                let hex: String = chars.by_ref().take(4).collect();
+                out.push(char::from_u32(u32::from_str_radix(&hex, 16).ok()?)?);
+            }
+            other => out.push(other),
+        }
+    }
+    Some(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -744,5 +819,16 @@ mod tests {
         assert!(!json_valid(br#"{"alg":"HS256""#));
         assert!(!json_valid(b"not json"));
         assert!(!json_valid(br#"{"a":}"#));
+    }
+
+    #[test]
+    fn json_keys() {
+        assert_eq!(
+            json_object_keys(br#"{"alg":"HS256","x":{"y":1}}"#),
+            ["alg", "x"]
+        );
+        assert_eq!(json_object_keys(br#"{"\u0061lg":"none"}"#), ["alg"]);
+        assert!(json_object_keys(br#"["alg"]"#).is_empty());
+        assert!(json_object_keys(br#"{"alg":"#).is_empty());
     }
 }
