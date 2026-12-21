@@ -757,5 +757,6 @@ This notice does not change the terms of this License for anyone else.
 THIRD-PARTY DATA
 
 tests/fixtures/hashcat_st_hashes.tsv and tests/fixtures/hashcat_identify.tsv
-hold self-test hashes and `hashcat --identify` output from hashcat v8.1.0,
-Copyright (c) 2015-2026 Jens Steube, MIT License. See NOTICE.
+hold self-test hashes and `hashcat --identify` output from hashcat v8.1.0, and
+the validators in src/validator.rs and src/hashes.rs are ports of hashcat's
+tokenizer tables, Copyright (c) 2015-2026 Jens Steube, MIT License. See NOTICE.
