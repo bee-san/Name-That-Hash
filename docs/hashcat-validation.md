@@ -19,7 +19,8 @@ hashcat modes it returns that hashcat itself rejects. The harness is
   `876b8f03c980580a5293334476ddf9ebf5781c4f730c87373c1b4d44eeea97a0`, the digest GitHub
   publishes for that asset).
 - Database: 1,553 hash types in 740 prototypes (2.0.0-alpha.3 plus the 334 types added in
-  #164). 674 of the hash types carry a structural validator.
+  #164). 689 of the hash types carry a structural validator; 53 of those (48 modes) also
+  carry a semantic check.
 
 ## Results
 
@@ -30,13 +31,13 @@ Where the right hashcat mode ranks when it is found (719 vectors):
 
 | rank | before | after |
 | ---- | ------ | ----- |
-| 1 | 308 | 335 |
-| 2-3 | 88 | 79 |
-| 4-10 | 81 | 81 |
+| 1 | 308 | 341 |
+| 2-3 | 88 | 75 |
+| 4-10 | 81 | 79 |
 | >10 | 242 | 224 |
 | not found | 65 | 65 |
 
-Candidates returned: 17,384 before, 14,782 after (mean 22.2 -> 18.9, median 4 -> 3, max 106
+Candidates returned: 17,384 before, 14,711 after (mean 22.2 -> 18.8, median 4 -> 3, max 106
 -> 92). 12 vectors return nothing before, 16 after.
 
 `hashcat --identify` accepts the mode's own self-test hash for 719 of the 784 vectors; it
@@ -58,10 +59,51 @@ The validators are ports of hashcat's tokenizer tables (`hc_token_t` in each
 `src/modules/module_*.c`): the field count, separators, lengths, `TOKEN_ATTR_VERIFY_*`
 character sets and signatures, and the decoded-length checks a module makes after
 `base64_decode`. `scripts/extract_hashcat_tokenizers.py` reads the tables out of a hashcat
-checkout; `scripts/add_hashcat_validators.py` writes them into `src/hashes.rs`. 674 hash
-types have a validator: 671 from the hashcat 8.1.0 modules whose tokenizer table the script
-can read, and 3 hand-written for modes hashcat 8.1.0 no longer ships a module for (2500 and
-2501 WPA hccapx, 4600 triple SHA-1).
+checkout; `scripts/add_hashcat_validators.py` writes them into `src/hashes.rs`. 689 hash
+types have a validator: 674 from the tokenizer tables, 3 hand-written for modes hashcat 8.1.0
+no longer ships a module for (2500 and 2501 WPA hccapx, 4600 triple SHA-1), and 15 for modes
+whose tokenizer table the extractor cannot split (25400, 25410 and 38800 have hand-written
+fields; the 11 check-only modes have 12 hash types, 7100 has two).
+
+## Semantic checks
+
+Some checks are not about shape: a cost or iteration range, a version byte, a checksum,
+length fields that must agree with the data, or a decoded payload that must parse. Those
+live in `src/checks.rs` and are attached to the validator as `check: Option<fn(&str) -> bool>`
+(`src/validator.rs`). The check runs only after the fields pass.
+
+Ported from hashcat's `module_hash_decode` after the tokenizer:
+
+| check | modes | hashcat module |
+| ----- | ----- | -------------- |
+| bcrypt cost <= 31 (<= 19 for the FPGA bridge) | 3200, 75000, 79000 | module_03200.c, module_75000.c, module_79000.c |
+| Base58Check: 25 bytes, version 0x00 or 0x05, double-SHA-256 checksum | 28501, 28502, 30901, 30902 (0x00); 28505, 28506, 30905, 30906 (0x05) | module_28501.c, module_28505.c, module_30901.c, module_30905.c |
+| PDF version/revision, bits, id/u/o lengths and hex lengths that agree | 10400, 10410, 10420, 10500, 10510, 25400, 25410 | module_10400.c, module_10500.c, module_10510.c, module_25400.c |
+| SAP user name: 1..12 characters, no leading `!` or `?` | 7701, 7800, 7801 | module_07701.c, module_07800.c, module_07801.c |
+| iTunes version, iteration >= 1, dpic/dpsl rules | 14700, 14800 | module_14700.c, module_14800.c |
+| BestCrypt version fields, iteration, cipher/mode/hash ids, salt size vs hex length | 37900, 37901, 37902, 37903 | module_37900.c, module_37901.c, module_37902.c, module_37903.c |
+| OpenBSD softraid KDF id and iteration 1..u32::MAX | 38800, 38810 | module_38800.c, module_38810.c |
+| JWT: signature decodes to 32/48/64 bytes; header and payload decode to JSON objects | 16500 | module_16500.c |
+| md5crypt/sha256crypt/sha512crypt `rounds=N` in 1000..999999999 | 500, 1800, 7400 | module_00500.c, module_01800.c, module_07400.c |
+| PBKDF2/passlib/Django/macOS/GRUB/Web2py/QNX/Shiro iteration >= 1; sha1crypt >= 99; Drupal 7 cost <= 31; Blockchain second password `bs:` and iteration >= 1 | 10900, 20200, 20300, 20400, 10000, 7100, 40018, 7200, 15100, 7900, 40050, 40041, 40179, 40035, 40040 | module_40024.c, module_40042.c, module_40043.c, module_40044.c, module_40022.c, module_40018.c, module_40019.c, module_40038.c, module_40020.c, module_40050.c, module_40041.c, module_40035.c, module_40040.c |
+
+Left on purpose:
+
+- Mode 29400 (VeraCrypt Argon2id) has no module in hashcat 8.1.0, so there is no
+  `module_hash_decode` to port; its 27 false positives stay.
+- Mode 25410 has no module in 8.1.0 either; its check follows module_10510.c (the same
+  RC4-40 rules) and module_25400.c (the user-and-owner layout).
+- The sha*crypt modules parse `rounds=N` with `hc_strtoul` and do not bound it; the
+  1000..999999999 range is crypt(3)'s.
+- The md5crypt prototype's regex does not match `rounds=N` (hashcat's module_00500.c does),
+  so the 500 check only runs on hashes the regex matches; the 1800 and 7400 checks run on
+  `rounds=` hashes.
+- The 40xxx modes hashcat 8.1.0 renumbered (AIX, GRUB, Drupal 7, Cisco, Django, SAP CODVN H,
+  PBKDF2-HMAC-SHA256, PrestaShop, sha1crypt, passlib, Shiro, macOS) are still in the
+  database under their old mode numbers; the checks are attached to those types, so the
+  mode-number false positives stay.
+- Binary modules, dropped modes and the `OPTS_TYPE_AUTODETECT_DISABLE` ones are unchanged
+  (see below).
 
 Modes left without a validator, because hashcat 8.1.0's tokenizer is narrower than the
 prototype's regex and a validator would drop hashes Name-That-Hash identifies today:
@@ -84,10 +126,10 @@ A false positive here is a hashcat mode Name-That-Hash returns for a vector that
 
 | | before | after |
 | - | ------ | ----- |
-| false positives | 4,265 | 1,663 |
-| vectors with any | 450 | 227 |
-| prototypes producing any | 88 | 60 |
-| candidates | 17,384 | 14,782 |
+| false positives | 4,265 | 1,592 |
+| vectors with any | 450 | 200 |
+| prototypes producing any | 88 | 48 |
+| candidates | 17,384 | 14,711 |
 
 Leaders by prototype before (false positives, hash types, regex):
 
@@ -99,7 +141,7 @@ Leaders by prototype before (false positives, hash types, regex):
 | 396 | 2 | `^[a-f0-9]+$` |
 | 297 | 24 | `^[a-f0-9]{128}(:.+)?$` |
 | 216 | 23 | `^[a-f0-9]{32}:[a-z0-9]+$` |
-| 210 | 15 | `^\$luks\$1\$...` (the LUKS v1 prototype) |
+| 210 | 15 | `^\\$luks\\$1\\$...` (the LUKS v1 prototype) |
 | 120 | 3 | `^[a-f0-9]{32}:.+$` |
 | 118 | 3 | `^[a-f0-9]{32}(?::.+)?$` |
 | 108 | 4 | `^[a-z0-9]{26,34}$` |
@@ -112,12 +154,12 @@ Leaders by prototype after:
 | 108 | 23 | `^[a-f0-9]{32}:[a-z0-9]+$` |
 | 55 | 27 | `^[a-f0-9]{40}(:.+)?$` |
 | 37 | 1 | `^(([^\\:*?"<>|\n]+:)|(M\$.+#))?[a-f0-9]{32}(:[^\\\/:*?"<>|\n]+)?$` |
-| 28 | 4 | `^[a-z0-9]{26,34}$` |
 | 27 | 28 | `^\$veracrypt\$[a-f0-9]{128}\$[a-f0-9]{896}$` |
-| 16 | 5 | `^[a-z0-9]{34}$` |
 | 6 | 2 | `^\$2a\$[0-9]{1,}\$...` (bcrypt) |
-| 5 | 1 | `^\$pdf\$[0-9]{1,}\*...` (PDF 1.1-1.3) |
 | 4 | 2 | `^[a-f0-9]+$` |
+| 4 | 2 | `^[a-f0-9]{64}\*[a-f0-9]{16}$` |
+| 4 | 2 | `^hashcat$` |
+| 2 | 1 | `^(?:[a-f0-9]{32}\*...` (WPA-PMKID) |
 
 Leaders by hashcat mode before (false positives, mode, name):
 
@@ -155,30 +197,39 @@ What the validators removed, by mode: 6000 RIPEMD-160 261 -> 0, 1420 sha256($sal
 472 and 297 -> 0, the LUKS v1 prototype 210 -> 0, `^[a-f0-9]{32}:.+$` 120 -> 0,
 `^[a-f0-9]{32}(?::.+)?$` 118 -> 0, `^[a-f0-9]+$` 396 -> 4, `^[a-f0-9]{40}(:.+)?$` 537 -> 55.
 
-Most of that is the field count. A salted hash type such as sha256($salt.$pass) (1410/1420)
-is in the same prototype as the unsalted SHA-256 (1400), and the prototype's regex makes
-the salt optional; its validator needs the second field, so it is no longer returned for a
-bare 64-hex hash. The same holds for the 40-hex and 128-hex prototypes, for the
-`32hex:salt` prototypes (the 3-field modes 31700 and 21900 no longer match a 2-field hash),
-for the LUKS v1 modes (each needs its own hash and cipher in the signature) and for the WPA
-hccapx modes (786 hex characters, `48435058` then `04000000`).
+What the semantic checks removed: Bitcoin 28501/28502/30901/30902 7 each -> 0 and
+28505/28506/30905/30906 4 each -> 0, SAP 7701/7800/7801 3 each -> 0, 25410 5 -> 1, 10510
+2 -> 0, 10410 3 -> 2, 10400 1 -> 0, 37900-37903 1 each -> 0, 14700/14800 1 each -> 0,
+38800/38810 1 each -> 0, 40040 1 -> 0, 40041 1 -> 0. That is 71 of the 1,663, and it moves
+6 vectors to rank 1 (the Bitcoin, BestCrypt, iTunes, OpenBSD and Web2py examples).
+
+Most of the validator cut is the field count. A salted hash type such as
+sha256($salt.$pass) (1410/1420) is in the same prototype as the unsalted SHA-256 (1400), and
+the prototype's regex makes the salt optional; its validator needs the second field, so it
+is no longer returned for a bare 64-hex hash. The same holds for the 40-hex and 128-hex
+prototypes, for the `32hex:salt` prototypes (the 3-field modes 31700 and 21900 no longer
+match a 2-field hash), for the LUKS v1 modes (each needs its own hash and cipher in the
+signature) and for the WPA hccapx modes (786 hex characters, `48435058` then `04000000`).
 
 ## What validation cannot fix
 
-The 1,663 that remain:
+The 1,592 that remain:
 
 | false positives | cause |
 | --------------- | ----- |
 | 1,296 | TrueCrypt and VeraCrypt legacy headers (36 modes, 36 vectors each). Binary modules (`OPTS_TYPE_BINARY_HASHFILE`), which `hashcat --identify` skips, so it accepts none of them. |
 | 108 | modes 3720, 3721 and 4210, which only hashcat-legacy has; 8.1.0 has no module for them. |
 | 55 | 190 LinkedIn (42) and 4600 triple SHA-1 (13), dropped from hashcat 8.1.0. |
-| 44 | Bitcoin WIF (28501/28502/30901/30902, 28505/28506/30905/30906): base58 that must decode to a 25-byte key with a valid checksum and version byte. |
 | 37 | 31500 DCC MS Cache (NT), `OPTS_TYPE_AUTODETECT_DISABLE`, which `--identify` skips. |
-| 27 | VeraCrypt legacy (28 modes): same tokenizer, the module checks the header's parameters after it. |
+| 27 | 29400 VeraCrypt Argon2id: hashcat 8.1.0 has no module for it, so there is no `module_hash_decode` to port. |
 | 6 | bcrypt's bridged duplicates 75000 and 79000. |
-| 5 | PDF 10410, 10510 and 25400: same shape as 10400 and 10500. |
 | 4 | WPA 2500 and 2501 on the two hccapx vectors (binary, `--identify` accepts nothing for them). |
-| 81 | single-vector false positives from prototypes whose hash types hashcat rejects for that one string. |
+| 4 | Generic Hash bridged duplicates 73000 and 74000. |
+| 4 | Plaintext 2000 and 99999 on the `hashcat` vectors. |
+| 4 | 10410 and 25400: same shape as 10400 and 10500. |
+| 4 | 7100 macOS and 20300 passlib: old mode numbers; 8.1.0 reports 40018 and 40043. |
+| 16 | Same-shape pairs where `--identify` accepts only one: 31600 DCC2, 27000 NetNTLMv1, 9710 and 9810 oldoffice colliders, 35300 and 35400 Kerberos, 20510 PKZIP Master Key, 22001 WPA-PMK. |
+| 27 | Single-vector false positives: old mode numbers (6400/6500/6700, 7200, 7900, 9200, 10000, 10300, 10900, 11000, 15100, 20200, 20400, 40179) and own-vector rejections (10420, 25410, 16800, 16801, 17060, 24610, 16000, 32300, 39400, 40011, 9000, 9720, 9820). |
 
 Raw hex families are indistinguishable by shape. A 32-hex string is MD5, NTLM, MD4, Double
 MD5 and 95 other hash types in Name-That-Hash's database, and `hashcat --identify` accepts 23
@@ -190,19 +241,22 @@ only the order of the results can. The same holds for 40-hex (SHA-1 and friends)
 ## Performance
 
 Release build, `compute_hashes_for_api`, best of 2-5 runs on the same machine (load average
-about 1.5). "Before" is 215d311, the harness commit; "main" is cc349a9, which merged the web
-app's lazy regexes and prefilter (#169); "after" is this branch on top of main.
+about 1.2-1.5). "Before" is 215d311, the harness commit; "main" is cc349a9, which merged the
+web app's lazy regexes and prefilter (#169); "card 2" is 21d5b5d, the structural validators;
+"checks" is this branch.
 
-| | before | main | after |
-| - | ------ | ---- | ----- |
-| 32-hex MD5 example, first call | 2.44 s | 56 ms | 52 ms |
-| 32-hex MD5 example, warm call | 80 us | 91 us | 89 us |
-| 767 fixture hashes under 100 KB | 407 ms | 499 ms | 475 ms |
-| all 784 fixture hashes (17 LUKS headers, 129-513 KB each) | 5.93 s | 7.15 s | 7.02 s |
+| | before | main | card 2 | checks |
+| - | ------ | ---- | ------ | ------ |
+| 32-hex MD5 example, first call | 2.44 s | 56 ms | 52 ms | 43 ms |
+| 32-hex MD5 example, warm call | 80 us | 91 us | 89 us | 64 us |
+| 767 fixture hashes under 100 KB | 407 ms | 499 ms | 475 ms | 475 ms |
+| all 784 fixture hashes (17 LUKS headers, 129-513 KB each) | 5.93 s | 7.15 s | 7.02 s | 7.07 s |
 
-The validators add nothing measurable: the difference between main and after is inside the
-run-to-run noise. The first call dropped from 2.44 s to about 50 ms with #169, not here.
-The 17 LUKS headers dominate the full fixture in every column.
+The checks add nothing measurable. Measured back to back with 21d5b5d on the same machine,
+21d5b5d gave 56 ms, 62 us, 502 ms and 7.17 s and this branch gave 43 ms, 64 us, 475 ms and
+7.07 s; the difference is inside the run-to-run noise. The first call dropped from 2.44 s to
+about 50 ms with #169, not here. The 17 LUKS headers dominate the full fixture in every
+column.
 
 ## Reproduce
 
@@ -226,6 +280,9 @@ cargo run --release --example hashcat_validation
 
 # the regression test
 cargo test --test hashcat_validation
+
+# the semantic checks: example passes, near miss rejected
+cargo test --test semantic_checks
 ```
 
 `tests/hashcat_validation.rs` pins the misses: a new miss fails the test, and so does a fix,
