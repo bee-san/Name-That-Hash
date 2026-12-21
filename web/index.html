@@ -152,15 +152,15 @@ function render(json) {
 let timer = null;
 let shown = 0;
 
-// The GitHub star prompt: on 1 in 5 page loads, a few seconds after the visitor names a hash of
-// their own. Nothing is stored (no cookies, no localStorage), so there is nothing to consent to;
-// closing it hides it until the next visit. `?star` always shows it.
-const askForStar = new URLSearchParams(location.search).has("star") || Math.random() < 0.2;
-let starTimer = null;
+// The GitHub star prompt: shown as soon as a hash the visitor typed or pasted is named (not the
+// example hash the page opens with). Nothing is stored (no cookies, no localStorage), so there is nothing to
+// consent to; closing it hides it until the next visit.
+let askedForStar = false;
 
-function maybeAskForStar() {
-  if (!askForStar || starTimer) return;
-  starTimer = setTimeout(() => { document.getElementById("star").hidden = false; }, 3000);
+function askForStar() {
+  if (askedForStar) return;
+  askedForStar = true;
+  document.getElementById("star").hidden = false;
 }
 
 document.querySelector("#star button").addEventListener("click", () => {
@@ -180,7 +180,8 @@ function show(event) {
     const json = await identify(text, extreme, base64, popular);
     // A newer input is on its way: drop this result
     if (id === shown) render(json);
-    if (fromUser && id === shown) maybeAskForStar();
+    // Only once something was named, so it never follows a "No hashes found"
+    if (fromUser && id === shown && Object.values(JSON.parse(json)).some((t) => t.length)) askForStar();
   }, 150);
 }
 
