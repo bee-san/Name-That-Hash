@@ -340,7 +340,7 @@ mod tests {
 
     #[test]
     fn optional_rounds() {
-        assert!(MD5CRYPT.matches("$1$28772684$iEwNOgGugqO9.bIz5sk8k/"));
+        assert!(MD5CRYPT.matches("$1$28772684$iEwNOgGugqO9.bIz5sk8k/")); // NOSONAR: a test vector, not a credential
         assert!(MD5CRYPT.matches("$1$rounds=5000$28772684$iEwNOgGugqO9.bIz5sk8k/"));
         assert!(!MD5CRYPT.matches("$1$28772684$iEwNOgGugqO9.bIz5sk8k"));
     }
