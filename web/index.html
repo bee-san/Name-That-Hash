@@ -41,6 +41,11 @@
   table { border-collapse: collapse; width: 100%; }
   td, th { border: 1px solid #ccc; padding: .3rem .5rem; text-align: left; vertical-align: top; }
   .least td { color: #666; }
+  #star { position: fixed; right: 1rem; bottom: 1rem; max-width: 20rem; padding: .75rem 2.25rem .75rem 1rem;
+          background: #fff; border: 1px solid #ccc; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+          font-size: .9rem; }
+  #star button { position: absolute; top: .25rem; right: .4rem; border: 0; background: none;
+                 font-size: 1.1rem; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -58,6 +63,11 @@ site runs locally, so you can turn your Wi-Fi off and it still works.</p>
 </p>
 <p id="status">Loading…</p>
 <div id="results"></div>
+<aside id="star" role="status" hidden>
+  If Name That Hash helped, please
+  <a href="https://github.com/bee-san/Name-That-Hash">star it on GitHub</a>. It supports me.
+  <button type="button" aria-label="Close">×</button>
+</aside>
 <footer>
   <p><a href="https://github.com/bee-san/Name-That-Hash">Name That Hash</a> is under the
   GPL-3.0 licence. Nothing you paste leaves your browser.</p>
@@ -142,7 +152,23 @@ function render(json) {
 let timer = null;
 let shown = 0;
 
-function show() {
+// The GitHub star prompt: on 1 in 5 page loads, a few seconds after the visitor names a hash of
+// their own. Nothing is stored (no cookies, no localStorage), so there is nothing to consent to;
+// closing it hides it until the next visit. `?star` always shows it.
+const askForStar = new URLSearchParams(location.search).has("star") || Math.random() < 0.2;
+let starTimer = null;
+
+function maybeAskForStar() {
+  if (!askForStar || starTimer) return;
+  starTimer = setTimeout(() => { document.getElementById("star").hidden = false; }, 3000);
+}
+
+document.querySelector("#star button").addEventListener("click", () => {
+  document.getElementById("star").hidden = true;
+});
+
+function show(event) {
+  const fromUser = Boolean(event);
   const text = document.getElementById("text").value;
   const extreme = document.getElementById("extreme").checked;
   const base64 = document.getElementById("base64").checked;
@@ -154,6 +180,7 @@ function show() {
     const json = await identify(text, extreme, base64, popular);
     // A newer input is on its way: drop this result
     if (id === shown) render(json);
+    if (fromUser && id === shown) maybeAskForStar();
   }, 150);
 }
 
