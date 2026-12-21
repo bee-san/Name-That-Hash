@@ -25,4 +25,11 @@ for (const [hash, flags] of cases) {
   console.log(`${same ? "ok  " : "FAIL"} ${hash} ${flags.join(" ")}`);
 }
 console.log(`wasm ${version()}: ${cases.length - failed}/${cases.length} match nth`);
+// The web page's Summary column shows `description` from this output.
+const md5 = JSON.parse(identify("5f4dcc3b5aa765d61d8327deb882cf99", false, false, false))[
+  "5f4dcc3b5aa765d61d8327deb882cf99"
+].find((t) => t.name === "MD5");
+const described = md5 && md5.description === "General-purpose checksum, also used for unsalted password storage";
+if (!described) failed++;
+console.log(`${described ? "ok  " : "FAIL"} wasm output carries the MD5 description`);
 process.exit(failed ? 1 : 0);
