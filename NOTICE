@@ -15,6 +15,10 @@ Name-That-Hash includes test data and validation logic from hashcat
   src/checks.rs, the `check` field of the validators in src/hashes.rs
       The semantic checks are ports of hashcat's module_hash_decode after the
       tokenizer (src/modules/module_*.c).
+  the `description` field of the hash types in src/hashes.rs
+      The one-line summaries are written from hashcat's HASH_NAME, HASH_RECIPE
+      and HASH_CATEGORY (src/modules/module_*.c), John the Ripper's format
+      names and source comments, and the vendors' own documentation.
 
 hashcat is Copyright (c) 2015-2026 Jens Steube and licensed under the MIT
 License:
