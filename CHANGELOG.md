@@ -19,9 +19,10 @@
   SHA-1, SHA-2, SHA3-256 and Keccak-256; the Unix crypt hashes, Argon2, scrypt and yescrypt;
   PBKDF2; Django, WordPress, phpBB and Drupal; NetNTLM, Kerberos, DCC and DCC2; WPA; MySQL,
   MSSQL and PostgreSQL; HMAC-SHA1. The old list named SHA-338, which no hash type has.
-- 1,548 of the 1,553 hash types have a one-line description (was 33): the `Summary` line in
-  the CLI and the web app, and the `description` field of the JSON. Five are left empty
-  because what they are used for is not clear. Two old descriptions were wrong and are
+- 541 of the 1,553 hash types have a one-line description (was 33): the `Summary` line in
+  the CLI and the web app, and the `description` field of the JSON. A description says what
+  the hash type is used for or where you meet it; hash types whose name already says that
+  (a salted `sha1($p.$s)`, a VeraCrypt or LUKS variant) have none. Two old descriptions were wrong and are
   fixed: raw MD5 is not what Linux shadow files hold, and Bitcoin uses SHA-256, not SHA-512.
 
 ### Credit
