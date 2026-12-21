@@ -21,29 +21,42 @@ impl NameThatHash {
     }
 
     /// The hash types of every prototype whose regex matches the start of the stripped
-    /// `chash` (Python: `regex.match`).
+    /// `chash` (Python: `regex.match`), minus the hash types whose validator rejects it.
     pub fn identify(&self, chash: &str) -> Vec<HashInfo> {
         log::debug!("{chash}");
         let chash = strip(chash);
         let mut output = Vec::new();
         for prototype in self.prototypes {
             if prototype.is_match(chash) {
-                output.extend(prototype.modes.iter().copied());
+                output.extend(
+                    prototype
+                        .modes
+                        .iter()
+                        .copied()
+                        .filter(|info| info.accepts(chash)),
+                );
             }
         }
         output
     }
 
     /// `--extreme`: the hash types of every prototype whose regex matches anywhere in the
-    /// stripped `chash` (Python: `regex.findall` is not empty).
+    /// stripped `chash` (Python: `regex.findall` is not empty). A validator checks the text
+    /// the regex matched, not the whole line.
     pub fn identify_all(&self, chash: &str) -> Vec<HashInfo> {
         log::debug!("In identify all with {chash}");
         let chash = strip(chash);
         let mut output = Vec::new();
         for prototype in self.prototypes {
-            if prototype.is_match_anywhere(chash) {
+            if let Some(matched) = prototype.find_anywhere(chash) {
                 log::debug!("Found all matched a regex {}", prototype.regex());
-                output.extend(prototype.modes.iter().copied());
+                output.extend(
+                    prototype
+                        .modes
+                        .iter()
+                        .copied()
+                        .filter(|info| info.accepts(&matched)),
+                );
             }
         }
         output
@@ -77,27 +90,12 @@ mod tests {
         // identify_all finds no more in this one than identify
         assert_eq!(nth.identify(&format!("#{md5}#")), []);
         assert_eq!(nth.identify_all(&format!("#{md5}#")), []);
-        assert_eq!(
-            names(nth.identify(&format!("x{md5}"))),
-            [
-                "BigCrypt",
-                "Bitcoin WIF private key (P2PKH), compressed",
-                "Bitcoin WIF private key (P2PKH), uncompressed",
-                "Bitcoin raw private key (P2PKH), compressed",
-                "Bitcoin raw private key (P2PKH), uncompressed",
-            ]
-        );
+        // The Bitcoin WIF types need a Base58Check address (25 bytes, version 0, checksum),
+        // so the 33-character `x{md5}` is no longer one of them.
+        assert_eq!(names(nth.identify(&format!("x{md5}"))), ["BigCrypt"]);
         assert_eq!(
             names(nth.identify_all(&format!("x{md5}"))),
-            [
-                "Haval-128",
-                "RIPEMD-128",
-                "BigCrypt",
-                "Bitcoin WIF private key (P2PKH), compressed",
-                "Bitcoin WIF private key (P2PKH), uncompressed",
-                "Bitcoin raw private key (P2PKH), compressed",
-                "Bitcoin raw private key (P2PKH), uncompressed",
-            ]
+            ["Haval-128", "RIPEMD-128", "BigCrypt"]
         );
     }
 }
