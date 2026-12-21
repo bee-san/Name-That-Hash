@@ -253,7 +253,11 @@ fn print_summary(rows: &[Row], identify: bool) {
     println!("\nfalse-positive leaders by prototype (false positives, hash types, regex):");
     for (count, index) in leaders.iter().take(10) {
         let prototype = &PROTOTYPES[*index];
-        println!("  {count}\t{}\t{}", prototype.modes.len(), prototype.regex);
+        println!(
+            "  {count}\t{}\t{}",
+            prototype.modes.len(),
+            prototype.regex()
+        );
     }
 
     let names = mode_names();
@@ -277,7 +281,7 @@ fn print_prototypes() {
                 _ => format!("{}=", m.name),
             })
             .collect();
-        println!("{i}\t{}\t{}", prototype.regex, modes.join(","));
+        println!("{i}\t{}\t{}", prototype.regex(), modes.join(","));
     }
 }
 

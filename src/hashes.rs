@@ -4,9 +4,12 @@
 //! be, in the order of the Python list (the order is the output order).
 
 use std::borrow::Cow;
-use std::sync::LazyLock;
+use std::sync::{LazyLock, OnceLock};
 
 use regex::{Regex, RegexBuilder};
+use regex_syntax::hir::literal::{ExtractKind, Extractor};
+use regex_syntax::hir::Look;
+use regex_syntax::ParserBuilder;
 
 pub use crate::validator::{Charset, Field, Validator};
 
@@ -46,34 +49,59 @@ impl HashInfo {
 /// matters because hashes are stripped before they are matched (as in Python).
 #[derive(Debug)]
 pub struct Prototype {
-    pub regex: Regex,
+    /// The Python pattern, compiled on first use.
+    pattern: &'static str,
     /// Python compiled the regex with `re.IGNORECASE` (all but the four KeePass ones).
     pub ignore_case: bool,
     pub modes: Vec<HashInfo>,
+    regex: OnceLock<Regex>,
+    /// What the pattern says about its matches, to skip it without compiling or running it.
+    prefilter: Prefilter,
 }
 
 impl Prototype {
+    /// The compiled regex, compiled the first time it is needed.
+    pub fn regex(&self) -> &Regex {
+        self.regex.get_or_init(|| {
+            RegexBuilder::new(self.pattern)
+                .case_insensitive(self.ignore_case)
+                // Some patterns repeat up to 2720 times; the default limit is too small for them
+                .size_limit(1 << 26)
+                .build()
+                .expect("every hash regex compiles")
+        })
+    }
+
     /// Python's `prototype.regex.match(chash)`: a match starting at the beginning of `chash`.
     ///
     /// The leftmost match starts at 0 whenever any match starting at 0 exists, so this is
     /// `re.match` without an anchored copy of every regex.
     pub fn is_match(&self, chash: &str) -> bool {
-        self.regex
-            .find(&self.fold(chash))
-            .is_some_and(|m| m.start() == 0)
+        let chash = self.fold(chash);
+        if !self.prefilter.may_match(&chash, false) {
+            return false;
+        }
+        self.regex().find(&chash).is_some_and(|m| m.start() == 0)
     }
 
     /// Python's `prototype.regex.findall(chash)` being non-empty (`--extreme`): a match
     /// anywhere in `chash`.
     pub fn is_match_anywhere(&self, chash: &str) -> bool {
-        self.regex.is_match(&self.fold(chash))
+        let chash = self.fold(chash);
+        if !self.prefilter.may_match(&chash, true) {
+            return false;
+        }
+        self.regex().is_match(&chash)
     }
 
     /// The text of the first match anywhere in `chash` (`--extreme`), which is what a
     /// validator checks.
     pub fn find_anywhere<'a>(&self, chash: &'a str) -> Option<Cow<'a, str>> {
         let folded = self.fold(chash);
-        self.regex.find(&folded).map(|m| match folded {
+        if !self.prefilter.may_match(&folded, true) {
+            return None;
+        }
+        self.regex().find(&folded).map(|m| match folded {
             Cow::Borrowed(_) => Cow::Borrowed(&chash[m.start()..m.end()]),
             Cow::Owned(_) => Cow::Owned(m.as_str().to_string()),
         })
@@ -90,17 +118,79 @@ impl Prototype {
     }
 }
 
-fn p(pattern: &str, ignore_case: bool, modes: Vec<HashInfo>) -> Prototype {
-    let regex = RegexBuilder::new(pattern)
-        .case_insensitive(ignore_case)
-        // Some patterns repeat up to 2720 times; the default limit is too small for them
-        .size_limit(1 << 26)
-        .build()
-        .expect("every hash regex compiles");
+/// A cheap test that must pass before a prototype's regex can match, read from the pattern
+/// without compiling it. Most patterns cannot match a given hash (wrong length, wrong
+/// prefix), and compiling all 740 regexes up front takes seconds in WebAssembly.
+#[derive(Debug, Default)]
+struct Prefilter {
+    /// The shortest match, in bytes.
+    min_len: usize,
+    /// The longest match, in bytes, when there is one.
+    max_len: Option<usize>,
+    /// Every match starts at the start of the text (`^`).
+    start_anchored: bool,
+    /// Every match ends at the end of the text (`$`).
+    end_anchored: bool,
+    /// Every match starts with one of these byte strings; empty when the pattern says nothing.
+    prefixes: Vec<Vec<u8>>,
+}
+
+impl Prefilter {
+    fn from_pattern(pattern: &str, ignore_case: bool) -> Prefilter {
+        let Ok(hir) = ParserBuilder::new()
+            .case_insensitive(ignore_case)
+            .build()
+            .parse(pattern)
+        else {
+            // The regex crate compiles it, so this should not happen: no prefilter.
+            return Prefilter::default();
+        };
+        let properties = hir.properties();
+        let mut extractor = Extractor::new();
+        extractor.kind(ExtractKind::Prefix);
+        let prefixes = extractor
+            .extract(&hir)
+            .literals()
+            .map(|lits| lits.iter().map(|l| l.as_bytes().to_vec()).collect())
+            .unwrap_or_default();
+        Prefilter {
+            min_len: properties.minimum_len().unwrap_or(0),
+            max_len: properties.maximum_len(),
+            start_anchored: properties.look_set_prefix().contains(Look::Start),
+            end_anchored: properties.look_set_suffix().contains(Look::End),
+            prefixes,
+        }
+    }
+
+    /// Whether the pattern could match `chash`: `anywhere` is `--extreme`, where a match may
+    /// start anywhere in the text.
+    fn may_match(&self, chash: &str, anywhere: bool) -> bool {
+        let len = chash.len();
+        if len < self.min_len {
+            return false;
+        }
+        // A match that must start at 0 and end at the end is the whole text
+        let whole_text = self.end_anchored && (self.start_anchored || !anywhere);
+        if whole_text && self.max_len.is_some_and(|max| len > max) {
+            return false;
+        }
+        if !self.prefixes.is_empty() && (self.start_anchored || !anywhere) {
+            let bytes = chash.as_bytes();
+            if !self.prefixes.iter().any(|p| bytes.starts_with(p)) {
+                return false;
+            }
+        }
+        true
+    }
+}
+
+fn p(pattern: &'static str, ignore_case: bool, modes: Vec<HashInfo>) -> Prototype {
     Prototype {
-        regex,
+        pattern,
         ignore_case,
         modes,
+        regex: OnceLock::new(),
+        prefilter: Prefilter::from_pattern(pattern, ignore_case),
     }
 }
 
@@ -17044,6 +17134,27 @@ mod tests {
         let des = ["DES(Unix)", "Traditional DES", "DEScrypt", "BigCrypt"];
         assert_eq!(names("abcdefgh\u{131}jkl.", false), des);
         assert_eq!(names("abcdefgh\u{130}jkl.", false), des);
+    }
+
+    #[test]
+    fn prefilter_skips_what_cannot_match() {
+        let hex4 = p("^[a-f0-9]{4}$", true, vec![]);
+        assert!(hex4.prefilter.may_match("abcd", false));
+        assert!(!hex4.prefilter.may_match("abc", false));
+        assert!(!hex4.prefilter.may_match("abcde", false));
+        // --extreme searches anywhere, so a longer text can still hold a match
+        let hex4_start = p("^[a-f0-9]{4}", true, vec![]);
+        assert!(hex4_start.prefilter.may_match("abcdxxxx", false));
+        assert!(hex4_start.prefilter.may_match("xabcdx", true));
+        // anchored at both ends, a match is the whole text even with --extreme
+        assert!(!hex4.prefilter.may_match("xabcdx", true));
+        let prefix = p(r"^\$2[aby]\$", true, vec![]);
+        assert!(prefix.prefilter.may_match("$2y$12$", false));
+        assert!(!prefix.prefilter.may_match("5f4dcc3b", false));
+        // a prefix only rules out --extreme when the pattern is anchored at the start
+        let anywhere = p(r"abc", true, vec![]);
+        assert!(anywhere.prefilter.may_match("xabc", true));
+        assert!(!anywhere.prefilter.may_match("xabc", false));
     }
 
     #[test]

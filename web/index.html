@@ -60,7 +60,8 @@ site runs locally, so you can turn your Wi-Fi off and it still works.</p>
   GPL-3.0 licence. Nothing you paste leaves your browser.</p>
 </footer>
 <script type="module">
-import init, { identify, version } from "./pkg/name_that_hash.js";
+// The WebAssembly module loads and runs in a worker (worker.js), so the page never freezes.
+const worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
 
 // Hashes and the name `nth` gives first
 const SELFTEST = [
@@ -68,26 +69,49 @@ const SELFTEST = [
   ["da39a3ee5e6b4b0d3255bfef95601890afd80709", [false, false], "SHA-1"],
   ["$2y$12$Dwt1BZj6pcyc3Dy1FWZ5ieeUznr71EeNkJkUlypTsgbX1H68wsRom", [false, false], "bcrypt"],
   ["NWY0ZGNjM2I1YWE3NjVkNjFkODMyN2RlYjg4MmNmOTk=", [false, true], "MD5"],
-  ["abc", [false, false], null],
+  ["not a hash", [false, false], null],
 ];
 
 const first = (json) => Object.values(JSON.parse(json))[0]?.[0]?.name ?? null;
+
+const calls = new Map();
+let callId = 0;
+let version = "";
+
+// Ask the worker to name the hashes; resolves with the JSON of `nth --greppable`.
+function identify(text, extreme, base64, popular) {
+  return new Promise((resolve) => {
+    const id = ++callId;
+    calls.set(id, resolve);
+    worker.postMessage({ id, text, extreme, base64, popular });
+  });
+}
+
+worker.onmessage = ({ data }) => {
+  if (data.ready) {
+    version = data.version;
+    start();
+    return;
+  }
+  const resolve = calls.get(data.id);
+  calls.delete(data.id);
+  resolve?.(data.result);
+};
+
+worker.onerror = () => {
+  document.getElementById("status").textContent = "Failed to load.";
+};
 
 function cell(row, text) {
   row.insertCell().textContent = text ?? "";
 }
 
-function show() {
-  const text = document.getElementById("text").value;
-  const result = JSON.parse(identify(text,
-    document.getElementById("extreme").checked,
-    document.getElementById("base64").checked,
-    document.getElementById("popular").checked));
+function render(json) {
   const out = document.getElementById("results");
   out.replaceChildren();
-  const hashes = Object.entries(result);
+  const hashes = Object.entries(JSON.parse(json));
   document.getElementById("status").textContent =
-    hashes.length ? `name-that-hash ${version()}` : "Paste a hash.";
+    hashes.length ? `name-that-hash ${version}` : "Paste a hash.";
   for (const [hash, types] of hashes) {
     const h = document.createElement("h2");
     h.textContent = hash;
@@ -112,21 +136,52 @@ function show() {
   }
 }
 
-await init();
-if (new URLSearchParams(location.search).has("selftest")) {
+let timer = null;
+let shown = 0;
+
+function show() {
+  const text = document.getElementById("text").value;
+  const extreme = document.getElementById("extreme").checked;
+  const base64 = document.getElementById("base64").checked;
+  const popular = document.getElementById("popular").checked;
+  const id = ++shown;
+  document.getElementById("status").textContent = "Naming…";
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    const json = await identify(text, extreme, base64, popular);
+    // A newer input is on its way: drop this result
+    if (id === shown) render(json);
+  }, 150);
+}
+
+async function selftest() {
   const failures = [];
   for (const [hash, [extreme, base64], expected] of SELFTEST) {
-    const found = first(identify(hash, extreme, base64, false));
+    const found = first(await identify(hash, extreme, base64, false));
     if (found !== expected) failures.push(`${hash}: ${found}`);
   }
   document.getElementById("status").textContent = failures.length
     ? "SELFTEST FAILED " + failures.join("; ")
-    : `SELFTEST OK ${SELFTEST.length} hashes, name-that-hash ${version()}`;
-} else {
+    : `SELFTEST OK ${SELFTEST.length} hashes, name-that-hash ${version}`;
+}
+
+function start() {
+  if (new URLSearchParams(location.search).has("selftest")) {
+    selftest();
+    return;
+  }
   for (const id of ["text", "extreme", "base64", "popular"]) {
     document.getElementById(id).addEventListener("input", show);
   }
   show();
+}
+
+if ("serviceWorker" in navigator) {
+  try {
+    await navigator.serviceWorker.register("./sw.js");
+  } catch (error) {
+    console.warn("service worker", error);
+  }
 }
 </script>
 </body>
