@@ -1,7 +1,7 @@
 <p align="center">
 
 <img src="logo.gif">
-<p align="center">➡️ <a href="http://discord.skerritt.blog">Discord</a> | <a href="https://nth.skerritt.blog">Website</a> ⬅️</p>
+<p align="center">➡️ <a href="https://characterdictionary.tokyo/discord">Discord</a> | <a href="https://nth.skerritt.blog">Website</a> ⬅️</p>
 <p align="center">The Modern Hash Identification System<br>
 <code>pip3 install name-that-hash && nth</code>
   <br>
@@ -125,7 +125,7 @@ Our documentation is for you!
 
 | 📚 **Documentation** | 🐦 **My Twitter (@ me for questions)** | 🎳 **Discord** | 🧩 **Web App**
 | --------------- | ----------------------------------- | ---------------- | ---------------- | 
-| [Wiki](https://github.com/HashPals/Name-That-Hash/wiki) | [https://twitter.com/bee_sec_san](https://twitter.com/bee_sec_san) | [Discord](https://discord.gg/zYTM3rZM4T) | [Web App](https://nth.skerritt.blog) |
+| [Wiki](https://github.com/HashPals/Name-That-Hash/wiki) | [https://twitter.com/bee_sec_san](https://twitter.com/bee_sec_san) | [Discord](https://characterdictionary.tokyo/discord) | [Web App](https://nth.skerritt.blog) |
 
 # 🦀 Rust
 
